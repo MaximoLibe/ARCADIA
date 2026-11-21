@@ -705,6 +705,16 @@ button.tecla .bi{pointer-events:none}
 .ex-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.ex-cal button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;padding:7px 2px;cursor:pointer;font-size:12px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .ex-cal button b{font-size:15px}.ex-cal button.on{background:#1f7fd6;border-color:#1f7fd6;color:#fff}.ex-cal button.tor{border-color:#ff6b6b;color:#ffb0b0}.ex-cal button.tor.on{background:#b02a2a;color:#fff}.ex-cal button:disabled{opacity:.35;cursor:default}
 .ex-aviso{font-size:13px;min-height:1.4em;color:#ffd36b}
+#mmSala{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:6;background:rgba(10,14,22,.85);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:3px 9px;color:#fff;font-size:11.5px;max-width:240px;text-align:center;pointer-events:none}
+#mmSala[hidden],body.en-intro #mmSala{display:none!important}
+@media (max-width:900px){#mmSala{bottom:calc(152px + env(safe-area-inset-bottom,0px));font-size:10.5px}}
+.reserva{margin:6px 0 10px}.reserva .row{display:flex;justify-content:space-between;font-size:13px}.reserva .rb{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:2px 0 6px;overflow:hidden}.reserva .rb b{display:block;height:100%;background:#c8a26a}
+#mapaTormentas{position:absolute;inset:0;z-index:3;background:#0b1320;overflow:auto;padding:14px;box-sizing:border-box}#mapaTormentas[hidden]{display:none}
+#mapaTormentas canvas{width:100%;max-width:560px;height:auto;display:block;margin:0 auto 8px}
+#chipActividad{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:14;background:rgba(10,14,22,.9);border:1px solid #7fe0ff;border-radius:20px;padding:6px 14px;color:#fff;font-size:13px;display:flex;align-items:center;gap:10px;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#chipActividad[hidden]{display:none}#chipActividad i{display:block;width:90px;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}#chipActividad b{display:block;height:100%;background:#5fd38d;width:0}
+body.en-intro #chipActividad{display:none!important}
+.en-curso{outline:2px solid #5fd38d!important;animation:enCurso 1s ease-in-out infinite}@keyframes enCurso{50%{box-shadow:0 0 14px #5fd38d}}
 #hackBox{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:45;background:rgba(60,0,8,.88);border:2px solid #ff3a3a;border-radius:10px;padding:8px 16px;text-align:center;color:#fff;min-width:300px;max-width:min(520px,92vw);animation:hkLatido 1s infinite;pointer-events:none}
 #hackBox[hidden]{display:none}.hk-tit{font-weight:900;letter-spacing:.12em;color:#ff6b6b}.hk-reloj{font:800 34px/1.1 monospace}.hk-txt{font-size:13px;line-height:1.35}
 @keyframes hkLatido{50%{box-shadow:0 0 26px #ff2a2a}}
@@ -718,6 +728,49 @@ body.rosario-hack #img-perro,body.rosario-hack .tu-perro,body.rosario-hack .hud-
 .tm-dir{color:#4ab0ff;font-weight:700}.tm-exe{color:#5fd38d;font-weight:700}.tm-err{color:#ff6b6b}.tm-ok{color:#5fd38d}.tm-av{color:#ffd36b}.tm-rosa{color:#ff5fd0}
 .postit{position:absolute;right:-14px;top:46px;background:#ffe866;color:#3a3000;font:700 17px/1.2 'Comic Sans MS','Marker Felt',cursive;padding:16px 14px;transform:rotate(6deg);box-shadow:3px 4px 10px rgba(0,0,0,.45);width:120px;text-align:center}
 @media (max-width:700px){.postit{right:6px;top:auto;bottom:70px;font-size:14px;width:96px;padding:10px}}
+/* ===== PC de la base (estilo PC de los 90, colores del boceto) ===== */
+#compu{position:fixed;inset:0;z-index:90;background:radial-gradient(ellipse at center,#1a1f2b,#05070c);display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;font-family:'VT323','Lucida Console','Courier New',monospace}
+#compu[hidden]{display:none}
+.pc-monitor{width:min(1100px,100%);max-height:100%;aspect-ratio:16/10.4;background:linear-gradient(#d8d2c2,#bfb8a6);border-radius:22px;padding:22px 22px 34px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 2px 0 #fff8;position:relative;display:flex;flex-direction:column}
+.pc-pie{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;align-items:center;gap:12px;color:#6b6556;font-size:14px;letter-spacing:.2em}.pc-pie i{width:8px;height:8px;border-radius:50%;background:#4cff6a;box-shadow:0 0 6px #4cff6a}
+.pc-pantalla{flex:1;position:relative;background:#0a0a0a;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.9);display:flex;flex-direction:column;min-height:0}
+.pc-lineas{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.pc-boot{position:absolute;inset:0;background:#000;color:#c8c8c8;font-size:22px;line-height:1.15;padding:18px 22px;white-space:pre-wrap;z-index:3}.pc-boot[hidden]{display:none}.pc-boot b{color:#fff;font-weight:400}.pc-boot .ok{color:#7dff7d}
+.pc-escritorio{flex:1;display:flex;flex-direction:column;background:#d6dce4;color:#111;min-height:0}
+.pc-barra{display:flex;justify-content:space-between;background:#c5e0b3;border-bottom:2px solid #333;padding:3px 10px;font-size:24px}
+.pc-tabs{display:flex;border-bottom:2px solid #333}.pc-tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:14px 4px;background:#e2efd9;border-right:2px solid #333;font-size:23px;color:#111}.pc-tab:last-child{border-right:0;flex:.6}
+.pc-tab.on{background:#a8d08d}
+.pc-area{flex:1;position:relative;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+.pc-grilla{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:34px 60px;width:100%;max-width:880px}.pc-grilla.dos{grid-template-columns:repeat(2,minmax(150px,240px));justify-content:space-between;max-width:640px}
+.pc-bot{all:unset;cursor:pointer;background:#f8cbad;border:2px solid #333;text-align:center;padding:12px 8px;font-size:23px;color:#111;box-sizing:border-box}.pc-bot.az{background:#ddebf7}
+.pc-foc.foco,.pc-foc:focus-visible{outline:4px solid #0a5cff;outline-offset:2px}.pc-tab.foco{outline-offset:-5px}
+.pc-titulo{align-self:flex-start;font-size:26px;text-decoration:underline;margin:0 0 6px 40px}
+.pc-volver{align-self:flex-start}.pc-texto{font-size:21px;max-width:760px;text-align:center;line-height:1.2}
+.pc-cmd{width:min(760px,100%);background:#000;color:#c0c0c0;font-size:22px;padding:12px 14px;min-height:140px;box-sizing:border-box;white-space:pre-wrap}
+.pc-datos{width:min(640px,100%);font-size:22px}.pc-datos div{display:flex;justify-content:space-between;border-bottom:1px dashed #889;padding:4px 0}
+.pc-area canvas{max-width:100%;max-height:100%;aspect-ratio:16/9;background:#05060f;border:2px solid #333}
+.pc-ayuda{font-size:19px;color:#333}
+.pc-clave{background:#fff;border:2px solid #333;padding:16px 26px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:min(420px,90%)}
+.pc-clave h3{margin:0;font-weight:400;font-size:28px;text-decoration:underline}.pc-campo{font-size:34px;letter-spacing:.25em;min-width:280px;border-bottom:2px solid #111;text-align:left;min-height:40px}
+.pc-campo.mal{animation:pcMal .4s}@keyframes pcMal{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.pc-err{color:#c00;font-size:20px;min-height:22px}
+.pc-teclado{display:flex;flex-direction:column;gap:4px;align-items:center}.pc-teclado div{display:flex;gap:4px}.pc-tecla{all:unset;cursor:pointer;min-width:34px;height:34px;display:grid;place-items:center;background:#e8e8e8;border:1px solid #555;font-size:20px;color:#111}.pc-tecla.ancha{min-width:96px}
+.pc-restaura{position:absolute;inset:0;z-index:4;background:#001a00;color:#7dff7d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:26px;text-align:center;padding:20px}
+.pc-restaura[hidden]{display:none}.pc-restaura .big{font-size:52px;letter-spacing:.06em}.pc-restaura .barra{width:min(620px,90%);height:26px;border:2px solid #7dff7d;padding:3px}.pc-restaura .barra b{display:block;height:100%;width:0;background:#7dff7d}
+.pc-restaura .sis{width:min(620px,90%);display:flex;justify-content:space-between;font-size:24px}.pc-restaura.ruido{animation:pcRuido .12s steps(2) infinite;background:#111}
+@keyframes pcRuido{0%{filter:none;transform:translate(0)}50%{filter:hue-rotate(90deg) contrast(2);transform:translate(4px,-2px)}}
+.pc-restaura.flash{animation:pcFlash .9s}@keyframes pcFlash{0%{background:#fff}100%{background:#001a00}}
+.pc-perro{display:flex;gap:18px;align-items:center;background:#fffbe8;color:#222;border:3px solid #d9a441;border-radius:14px;padding:14px 18px;max-width:760px;font-size:24px;text-align:left}.pc-perro img{width:120px;height:120px;border-radius:50%;border:3px solid #d9a441;object-fit:cover}
+/* ===== hackeo ===== */
+#hackBox{top:calc(118px + env(safe-area-inset-top,0px));min-width:280px;max-width:min(460px,92vw);padding:6px 14px 8px;pointer-events:none;animation:none;box-shadow:0 0 18px rgba(255,0,0,.4)}
+#hackBox .hk-tit{font-size:14px}#hackBox .hk-reloj{font:800 18px monospace;color:#fff;margin-left:6px}.hk-vida{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}.hk-vida i{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}.hk-vida b{display:block;height:100%;background:#5fd38d;width:100%}
+.hk-btns{display:flex;gap:6px;justify-content:center;margin-top:5px}.hk-btns .btn{pointer-events:auto;font-size:12px;padding:5px 10px}.hk-btns [hidden]{display:none}
+#golpeFlash{position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(ellipse at center,transparent 40%,rgba(255,0,0,.65));opacity:0;transition:opacity .35s}
+#golpeFlash.on{opacity:1;transition:none}#golpeFlash.negro{background:#000;opacity:1;transition:opacity 1.2s}
+#hkVoz{position:fixed;z-index:30;background:#fff;color:#b00;font:800 15px Helvetica,Arial;padding:7px 12px;border-radius:12px;border:2px solid #b00;pointer-events:none;white-space:nowrap;animation:hkVozA 1s ease-in-out infinite}
+#hkVoz::before{content:'';position:absolute;right:100%;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#b00}
+#hkVoz[hidden]{display:none}@keyframes hkVozA{50%{transform:scale(1.08)}}
+body.rosario-hack #img-perro,body.rosario-hack .tu-perro,body.rosario-hack .hud-mperro{filter:none;animation:none}
+@media (max-height:520px){.pc-monitor{padding:10px 10px 22px;border-radius:14px}.pc-tab{padding:7px 2px;font-size:17px}.pc-barra{font-size:18px}.pc-bot{font-size:17px;padding:7px 4px}.pc-grilla{gap:14px 24px}.pc-texto,.pc-datos{font-size:17px}.pc-tecla{min-width:26px;height:26px;font-size:16px}.pc-tecla.ancha{min-width:70px}.pc-campo{font-size:24px;min-height:28px}.pc-clave{padding:8px 14px;gap:5px}.pc-clave h3{font-size:20px}.pc-restaura .big{font-size:32px}.pc-perro{font-size:17px}.pc-perro img{width:70px;height:70px}}
 #roverCam{position:fixed;inset:0;pointer-events:none;z-index:40}#roverCam[hidden]{display:none}.rc-marco{position:absolute;inset:14px;border:2px solid rgba(255,255,255,.55);border-radius:10px;box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
 .rc-txt{position:absolute;left:30px;bottom:30px;font:700 13px/1 monospace;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px #000}.rc-txt b{color:#ff4a4a}.rc-ayuda{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font:12px monospace;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:6px}
 body.rover-fp #minimapa,body.rover-fp .hud-perro{display:none!important}
@@ -733,7 +786,11 @@ body.rover-fp #minimapa,body.rover-fp .hud-perro{display:none!important}
 .mp-tabs{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:1}.mp-tabs button{flex:1;background:transparent;border:0;padding:8px 10px;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:12px;cursor:pointer}
 .mp-tabs button.on{background:var(--accent2,#1f7fd6);color:#fff}.mp-txt{color:var(--muted);margin:6px 0 14px}
 .mp-tormentas canvas{width:100%;height:auto;border-radius:8px;display:block}.mp-datos{margin:10px 0}.mp-datos .row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
-#avisosBreves{position:fixed;left:50%;top:calc(170px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:13;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(560px,90vw)}
+#avisosBreves{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:13;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none;width:min(360px,40vw)}
+#avisosBreves .aviso-breve{font-size:12.5px;padding:7px 12px}
+@media (max-width:900px){#avisosBreves{bottom:calc(210px + env(safe-area-inset-bottom,0px));width:min(320px,46vw)}#avisosBreves .aviso-breve{font-size:11.5px;padding:5px 9px}}
+#avisoCentro,#avisoTormenta,#alertaRoja{display:none!important}
+body.en-intro #avisosBreves{display:none!important}
 .aviso-breve{background:rgba(10,14,22,.9);border:1px solid rgba(255,255,255,.25);border-left:4px solid #7fe0ff;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tin .3s ease-out;transition:opacity .5s,transform .5s}
 .aviso-breve.good{border-left-color:#5fd38d}.aviso-breve.bad{border-left-color:#ff5a5a}.aviso-breve.rad{border-left-color:#ffd23f}.aviso-breve.fuera{opacity:0;transform:translateY(-8px)}
 .pd-cab{position:relative}.pd-x{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;border-radius:6px;padding:3px 7px;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center}
@@ -784,7 +841,7 @@ body.tactil #minimapa{width:92px;height:92px;top:calc(58px + env(safe-area-inset
 #alertaRoja i{font-style:normal;font-size:30px;color:#ffd23f}#alertaRoja b{display:block;font-size:20px;letter-spacing:.12em}#alertaRoja span{font-size:14px}
 #alertaRoja[hidden]{display:none}
 @keyframes alertaLatido{0%,100%{box-shadow:0 0 0 0 rgba(255,40,40,.7)}50%{box-shadow:0 0 30px 8px rgba(255,40,40,.75)}}
-body.alerta-tormenta #view::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 30px rgba(255,0,0,.45);animation:alertaBorde 1.25s ease-in-out infinite}
+body.tormenta-activa #view::after,body.alerta-tormenta #view::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px 30px rgba(255,0,0,.45);animation:alertaBorde 1.25s ease-in-out infinite}
 @keyframes alertaBorde{0%,100%{opacity:.25}50%{opacity:1}}
 #avisoTormenta{left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:12px 22px;border-radius:12px;background:rgba(120,40,10,.92);border:2px solid #ffb066;color:#fff;font-size:20px;letter-spacing:.06em;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .3s ease-out;z-index:11}
 #granjaUI{left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:var(--capsula);border:1px solid var(--capsula-borde);z-index:9}
@@ -934,6 +991,7 @@ body.en-granja #btnNotif,body.en-intro #btnNotif{display:none!important}
 .op-nota{font-size:12px}
 button.tecla{font-size:11px;min-width:44px}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -1024,22 +1082,25 @@ button.tecla{font-size:11px;min-width:44px}
 <div id="suenoOv" hidden><div><b>Durmiendo…</b><span>Pasa la noche marciana</span></div></div>
 <div id="timerTormenta" class="hud" hidden aria-live="polite"><svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/></svg><span id="ttNombre">Ventisca</span><b id="ttTiempo">0:00</b></div>
 <button class="circ" id="btnMapa" title="Mapas" aria-label="Mapas"><svg viewBox="0 0 24 24"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button>
-<div id="compu" hidden role="dialog" aria-label="Computadora">
- <div class="os-barra"><span class="os-logo">◆ ARCADIA OS</span><span class="os-ruta" id="osRuta"></span><span class="os-reloj" id="osReloj"></span><button class="os-x" id="osX" title="Apagar">✕</button></div>
- <div class="os-cajas" id="osCajas">
-  <button class="os-caja c1" data-app="naves"><span class="os-ico">🚀</span><span><b id="osT1">Naves de Arcadia</b><small id="osS1">Juego: defendé la base de las naves invasoras</small></span></button>
-  <button class="os-caja c2" data-app="papers"><span class="os-ico">📄</span><span><b id="osT2">Papers de investigación</b><small id="osS2">Artículos científicos sobre Marte</small></span></button>
-  <button class="os-caja c3" data-app="rover"><span class="os-ico">🛞</span><span><b id="osT3">Control del rover</b><small id="osS3">Manejalo en primera persona desde su cámara</small></span></button>
+<div id="compu" hidden role="dialog" aria-label="Computadora"><div class="pc-monitor"><div class="pc-pantalla" id="pcPantalla">
+ <div class="pc-boot" id="pcBoot"></div>
+ <div class="pc-escritorio" id="pcEscritorio">
+  <div class="pc-barra"><span id="pcUsuario"></span><span id="pcHora"></span></div>
+  <div class="pc-tabs" id="pcTabs"><button class="pc-tab pc-foc" data-tab="playship">PLAYSHIP</button><button class="pc-tab pc-foc" data-tab="investigaciones">INVESTIGACIONES</button><button class="pc-tab pc-foc" data-tab="rover">CONTROL ROVER</button><button class="pc-tab pc-foc" data-tab="programa">PROGRAMA</button><button class="pc-tab pc-foc" data-tab="salir">SALIR</button></div>
+  <div class="pc-area" id="pcArea"></div>
  </div>
- <div class="os-app" id="osApp" hidden></div>
-</div>
+ <div class="pc-restaura" id="pcRestaura" hidden></div>
+ <div class="pc-lineas"></div>
+</div><div class="pc-pie"><span>ARCADIA · TRONADOR</span><i id="pcLed"></i></div></div></div>
 <div class="ov" id="expedicion" hidden><div class="modal exp-caja" role="dialog" aria-label="Expedición"><div class="mp-cab"><b id="exTit" style="flex:1;font-size:18px">Expedición de exploración</b><button class="x" id="exX">✕</button></div>
  <p class="mp-txt" id="exIntro"></p><h4 id="exH1"></h4><div class="ex-tripu" id="exTripu"></div><h4 id="exH2"></h4><div class="ex-cal" id="exCal"></div><p class="ex-aviso" id="exAviso"></p>
  <div class="os-fila" style="justify-content:flex-end"><button class="btn" id="exCancelar"></button><button class="btn on" id="exOk"></button></div></div></div>
-<div id="hackBox" hidden><div class="hk-tit">⚠ <span id="hkTit">ROSARIO HACKEADA</span></div><div class="hk-reloj" id="hkReloj">3:00</div><div class="hk-txt" id="hkTxt"></div></div>
-<div id="terminal" hidden role="dialog" aria-label="Terminal"><div class="tm-caja"><div class="tm-cab"><span>● ● ●</span><span id="tmTit">TERMINAL DE EMERGENCIA · COMUNICACIONES</span><button class="tm-x" id="tmX">✕</button></div>
- <div class="tm-salida" id="tmSalida"></div><div class="tm-linea"><span class="tm-prompt" id="tmPrompt"></span><input id="tmIn" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
- <div class="postit">C: TRONADOR</div></div></div>
+<div id="mmSala" hidden></div>
+<div id="chipActividad" hidden><span id="caTxt"></span><i><b id="caBar"></b></i></div>
+<div id="hackBox" hidden><div class="hk-tit">⚠ <span id="hkTit">ROSARIO HACKEADA</span> <span class="hk-reloj" id="hkReloj">3:00</span></div>
+ <div class="hk-vida"><span id="hkVidaTxt">Vida</span><i><b id="hkVida"></b></i></div><div class="hk-txt" id="hkTxt"></div>
+ <div class="hk-btns"><button class="btn" id="hkPuertas" hidden></button><button class="btn" id="hkPC" hidden></button></div></div>
+<div id="golpeFlash"></div><div id="hkVoz" hidden></div>
 <div id="roverCam" hidden><div class="rc-marco"></div><div class="rc-txt"><b>● REC</b> <span id="rcTit">CÁMARA DEL ROVER</span></div><div class="rc-ayuda" id="rcAyuda">W / S avanzar · A / D girar · Esc salir</div></div>
 <div class="ov" id="telescopio" hidden><div class="modal tele-caja" role="dialog" aria-label="Telescopio"><div class="mp-cab"><div class="mp-tabs"><button data-tp="planetas" class="on">Planetas</button><button data-tp="interestelares">Visitantes interestelares</button></div><button class="x" id="teleX">✕</button></div>
 <div class="tele-cuerpo"><div class="tele-lista" id="teleLista"></div><div class="tele-vista"><canvas id="teleCv" width="420" height="420"></canvas><label class="tele-corte"><input type="checkbox" id="teleCorte"> <span id="teleCorteTxt">Ver por dentro</span></label></div><div class="tele-info" id="teleInfo"></div></div></div></div>
@@ -3256,6 +3317,12 @@ const D=[
 ['¡Una tormenta se acerca!','A storm is coming!','Sta arrivando una tempesta!'],['Ventisca','Blizzard','Bufera'],['Tornado','Tornado','Tornado'],['Templado','Mild','Mite'],
 ['Salir del modo VR','Exit VR mode','Esci dalla modalità VR'],
 // ---------- PDF «Errores y mejoras» ----------
+['INVESTIGACIONES','RESEARCH','RICERCHE'],
+['CONTROL ROVER','ROVER CONTROL','CONTROLLO ROVER'],
+['PROGRAMA','PROGRAM','PROGRAMMA'],
+['SALIR','EXIT','ESCI'],
+['Almacén de reservas','Supply storage','Magazzino di riserva'],
+['Estantes y contenedores sellados','Shelves and sealed containers','Scaffali e contenitori sigillati'],
 ['Enlace orbital · NASA Mars Trek','Orbital link · NASA Mars Trek','Collegamento orbitale · NASA Mars Trek'],
 ['Adquiriendo señal…','Acquiring signal…','Acquisizione segnale…'],
 ['Aproximación orbital','Orbital approach','Avvicinamento orbitale'],
@@ -3607,6 +3674,8 @@ const DEF={
    desc:'Reactor nuclear pequeño del proyecto Kilopower: 10.000 W de día y de noche, con o sin tormenta.',fact:'KRUSTY fue probado por la NASA en 2018 en Nevada, EE. UU.'},
  metano:{kind:'ext',name:'Tanques de metano',sub:'Almacenan energía',cost:20,
    desc:'Seis cilindros de metano guardan la energía que sobra. De noche o en tormentas, una celda de combustible lo usa para volver a dar electricidad. Guardan 432 kWh y ocupan 2 × 2.',fact:'Reacción de Sabatier: <span class="f">CO₂ + 4 H₂ → CH₄ + 2 H₂O</span>. El metano es también el combustible del cohete de regreso.'},
+ almacen:{kind:'dome',name:'Almacén de reservas',sub:'Estantes y contenedores sellados',w:150,cost:15,prio:6,tint:0xc8a26a,
+   desc:'Guarda una reserva de emergencia de agua, oxígeno y comida en contenedores sellados. Cuando sobra, se llena sola; cuando algo se acaba, la base la usa automáticamente. Lo guardado no se pierde aunque se lleven recursos.',fact:'Las misiones largas llevan reservas para semanas: la Estación Espacial Internacional guarda comida y agua para varios meses por si se atrasa un carguero.'},
  observatorio:{kind:'dome',name:'Observatorio',sub:'Telescopio',w:250,cost:20,prio:7,tint:0x7a6cff,
    desc:'Cúpula con un telescopio de 40 cm. Desde Marte se ven la Tierra con la Luna, Júpiter y sus lunas, los anillos de Saturno y hasta objetos que vienen de otras estrellas. Entrá con tu cadete y mirá por el telescopio.',fact:'La atmósfera de Marte tiene apenas el <b>0,6 %</b> de la presión de la de la Tierra y no hay luces de ciudades: el cielo nocturno es oscurísimo.'},
  investigacion:{kind:'dome',name:'Hábitat de investigación',sub:'Laboratorio y oficina',w:1200,cost:25,prio:6,tint:0x8ad0ff,
@@ -3615,7 +3684,7 @@ const DEF={
    desc:'Tres cilindros de 0,5 m × 1,40 m con oxígeno a presión (300 bar): reserva para emergencias y para los trajes espaciales.',fact:'Cada astronauta respira unos <b>0,84 kg de oxígeno</b> por sol.'},
  tanqueN2:{kind:'ext',name:'Tanques de nitrógeno',sub:'N₂ · 0,5 × 1,40 m',medida:[.5,1.4],cost:6,gas:['N₂','Nitrógeno',0x2b2d31],
    desc:'Nitrógeno para mezclar con el oxígeno y respirar un aire parecido al de la Tierra (78 % de nitrógeno).',fact:'La atmósfera de Marte tiene cerca de <b>2,8 % de nitrógeno</b>: se puede separar del aire.'},
- tanqueCH4:{kind:'ext',name:'Tanques de metano',sub:'CH₄ · 0,6 × 1,90 m',medida:[.6,1.9],cost:6,gas:['CH₄','Metano',0xd8342c],
+ tanqueCH4:{kind:'ext',name:'Tanques de metano',sub:'CH₄ · 0,6 × 1,40 m',medida:[.6,1.4],cost:6,gas:['CH₄','Metano',0xd8342c],
    desc:'Cilindros chicos de metano para hornos, herramientas y para cargar vehículos.',fact:'MOXIE + electrólisis fabrica metano: <span class="f">CO + 3 H₂ → CH₄ + H₂O</span>.'},
  tanqueH2:{kind:'ext',name:'Tanques de hidrógeno',sub:'H₂ · pack de 3 · 0,5 × 1,40 m',medida:[.5,1.4],cost:6,gas:['H₂','Hidrógeno',0xe9ecef],
    desc:'Pack de tres cilindros de hidrógeno de la electrólisis del agua. El metanador lo junta con monóxido de carbono para fabricar metano.',fact:'Reserva: <b>537 L (14 kg)</b>. Se producen 7 kg y se usan 6 kg por día.'},
@@ -3629,7 +3698,7 @@ const DEF={
    desc:'Convierte metano en polietileno: el plástico con el que la impresora 3D fabrica piezas y herramientas.',fact:'<span class="f">2 CH₄ → C₂H₄ + 2 H₂</span> y después el etileno se une en cadenas largas: el polietileno.'},
  distribuidor:{kind:'ext',name:'Distribuidor eléctrico',sub:'Tablero central',cost:8,
    desc:'Todos los cables de energía llegan acá: los reactores, los paneles y la R-SOFC. De él sale un solo cable al hábitat.',fact:'Así funciona una red eléctrica: las fuentes entregan a un tablero y el tablero reparte a cada consumo.'},
- tanqueCO:{kind:'ext',name:'Tanques de monóxido de carbono',sub:'CO · 0,35 × 0,95 m',medida:[.35,.95],cost:6,gas:['CO','Monóxido de carbono',0xf2c232],
+ tanqueCO:{kind:'ext',name:'Tanques de monóxido de carbono',sub:'CO · 0,45 × 1,40 m',medida:[.45,1.4],cost:6,gas:['CO','Monóxido de carbono',0xf2c232],
    desc:'MOXIE separa el CO₂ en oxígeno y monóxido de carbono. El CO se guarda para fabricar metano. ¡Es tóxico: nunca dentro del hábitat!',fact:'<span class="f">2 CO₂ → 2 CO + O₂</span>: así trabajaba el MOXIE de Perseverance.'},
  taladro:{kind:'ext',name:'Taladro de hielo',w:1250,cost:15,prio:8,
    desc:'Saca 40 kg de hielo por día. Sólo se puede poner sobre hielo: activá el radar.',fact:'1.250 W ≈ 40 kg/día × 0,75 kWh/kg ÷ 24 h.'},
@@ -3650,9 +3719,10 @@ const TRAD={
  sanitarios:[['Toilets and showers','Bagni e docce'],['Hygiene','Igiene'],['Toilets and water-saving showers. Hygiene keeps the crew healthy and in a good mood.','Bagni e docce a basso consumo. L\'igiene mantiene l\'equipaggio sano e di buon umore.']],
  krusty:[['KRUSTY reactor','Reattore KRUSTY'],['Nuclear','Nucleare'],['Small nuclear reactor from the Kilopower project: 10,000 W day and night.','Piccolo reattore nucleare del progetto Kilopower: 10.000 W giorno e notte.']],
  metano:[['Methane tanks','Serbatoi di metano'],['Energy storage','Accumulo di energia'],['Six methane cylinders store spare energy; a fuel cell turns it back into electricity at night. 432 kWh, 2 × 2.','Due enormi serbatoi accumulano l\'energia in eccesso come metano; di notte una cella a combustibile la restituisce. 432 kWh, 2 × 2.']],
+ almacen:[['Supply storage','Magazzino di riserva'],['Shelves and sealed containers','Scaffali e contenitori sigillati'],['Keeps an emergency reserve of water, oxygen and food in sealed containers. When there is extra it fills up by itself; when something runs out, the base uses it automatically. What is stored is not lost even if supplies are taken away.','Conserva una riserva di emergenza di acqua, ossigeno e cibo in contenitori sigillati. Quando ce n\'è in più si riempie da sola; quando qualcosa finisce, la base la usa automaticamente. Ciò che è conservato non si perde anche se portano via risorse.'],['Long missions carry reserves for weeks: the International Space Station keeps food and water for several months in case a cargo ship is late.','Le missioni lunghe portano riserve per settimane: la Stazione Spaziale Internazionale conserva cibo e acqua per diversi mesi nel caso un cargo ritardi.']],
  observatorio:[['Observatory','Osservatorio'],['Telescope','Telescopio'],['A dome with a 40 cm telescope. From Mars you can see the Earth and the Moon, Jupiter and its moons, Saturn\'s rings and even objects coming from other stars. Go in with your cadet and look through the telescope.','Cupola con un telescopio da 40 cm. Da Marte si vedono la Terra con la Luna, Giove e le sue lune, gli anelli di Saturno e perfino oggetti che arrivano da altre stelle. Entra con il tuo cadetto e guarda nel telescopio.'],['The Martian atmosphere has only <b>0.6 %</b> of Earth\'s pressure and there are no city lights: the night sky is very dark.','L\'atmosfera di Marte ha appena lo <b>0,6 %</b> della pressione terrestre e non ci sono luci di città: il cielo notturno è scurissimo.']],
  investigacion:[['Research habitat','Habitat di ricerca'],['Lab and office','Laboratorio e ufficio'],['Large lab and office with desks, ergonomic chairs, lights and computers. Meaningful work raises sanity.','Grande laboratorio e ufficio con scrivanie, sedie ergonomiche, luci e computer. Il lavoro con uno scopo migliora la mente.']],
- tanqueO2:[['Oxygen tanks','Bombole di ossigeno'],'',['Three 0.6 × 1.90 m cylinders of pressurized oxygen for emergencies and spacesuits.','Tre bombole da 0,6 × 1,90 m di ossigeno per emergenze e tute.']],
+ tanqueO2:[['Oxygen tanks','Bombole di ossigeno'],'',['Three 0.5 × 1.40 m cylinders of pressurized oxygen for emergencies and spacesuits.','Tre bombole da 0,5 × 1,40 m di ossigeno per emergenze e tute.']],
  tanqueN2:[['Nitrogen tanks','Bombole di azoto'],'',['Nitrogen to mix with oxygen for Earth-like air.','Azoto da mescolare all\'ossigeno per un\'aria come quella terrestre.']],
  tanqueCH4:[['Methane cylinders','Bombole di metano'],'',['Small methane cylinders for tools and vehicles.','Piccole bombole di metano per attrezzi e veicoli.']],
  tanqueH2:[['Hydrogen tanks','Bombole di idrogeno'],'',['Three hydrogen cylinders from water electrolysis.','Tre bombole di idrogeno dall\'elettrolisi.']],
@@ -3694,7 +3764,7 @@ const ICONS={
  bienestar:'<circle cx="12" cy="6.8" r="3.2"/><path d="M5.5 20.5c.6-4 3.2-6.4 6.5-6.4s5.9 2.4 6.5 6.4"/>',
 };
 const CATS=[
- {id:'habitat',items:['esclusa','dormitorio','investigacion','observatorio']},
+ {id:'habitat',items:['esclusa','dormitorio','investigacion','observatorio','almacen']},
  {id:'energia',items:['solar','krusty','metano','sofc','distribuidor','reflector']},
  {id:'oxigeno',items:['moxie','tanqueO2','tanqueN2','tanqueCH4','tanqueH2','tanqueCO','plasticos']},
  {id:'agua',items:['taladro','agua']},
@@ -4022,7 +4092,7 @@ function step(h){
   let nPil=0;
   for(const p of PILARES){if(!S.pilares[p.id]||!pilarCumple(p))continue;nPil++;
     if(p.costo.food)add('food',-p.costo.food*S.crew*d);if(p.costo.water)add('water',-p.costo.water*S.crew*d);if(p.costo.supp)R.supp-=p.costo.supp*S.crew*d}
-  const zero={};for(const k of['o2','water','food','supp'])if(R[k]<=0){R[k]=0;zero[k]=true}
+  usarReserva(R);const zero={};for(const k of['o2','water','food','supp'])if(R[k]<=0){R[k]=0;zero[k]=true}
   R.o2=Math.min(R.o2,capGas('o2'));R.ch4=Math.min(R.ch4,capGas('ch4'));
   const a=Math.min(1,h/8);for(const k in rate)S.rate[k]=(S.rate[k]??rate[k])*(1-a)+rate[k]*a;
   // Tornado: sin anclajes puede dañar estructuras exteriores
@@ -4052,7 +4122,7 @@ function cambiarClima(){
   if(S.climaOn===false){S.clima='templado';S.climaHoras=24;return}
   const dif=DIFICULTAD[OPC.dificultad],antes=S.clima;
   if(antes!=='templado'){S.clima='templado';S.climaHoras=20+rnd()*24;if(antes==='tornado'){S.limpiezaSolar=24;toast('Clima templado. El tornado barrió el polvo de los paneles: producen 10 % más durante un sol.','good')}else toast('Pasó la ventisca: clima templado. Los paneles y los taladros vuelven a trabajar normal.','good')}
-  else if(rnd()<dif.climaExtremo){
+  else if(false&&rnd()<dif.climaExtremo){
     if(rnd()<.6){S.clima='ventisca';S.climaHoras=16+rnd()*20;toast('Ventisca: viento helado cargado de polvo. Los paneles producen el 20 %, la calefacción gasta 25 % más y nadie puede salir, así que los taladros se detienen. Apagá lo que no sea vital.','bad')}
     else{S.clima='tornado';S.climaHoras=6+rnd()*8;toast('¡Tornado de polvo! Puede dañar paneles, reactores, tanques y taladros. Activá los anclajes en Protección (usan 1.000 W).','bad')}
     Sonido.efecto('alerta');
@@ -4473,6 +4543,12 @@ function interiorModel(type,sh){
     {const q=lugar(cil?4:3);for(let k=0;k<3;k++)B(.25,.32,.03,[MI.azul,MI.blanco,MI.verde][k],-.28+k*.28,.7,0,q);B(.85,.02,.02,MI.metal,0,.88,.02,q)}
     if(cil){const q=lugar(5);C(.2,.7,MI.blanco,-.15,.35,0,q,16);B(.3,.5,.3,MI.gris,.2,.25,0,q);B(.15,.1,.01,MI.pantV,.2,.4,.16,q)}
     for(const z of(cil?[-1.4,1.4]:[0]))B(cil?4.4:1.6,.05,.05,MI.azul,0,1.5,z);
+  }else if(type==='almacen'){
+    const caja=(q,x,z,w,h,col)=>{B(w,h,w*.8,col,x,h/2,z,q);B(w*1.01,.02,w*.81,MI.negro,x,h*.5,z,q)};
+    for(const k of[0,1,2,3]){const q=lugar(k);estante(q,.85,1.1);caja(q,-.25,.05,.2,.16,[MI.naranja,MI.azul,MI.verde,MI.blanco][k]);caja(q,.2,.05,.24,.18,MI.madera)}
+    {const q=G(0,0,0);for(const[x,z,c]of[[-.25,-.1,MI.azul],[.05,.15,MI.blanco],[.3,-.12,MI.azul]]){C(.13,.42,c,x,.21,z,q,16);C(.135,.03,MI.metal,x,.42,z,q,16)}
+      B(.5,.06,.5,MI.madera,0,.03,.45,q);for(const[x,y]of[[-.12,.17],[.12,.17],[0,.33]])B(.22,.2,.22,MI.naranja,x,y,.45,q);col.push({x:0,z:.1,hw:.45,hd:.45,ry:0})}
+    if(cil){caja(lugar(4),0,0,.4,.35,MI.gris);estante(lugar(5),.8,1)}
   }else if(type==='observatorio'){
     {const q=G(0,0,0);C(.36,.02,MI.alfombra,0,.01,0,q,32);C(.09,.62,MI.gris,0,.31,0,q,14,.13);C(.16,.05,MI.metal,0,.64,0,q,18);
       const mo=new T3.Group();mo.position.set(0,.7,0);q.add(mo);B(.1,.14,.22,MI.osc,0,.05,0,mo);
@@ -4684,7 +4760,7 @@ function extModel(type,opt){
      for(let k=0;k<8;k++){const a=k/8*Math.PI*2,sg=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),CAMPO_RAD.signo);sg.rotation.x=-Math.PI/2;sg.rotation.z=-a;sg.position.set(Math.sin(a)*4.85,.05,Math.cos(a)*4.85);campo.add(sg)}
      campo.traverse(o=>{o.raycast=()=>{}});g.add(campo);g.userData.campo=campo}
   }else if(type==='metano'&&window.Modelos3D){
-    g.add(Modelos3D.tanquesMetano());g.userData.caja=new THREE.Vector3(1.2,.15,1.65);
+    {const tm=Modelos3D.tanquesMetano();const bb=new THREE.Box3().setFromObject(tm),al=bb.max.y-bb.min.y;if(al>.01){tm.scale.y*=1.48/al;tm.position.y-=bb.min.y*1.48/al}g.add(tm)}g.userData.caja=new THREE.Vector3(1.2,.15,1.65); // misma altura que los demás tanques
   }else if(type==='taladro'&&window.Modelos3D){
     const b=Modelos3D.barrena();b.g.scale.setScalar(.27);g.add(b.g);g.userData.animar=b.animar;g.userData.caja=new THREE.Vector3(0,.1,.6);
     if(opt&&opt.shield){const anillo=mesh(new THREE.TorusGeometry(.85,.22,8,28),M.shield);anillo.rotation.x=Math.PI/2;anillo.scale.z=.6;anillo.position.y=.1;g.add(anillo)}
@@ -5289,19 +5365,23 @@ function camaraGranja(){
    Cada tanto llega una ventisca corta. 30 s antes aparece «¡Una tormenta se acerca!» durante 5 s;
    mientras dura suena el viento fuerte. Al terminar deja daños para reparar con los minijuegos:
    cables cortados, paneles sucios, antenas desincronizadas y regolito caído de una cúpula. */
-function programarTormenta(){S.tormenta={en:900+Math.random()*420,activa:false,avisada:false,dura:0}}
+// una tormenta (ventisca o tornado) cada 2 soles de juego; dura 1, 2 o 3 minutos
+function programarTormenta(){S.tormenta={en:2*24*HOUR_SEC*(.95+Math.random()*.1),activa:false,avisada:false,dura:0,tipo:Math.random()<.6?'ventisca':'tornado'}}
+// no hay tormentas hasta que los robots cubren solos de regolito las construcciones (si no, el jugador podría quedar trabado)
+const tormentasHabilitadas=()=>!!S&&(OPC.libre||!!S.robotsAvisados);
 function updateTormenta(dt){
   if(enIntro||S.over)return;if(S.climaOn===false){alertaTormenta(dt);return}if(!S.tormenta)programarTormenta();const T=S.tormenta;const v=dt*(speed||0);if(!v){return}alertaTormenta(dt);
-  if(!T.activa){T.en-=v;
-    if(!T.avisada&&T.en<=30){T.avisada=true;const a=$('#avisoTormenta');a.hidden=false;Sonido.efecto('alerta');clearTimeout(a._t);a._t=setTimeout(()=>a.hidden=true,5000)}
-    if(T.en<=0){T.activa=true;T.dura=45+Math.random()*20;T.clima0=S.clima;S.clima='ventisca';S.climaHoras=99;Sonido.tormenta(true);if(S.hack&&S.hack.n===1&&!S.hack.activo&&S.hack.prox<480)S.hack.prox=0;{S.urgentes=S.urgentes||[];const adentro=['sellos','tablero'].filter(k=>REPARACIONES[k].puede()&&!S.urgentes.includes(k));if(adentro.length){const k=adentro[Math.floor(Math.random()*adentro.length)];REPARACIONES[k].aplicar();S.urgentes.push(k);setTimeout(()=>{try{revisarUrgentes()}catch(_){}},50)}}toast('Ventisca: los paneles se repliegan. Esperá adentro a que pase.','bad')}}
+  if(!T.activa){if(!tormentasHabilitadas())return;if(!T.tipo)T.tipo=Math.random()<.6?'ventisca':'tornado';T.en-=v;
+    // 10 segundos antes: cuenta regresiva arriba y todos vuelven solos al hábitat
+    if(!T.avisada&&T.en<=10){T.avisada=true;Sonido.efecto('alerta');toast(L3(['¡Se acerca ','Incoming ','Arriva '])+t(T.tipo)+L3(['! En 10 segundos: todos al hábitat.','! In 10 seconds: everyone inside.','! Tra 10 secondi: tutti dentro.']),'bad')}
+    if(T.en<=0){T.activa=true;T.dura=[60,120,180][Math.floor(Math.random()*3)];T.clima0=S.clima;S.clima=T.tipo;S.climaHoras=99;Sonido.tormenta(true);if(S.hack&&S.hack.n===1&&!S.hack.activo&&S.hack.prox<480)S.hack.prox=0;{S.urgentes=S.urgentes||[];const adentro=['sellos','tablero'].filter(k=>REPARACIONES[k].puede()&&!S.urgentes.includes(k));if(adentro.length){const k=adentro[Math.floor(Math.random()*adentro.length)];REPARACIONES[k].aplicar();S.urgentes.push(k);setTimeout(()=>{try{revisarUrgentes()}catch(_){}},50)}}toast(T.tipo==='tornado'?L3(['¡Tornado de polvo! Puede dañar lo que está afuera. Esperá adentro.','Dust tornado! It can damage what is outside. Wait inside.','Tornado di polvere! Può danneggiare ciò che è fuori. Aspetta dentro.']):L3(['Ventisca: los paneles se repliegan. Esperá adentro a que pase.','Blizzard: the panels fold away. Wait inside until it passes.','Bufera: i pannelli si ripiegano. Aspetta dentro che passi.']),'bad')}}
   else{T.dura-=v;if(T.dura<=0){T.activa=false;S.clima='templado';S.climaHoras=20+rnd()*20;Sonido.tormenta(false);dañosTormenta();programarTormenta()}}
 }
 // Cuánto falta para que termine la tormenta (a la izquierda de la barra superior derecha)
 function updateTimerTormenta(){
   const el=$('#timerTormenta');if(!S||enIntro||S.over||enGranja){el.hidden=true;return}
   const T=S.tormenta,act=T&&T.activa;let seg=null,nombre='';
-  if(act){seg=T.dura;nombre=t('ventisca')}else if(S.clima!=='templado'){seg=S.climaHoras*HOUR_SEC;nombre=t(S.clima)}
+  if(act){seg=T.dura;nombre=t(T.tipo||'ventisca')}else if(tormentaInminente()){seg=T.en;nombre=L3(['Llega: ','Incoming: ','Arriva: '])+t(T.tipo||'ventisca')}else if(S.clima!=='templado'){seg=S.climaHoras*HOUR_SEC;nombre=t(S.clima)}
   if(seg==null){el.hidden=true;return}
   seg=Math.max(0,Math.ceil(seg));$('#ttNombre').textContent=nombre;$('#ttTiempo').textContent=Math.floor(seg/60)+':'+String(seg%60).padStart(2,'0');el.hidden=false;
   const r=$('#clockbox').getBoundingClientRect(),w=el.offsetWidth,hh=el.offsetHeight;
@@ -5660,9 +5740,10 @@ function renderInfo(){
   {const habil={mjCab:m.cableCortado,mjLim:m.sucio>.05,mjKru:m.sucio>.05,mjMox:m.desajustado,mjSen:m.desinc,mjTal:m.trabado||m.perforado===false,mjAnt:m.desalineada};
    for(const id in habil){const b=$('#'+id);if(b&&!habil[id]){b.disabled=true;b.title='Sólo cuando una misión lo pide: ahora no hace falta.'}}}
   {const x=$('#info .btns'),bt=(id,txt)=>{const b=document.createElement('button');b.className='btn';b.id=id;b.textContent=txt;x.insertBefore(b,$('#mov'));return b};
+   if(m.type==='almacen'){const V=S.reserva||{water:0,o2:0,food:0},bx=document.createElement('div');bx.className='reserva';bx.innerHTML=[['water','💧',L3(['Agua','Water','Acqua']),'L'],['o2','🫧',L3(['Oxígeno','Oxygen','Ossigeno']),'kg'],['food','🥬',L3(['Comida','Food','Cibo']),'kg']].map(([k,ic,n,u])=>{const cap=capReserva(k);return '<div class="row"><span>'+ic+' '+n+'</span><span>'+fmt(V[k]||0,0)+' / '+fmt(cap,0)+' '+u+'</span></div><i class="rb"><b style="width:'+(cap?Math.round((V[k]||0)/cap*100):0)+'%"></b></i>'}).join('');const btns=$('#info').querySelector('.btns');if(btns)btns.before(bx)}
    if(m.type==='esclusa')bt('btRover',modoRover?'Volver al contenedor':'Manejar el rover').onclick=()=>manejarRover(!modoRover);
    if(m.type==='esclusa'&&PJ.length>=5)bt('btExped',L3(['Planificar expedición','Plan an expedition','Pianifica una spedizione'])).onclick=()=>abrirExpedicion();
-   if(m.type==='comms'&&hackActivo())bt('btTerminal',L3(['⚠ Terminal de emergencia','⚠ Emergency terminal','⚠ Terminale di emergenza'])).onclick=()=>abrirTerminal();
+   if(PC_SALAS.includes(m.type)&&hackActivo()&&salaPCdelCadete()===m)bt('btPuertas',S.hack.puertas===m.id?'🔓 '+L3(['Abrir puertas','Unlock doors','Apri porte']):'🚪 '+L3(['Cerrar puertas','Lock doors','Chiudi porte'])).onclick=()=>{cerrarPuertasSala(S.hack.puertas!==m.id);renderInfo()};
    if(m.type==='control'||m.type==='investigacion'||m.type==='comms')bt('btCompu',L3(['Usar la computadora','Use the computer','Usa il computer'])).onclick=()=>abrirCompu();
    if(m.type==='observatorio')bt('btTele',L3(['Mirar por el telescopio','Look through the telescope','Guarda nel telescopio'])).onclick=()=>{const C=cadete();if(C&&zonaDe(C.g.position).m!==m&&modoCadete!=='auto'){avisoCentro(L3(['Llevá a tu cadete al observatorio.','Take your cadet to the observatory.','Porta il tuo cadetto all\'osservatorio.']));return}abrirTelescopio()};
    if(m.type==='ocio')bt('btRadio',Radio.on?L3(['Apagar la radio','Turn off the radio','Spegni la radio']):L3(['Encender la radio (Wagner)','Turn on the radio (Wagner)','Accendi la radio (Wagner)'])).onclick=()=>{if(Radio.on){Radio.pausar()}else{Radio.iniciar();toast(L3(['Radio: «La entrada de los dioses en el Valhalla», de Richard Wagner.','Radio: «Entry of the Gods into Valhalla», by Richard Wagner.','Radio: «Ingresso degli dei nel Walhalla», di Richard Wagner.']),'good')}renderInfo()};
@@ -5742,21 +5823,39 @@ const hayTormenta=()=>!!S&&(S.clima!=='templado'||!!(S.tormenta&&S.tormenta.acti
 // la tormenta todavía no llegó pero ya sonó el aviso: todos tienen que volver
 // Minimapa: la base vista desde arriba con un ícono por habitación. En tercera persona gira con la cámara;
 // en primera persona se centra en el cadete y su frente queda arriba.
-const ICONO_MAPA={control:'🖥',dormitorio:'🛏',investigacion:'🔬',esclusa:'🚪',agua:'💧',moxie:'O₂',cocina:'🍳',granja:'🌱',comms:'📡',medico:'✚',ocio:'🏃',bano:'🚿',refugio:'☢',
+const ICONO_MAPA={almacen:'📦',observatorio:'🔭',control:'🖥',dormitorio:'🛏',investigacion:'🔬',esclusa:'🚪',agua:'💧',moxie:'O₂',cocina:'🍳',granja:'🌱',comms:'📡',medico:'✚',ocio:'🏃',bano:'🚿',refugio:'☢',
   krusty:'☢',solar:'☀',metano:'CH₄',taladro:'⛏',reflector:'💡',antena:'📡',distribuidor:'⚡',sofc:'🔋',plasticos:'♻',tanqueCO:'CO'};
 let mmT=0;
+// ---- almacén de reservas: cada uno guarda hasta 200 L de agua, 30 kg de oxígeno y 40 kg de comida ----
+const RES_CAP={water:200,o2:30,food:40};
+const capReserva=k=>RES_CAP[k]*S.mods.filter(m=>m.type==='almacen'&&m.on!==false&&!m.obra).length;
+function usarReserva(R){S.reserva=S.reserva||{water:0,o2:0,food:0};const V=S.reserva;
+  for(const k of['water','o2','food']){const cap=capReserva(k);if(V[k]>cap)V[k]=cap;
+    // se llena de a poco sólo si hay de sobra (más del doble de lo que entra en la reserva)
+    if(cap>0&&V[k]<cap&&R[k]>Math.max(cap*2,10)){const d=Math.min(cap-V[k],R[k]*.01+.2);V[k]+=d;R[k]-=d}
+    // si se acaba, la base saca de la reserva
+    if(R[k]<1&&V[k]>0){const d=Math.min(V[k],5);V[k]-=d;R[k]+=d;if(!S.avisoReserva||S.avisoReserva!==k){S.avisoReserva=k;toast(L3(['Se usa la reserva del almacén: ','Using the storage reserve: ','Si usa la riserva del magazzino: '])+({water:L3(['agua','water','acqua']),o2:L3(['oxígeno','oxygen','ossigeno']),food:L3(['comida','food','cibo'])})[k]+'.','rad')}}}}
+// adónde tiene que ir el cadete ahora: la actividad pedida o la computadora durante el hackeo
+function objetivoMapa(){const C=cadete();if(!C)return null;
+  if(typeof hackActivo==='function'&&hackActivo()){const m=pcMasCercana&&pcMasCercana();if(m)return m.obj.position}
+  if(C.actividad&&C.dest&&C.dest.m)return C.dest.m.obj.position;return null}
+function salaDe(p){const z=zonaDe(p);return z.tipo==='dom'?nom(z.m.type):z.tipo==='tunel'?L3(['Túnel','Tunnel','Tunnel']):L3(['Afuera','Outside','Fuori'])}
 function updateMinimapa(dt){
   {const n=$('#astroN');if(n&&S&&n.textContent!==String(S.crew+1))n.textContent=S.crew+1}
   const cv=$('#minimapa');if(!cv||!S)return;mmT-=dt;if(mmT>0&&!(modoCadete==='auto'&&!modoRover&&cv.style.display!=='none'))return;mmT=.08;
   // sólo mientras se maneja al personaje (primera o tercera persona) o el rover
   const controlando=modoCadete!=='auto'||modoRover;document.body.classList.toggle('controlando',controlando);
-  const ver=controlando&&!enIntro&&!MJ&&!S.over;cv.style.display=ver?'':'none';if(!ver)return;
+  const ver=controlando&&!enIntro&&!MJ&&!S.over;cv.style.display=ver?'':'none';
+  {const lab=$('#mmSala');if(lab){const C0=cadete();lab.hidden=!(ver&&C0&&!modoRover);if(!lab.hidden){const ob=objetivoMapa(),txt='📍 '+salaDe(C0.g.position)+(ob?'   🎯 '+salaDe(ob):'');if(lab.textContent!==txt)lab.textContent=txt}}}
+  if(!ver)return;
   const c=cv.getContext('2d'),R=170; // 4,2 píxeles (de 340) por metro: ~40 m de diámetro
   const C=cadete(),fp=modoCadete==='fp'&&C;let cx,cz,ang;
   if(modoRover&&S.rover){cx=S.rover.x;cz=S.rover.z;ang=(S.rover.yaw||0)+Math.PI}
-  else if(fp){cx=C.g.position.x;cz=C.g.position.z;ang=C.yaw+Math.PI}
-  else{cx=camS.tx;cz=camS.tz;ang=camS.yaw}
-  const E=fp?11:modoRover?6:8.5; // píxeles (de 340) por metro
+  let E=modoRover?6:8.5; // píxeles (de 340) por metro
+  if(fp){// toda la base, con el norte arriba
+    const ds=S.mods.filter(m=>DEF[m.type].kind==='dome'&&m.obj.visible!==false);const cb=ds.reduce((a,m)=>a.add(m.obj.position),new THREE.Vector3()).multiplyScalar(1/Math.max(1,ds.length));
+    let rad=8;for(const m of ds)rad=Math.max(rad,m.obj.position.distanceTo(cb)+4.5);rad=Math.max(rad,C.g.position.distanceTo(cb)+2);cx=cb.x;cz=cb.z;ang=0;E=(R-16)/rad}
+  else if(modoRover&&S.rover){}else{cx=camS.tx;cz=camS.tz;ang=camS.yaw}
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,340,340);c.save();c.beginPath();c.arc(R,R,R-2,0,Math.PI*2);c.clip();
   c.fillStyle='#3a2216';c.fillRect(0,0,340,340);
   c.translate(R,R);c.rotate(ang);c.scale(E,E);c.translate(-cx,-cz);
@@ -5781,7 +5880,11 @@ function updateMinimapa(dt){
   c.shadowBlur=0;
   // vos: flecha en el centro (en tercera persona, la mira de la cámara)
   c.translate(R,R);c.fillStyle='#ff8a1e';c.strokeStyle='#fff';c.lineWidth=2;
-  if(fp||modoRover){c.beginPath();c.moveTo(0,-14);c.lineTo(9,10);c.lineTo(0,5);c.lineTo(-9,10);c.closePath();c.fill();c.stroke()}
+  // objetivo (actividad, misión del hackeo): círculo que late y flecha en el borde si queda afuera
+  {const ob=objetivoMapa();if(ob){const dx=(ob.x-cx)*E,dz=(ob.z-cz)*E,ox=dx*co-dz*si,oy=dx*si+dz*co,dd=Math.hypot(ox,oy),k=Math.min(1,(R-14)/Math.max(1,dd)),pul=.5+.5*Math.sin(clockT*6);
+    c.strokeStyle='rgba(255,214,64,'+(.6+.4*pul)+')';c.lineWidth=3;c.beginPath();c.arc(ox*k,oy*k,8+pul*5,0,Math.PI*2);c.stroke();c.fillStyle="#ffd640";c.beginPath();c.arc(ox*k,oy*k,3.5,0,Math.PI*2);c.fill()}c.fillStyle="#ff8a1e";c.strokeStyle="#fff";c.lineWidth=2}
+  if(fp){const p=C.g.position,dx=(p.x-cx)*E,dz=(p.z-cz)*E;c.save();c.translate(dx,dz);c.rotate(Math.PI-C.yaw);c.beginPath();c.moveTo(0,-13);c.lineTo(8,9);c.lineTo(0,4);c.lineTo(-8,9);c.closePath();c.fill();c.stroke();c.restore()}
+  else if(modoRover){c.beginPath();c.moveTo(0,-14);c.lineTo(9,10);c.lineTo(0,5);c.lineTo(-9,10);c.closePath();c.fill();c.stroke()}
   else{c.strokeStyle='rgba(255,255,255,.8)';c.beginPath();c.moveTo(-8,0);c.lineTo(8,0);c.moveTo(0,-8);c.lineTo(0,8);c.stroke()}
   c.restore();
   // norte
@@ -5790,34 +5893,61 @@ function updateMinimapa(dt){
 // ---------- Radio de la sala de ocio: «La entrada de los dioses en el Valhalla» (Wagner, El oro del Rin, 1869) ----------
 // Arreglo sintetizado (metales, cuerdas, tuba y timbales) a partir del motivo del Valhalla; la obra es de dominio público.
 const Radio=(function(){
-  let on=false,pausada=false,t0=0,prox=0,idx=0,timer=null,gan=null,nodos=[],tPausa=0;
-  const N=n=>440*Math.pow(2,(n-69)/12);
-  // [compás.tiempo inicial (negras), duración (negras), nota MIDI] — Re♭ mayor, 52 negras por minuto
+  // Orquesta: metales con ataque y vibrato, cuerdas en ensamble, arpas en arpegio (el «puente del arcoíris»), tubas, timbales y platillos,
+  // todo con una sala de concierto (reverberación por convolución) y pequeñas imprecisiones humanas de tiempo y volumen.
+  let on=false,pausada=false,timer=null,bus=null,mezcla=null,nodos=[],tPausa=0,prox=0,vuelta=0;
+  const N=n=>440*Math.pow(2,(n-69)/12),NEGRA=60/54,LARGO=68;
   const MEL=[[0,2,61],[2,1.5,56],[3.5,.5,61],[4,2,65],[6,1,63],[7,1,61],[8,3,68],[11,1,66],[12,4,65],
     [16,2,63],[18,1.5,61],[19.5,.5,63],[20,2,65],[22,2,70],[24,3,68],[27,1,66],[28,4,65],
     [32,2,73],[34,1.5,68],[35.5,.5,73],[36,2,77],[38,1,75],[39,1,73],[40,3,80],[43,1,78],[44,4,77],
     [48,2,75],[50,1,73],[51,1,72],[52,2,70],[54,2,68],[56,2,66],[58,2,65],[60,4,61],[64,4,61]];
   const BAJO=[[0,4,37],[4,4,41],[8,4,44],[12,4,41],[16,4,39],[20,4,41],[24,4,44],[28,4,41],[32,4,37],[36,4,41],[40,4,44],[44,4,41],[48,4,39],[52,4,42],[56,4,44],[60,8,37]];
   const ACORD=[[0,8,[61,65,68]],[8,8,[61,65,68]],[16,8,[63,66,70]],[24,8,[61,65,68]],[32,8,[61,65,68]],[40,8,[61,65,68]],[48,8,[63,66,70]],[56,4,[61,66,70]],[60,8,[61,65,68]]];
-  const LARGO=68,NEGRA=60/52;
-  function ctx(){Sonido.iniciar();return Sonido._ctx()}
-  function metal(c,t,d,f,v){const o1=c.createOscillator(),o2=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain();o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=f;o2.frequency.value=f*1.004;
-    fl.type='lowpass';fl.frequency.setValueAtTime(600,t);fl.frequency.linearRampToValueAtTime(2400,t+.12);fl.frequency.linearRampToValueAtTime(1500,t+d);fl.Q.value=1.2;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.09);g.gain.setValueAtTime(v,t+Math.max(.1,d-.15));g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);
-    o1.connect(fl);o2.connect(fl);fl.connect(g);g.connect(gan);o1.start(t);o2.start(t);o1.stop(t+d+.3);o2.stop(t+d+.3);nodos.push(o1,o2)}
-  function cuerdas(c,t,d,f,v){const o=c.createOscillator(),fl=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();o.type='sawtooth';o.frequency.value=f;lfo.frequency.value=5.2;lg.gain.value=f*.006;lfo.connect(lg);lg.connect(o.frequency);
-    fl.type='lowpass';fl.frequency.value=1100;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.5);g.gain.setValueAtTime(v,t+d-.3);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);
-    o.connect(fl);fl.connect(g);g.connect(gan);o.start(t);lfo.start(t);o.stop(t+d+.5);lfo.stop(t+d+.5);nodos.push(o,lfo)}
-  function timbal(c,t,v){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(58,t+.5);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g);g.connect(gan);o.start(t);o.stop(t+1.2);nodos.push(o)}
-  function programar(){const c=ctx();if(!c||!on||pausada)return;const ahora=c.currentTime;
-    while(prox<ahora+1.5){const vuelta=Math.floor(idx/1),base=t0+vuelta*LARGO*NEGRA;
-      for(const[b,d,n]of MEL)metal(c,base+b*NEGRA,d*NEGRA,N(n),.07);
-      for(const[b,d,n]of BAJO){metal(c,base+b*NEGRA,d*NEGRA*.95,N(n),.05);timbal(c,base+b*NEGRA,.25)}
-      for(const[b,d,ac]of ACORD)ac.forEach(n=>cuerdas(c,base+b*NEGRA,d*NEGRA,N(n-12),.018));
-      idx++;prox=base+LARGO*NEGRA}}
-  function iniciar(){const c=ctx();if(!c)return;if(c.state==='suspended')c.resume();parar(true);gan=c.createGain();gan.gain.value=.9*Ajustes.get('musica')/.5;gan.connect(Sonido._salida());
-    on=true;pausada=false;idx=0;t0=c.currentTime+.15;prox=t0;programar();timer=setInterval(programar,400);pintar()}
-  function parar(silencio){if(timer)clearInterval(timer);timer=null;nodos.forEach(o=>{try{o.stop()}catch(_){}});nodos=[];if(gan){try{gan.disconnect()}catch(_){}gan=null}if(!silencio){on=false;pintar()}}
+  const hum=()=>(Math.random()-.5)*.018,vel=v=>v*(.9+Math.random()*.2);
+  function ctx(){Sonido.iniciar&&Sonido.iniciar();return Sonido._ctx&&Sonido._ctx()}
+  function impulso(c){const L=Math.floor(c.sampleRate*3.4),b=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<L;i++){const x=i/L;d[i]=(Math.random()*2-1)*Math.pow(1-x,3)*(i<c.sampleRate*.02?i/(c.sampleRate*.02):1)}}return b}
+  function montar(c){bus=c.createGain();bus.gain.value=Math.max(.2,Ajustes.get('musica')/.5)*.85;mezcla=c.createGain();
+    const comp=c.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.attack.value=.02;comp.release.value=.3;
+    const seco=c.createGain();seco.gain.value=.75;const sala=c.createConvolver();sala.buffer=impulso(c);const hum2=c.createGain();hum2.gain.value=.6;
+    const brillo=c.createBiquadFilter();brillo.type='highshelf';brillo.frequency.value=6000;brillo.gain.value=-6;
+    mezcla.connect(seco);seco.connect(comp);mezcla.connect(sala);sala.connect(hum2);hum2.connect(comp);comp.connect(brillo);brillo.connect(bus);bus.connect(Sonido._salida())}
+  function vib(c,t,d,f,prof,ret){const o=c.createOscillator(),g=c.createGain();o.frequency.value=4.6+Math.random()*1.2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(f*prof,t+ret);o.connect(g);o.start(t);o.stop(t+d+1.2);nodos.push(o);return g}
+  // metal (trompas y trompetas): tres osciladores apenas desafinados, «scoop» de afinación al atacar y filtro que se abre
+  function metal(c,t,d,f,v,brillo=4.5){const g=c.createGain(),fl=c.createBiquadFilter();fl.type='lowpass';fl.Q.value=.7;
+    fl.frequency.setValueAtTime(f*1.3,t);fl.frequency.linearRampToValueAtTime(Math.min(6000,f*brillo),t+.12);fl.frequency.linearRampToValueAtTime(Math.min(4200,f*brillo*.7),t+.45);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.linearRampToValueAtTime(v*.78,t+.4);g.gain.setValueAtTime(v*.78,t+Math.max(.42,d-.1));g.gain.linearRampToValueAtTime(.0001,t+d+.35);
+    const vg=vib(c,t,d,f,.0035,Math.min(.7,d*.6));
+    for(const cents of[-7,0,6]){const o=c.createOscillator();o.type='sawtooth';const fr=f*Math.pow(2,cents/1200);o.frequency.setValueAtTime(fr*.982,t);o.frequency.exponentialRampToValueAtTime(fr,t+.07);vg.connect(o.frequency);o.connect(fl);o.start(t);o.stop(t+d+.4);nodos.push(o)}
+    // soplo del ataque
+    const n=c.createBufferSource(),nb=c.createBuffer(1,Math.floor(c.sampleRate*.08),c.sampleRate),x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);n.buffer=nb;const nf=c.createBiquadFilter(),ng=c.createGain();nf.type='bandpass';nf.frequency.value=f*3;nf.Q.value=1;ng.gain.value=v*.6;n.connect(nf);nf.connect(ng);ng.connect(mezcla);n.start(t);nodos.push(n);
+    fl.connect(g);g.connect(mezcla)}
+  // cuerdas: ensamble de cinco instrumentos con ataque lento y vibrato tardío
+  function cuerdas(c,t,d,f,v){const g=c.createGain(),fl=c.createBiquadFilter(),hp=c.createBiquadFilter();fl.type='lowpass';fl.frequency.value=Math.min(5200,f*6);hp.type='highpass';hp.frequency.value=110;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.55);g.gain.setValueAtTime(v,t+Math.max(.6,d-.2));g.gain.linearRampToValueAtTime(.0001,t+d+.9);const vg=vib(c,t,d,f,.004,.5);
+    for(let k=0;k<5;k++){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f*Math.pow(2,((Math.random()-.5)*22)/1200);vg.connect(o.frequency);o.connect(fl);o.start(t+Math.random()*.04);o.stop(t+d+1);nodos.push(o)}
+    fl.connect(hp);hp.connect(g);g.connect(mezcla)}
+  // arpa: cuerda pulsada que se apaga sola
+  function arpa(c,t,f,v){const g=c.createGain(),o=c.createOscillator(),o2=c.createOscillator(),g2=c.createGain();o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.35;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(mezcla);o.start(t);o2.start(t);o.stop(t+1.9);o2.stop(t+1.9);nodos.push(o,o2)}
+  function timbal(c,t,f,v){const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f*1.04,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);o2.frequency.value=f*1.5;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);const g2=c.createGain();g2.gain.value=.3;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(mezcla);o.start(t);o2.start(t);o.stop(t+1.7);o2.stop(t+1.7);nodos.push(o,o2);
+    const n=c.createBufferSource(),nb=c.createBuffer(1,Math.floor(c.sampleRate*.12),c.sampleRate),x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,3);n.buffer=nb;const nf=c.createBiquadFilter(),ng=c.createGain();nf.type='lowpass';nf.frequency.value=900;ng.gain.value=v*.8;n.connect(nf);nf.connect(ng);ng.connect(mezcla);n.start(t);nodos.push(n)}
+  function platillo(c,t,sube,v){const d=sube+2.5,n=c.createBufferSource(),nb=c.createBuffer(1,Math.floor(c.sampleRate*d),c.sampleRate),x=nb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;n.buffer=nb;
+    const hp=c.createBiquadFilter(),g=c.createGain();hp.type='highpass';hp.frequency.value=5500;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*.5,t+sube);g.gain.setValueAtTime(v,t+sube);g.gain.exponentialRampToValueAtTime(.0001,t+sube+2.4);n.connect(hp);hp.connect(g);g.connect(mezcla);n.start(t);n.stop(t+d);nodos.push(n)}
+  function programar(){const c=ctx();if(!c||!on||pausada)return;
+    while(prox<c.currentTime+2){const base=prox,B=b=>base+b*NEGRA;
+      for(const[b,d,n]of MEL){const t=B(b)+hum(),dur=d*NEGRA*.96,v=vel(.032);metal(c,t,dur,N(n),v,5);metal(c,t+.01,dur,N(n-12),v*.8,3.4)}
+      for(const[b,d,n]of BAJO){const t=B(b)+hum();metal(c,t,d*NEGRA*.9,N(n),vel(.026),2.6);cuerdas(c,t,d*NEGRA,N(n),.012);timbal(c,t,N(n<40?n+12:n),vel(.22))}
+      for(const[b,d,ac]of ACORD){for(const n of ac){cuerdas(c,B(b),d*NEGRA,N(n-12),.0065);cuerdas(c,B(b),d*NEGRA,N(n),.0045)}
+        // arpas: arpegios de semicorcheas subiendo y bajando por tres octavas
+        const tonos=[];for(const o of[-12,0,12])for(const n of ac)tonos.push(n+o);const ida=tonos.concat(tonos.slice(1,-1).reverse());
+        for(let k=0;k<d*4;k++)arpa(c,B(b+k/4)+hum()*.4,N(ida[k%ida.length]),vel(.05))}
+      // redobles de timbal y platillos en los clímax
+      for(const fin of[31,63]){for(let k=0;k<12;k++)timbal(c,B(fin-1.5+k*.125),N(49),.05+k*.012)}
+      platillo(c,B(28),4*NEGRA,.05);platillo(c,B(60),2*NEGRA,.045);
+      vuelta++;prox=base+LARGO*NEGRA}}
+  function iniciar(){const c=ctx();if(!c)return;if(c.state==='suspended')c.resume();parar(true);montar(c);on=true;pausada=false;prox=c.currentTime+.2;programar();timer=setInterval(programar,500);pintar()}
+  function parar(silencio){if(timer)clearInterval(timer);timer=null;nodos.forEach(o=>{try{o.stop()}catch(_){}});nodos=[];if(bus){try{bus.disconnect()}catch(_){}bus=null}if(!silencio){on=false;pintar()}}
   function pausar(){if(!on)return;if(pausada){iniciar();return}pausada=true;tPausa=performance.now();parar(true);pintar()}
   function pintar(){const b=$('#radioBtns');if(!b)return;b.hidden=!on;const p=$('#radioPausa');if(p)p.textContent=pausada?'▶':'❚❚';b.classList.toggle('pausada',pausada)}
   // si queda pausada más de 15 segundos, los botones se ocultan
@@ -5858,6 +5988,7 @@ const Ambiente=(function(){
     bano:{fondo:c=>{aire(c,450,.4,.01)},cada:[1.2,3],ev:c=>burbuja(c)},
     refugio:{fondo:c=>{zumb(c,40,.03)},cada:[4,7],ev:c=>blip(c,220,.8,.02)},
     observatorio:{fondo:c=>{zumb(c,42,.012);aire(c,700,.4,.008)},cada:[3,6],ev:c=>{blip(c,880,.9,.015);setTimeout(()=>blip(c,1320,.9,.01),300)}},
+    almacen:{fondo:c=>{aire(c,260,.5,.012)},cada:[4,8],ev:c=>chas(c,900,.25,.03)},
     tunel:{fondo:c=>{aire(c,300,.4,.015);zumb(c,48,.015)},cada:[5,9],ev:c=>chas(c,800,.5,.02)},
   };
   function poner(tipo){if(tipo===actual)return;const c=Sonido._ctx&&Sonido._ctx();if(!c)return;const viejo=gan,vf=fuentes;
@@ -5868,7 +5999,13 @@ const Ambiente=(function(){
   return{poner};
 })();
 let ambT=0;
-function updateAudioBase(dt){
+// chip abajo al centro: «yendo a…» y la barra de progreso de la actividad
+function updateChipActividad(){const ch=$('#chipActividad');if(!ch||!S)return;const C=cadete(),A=C&&C.actividad&&ACTIVIDADES[C.actividad];
+  if(!A||enIntro){if(!ch.hidden)ch.hidden=true;document.querySelectorAll('.en-curso').forEach(e=>e.classList.remove('en-curso'));return}
+  const yendo=C.estado==='caminar',p=yendo?0:Math.max(0,Math.min(1,1-(C.t||0)/A.dur));
+  const txt=(yendo?'🚶 '+L3(['En camino: ','On the way: ','In cammino: ']):'⏳ ')+NOMBRE+' '+A.txt;if($('#caTxt').textContent!==txt)$('#caTxt').textContent=txt;$('#caBar').style.width=Math.round(p*100)+'%';ch.hidden=false;
+  document.querySelectorAll('[data-ac="'+C.actividad+'"],#btnCinta,#btnMed,#btnCom,#btnLla,#btnDor').forEach(b=>{const k=b.dataset.ac||{btnCinta:'cinta',btnMed:'medico',btnCom:'comer',btnLla:'llamada',btnDor:'dormir'}[b.id];b.classList.toggle('en-curso',k===C.actividad)})}
+function updateAudioBase(dt){updateChipActividad();
   ambT-=dt;if(ambT>0||!S)return;ambT=.4;
   const C=cadete(),maneja=C&&modoCadete!=='auto'&&!modoRover&&!enIntro&&!MJ;
   let tipo=null;if(maneja&&!C.fuera){const z=zonaDe(C.g.position);tipo=z.tipo==='dom'?z.m.type:z.tipo==='tunel'?'tunel':null}
@@ -5896,14 +6033,16 @@ function revisarEquipos(){S.equipos=S.equipos||{};
 const tormentaInminente=()=>!!S&&!!S.tormenta&&!S.tormenta.activa&&!!S.tormenta.avisada&&S.tormenta.en>0&&S.climaOn!==false;
 let alarmaT=0,alarmaOn=false;
 function alertaTormenta(dt){
+  // el marco rojo acompaña toda la tormenta (y la cuenta regresiva)
+  document.body.classList.toggle('tormenta-activa',!enIntro&&(hayTormenta()||tormentaInminente()));
   const afuera=PJ.filter(P=>P.fuera).length,on=(tormentaInminente()||hayTormenta()&&afuera>0)&&!enIntro;
   const el=$('#alertaRoja');if(!el)return;
-  if(on){el.hidden=false;document.body.classList.add('alerta-tormenta');
+  if(on){el.hidden=true;document.body.classList.add('alerta-tormenta');
     el.querySelector('b').textContent=L3(['¡ALERTA DE TORMENTA!','STORM ALERT!','ALLERTA TEMPESTA!']);
     el.querySelector('span').textContent=afuera?L3([afuera+(afuera>1?' astronautas afuera: ¡todos al hábitat!':' astronauta afuera: ¡al hábitat!'),afuera+(afuera>1?' astronauts outside: everyone inside!':' astronaut outside: get inside!'),afuera+(afuera>1?' astronauti fuori: tutti dentro!':' astronauta fuori: dentro!')]):L3(['Todos adentro. La tormenta está por llegar.','Everyone is inside. The storm is about to hit.','Tutti dentro. La tempesta sta arrivando.']);
     alarmaT-=dt;if(alarmaT<=0){alarmaT=1.25;Sonido.efecto('alarma')}
     if(!alarmaOn){alarmaOn=true}}
-  else if(alarmaOn){alarmaOn=false;el.hidden=true;document.body.classList.remove('alerta-tormenta');if(hayTormenta())toast(L3(['Todos a salvo dentro del hábitat.','Everyone is safe inside the habitat.','Tutti al sicuro nell\'habitat.']),'good')}
+  else if(alarmaOn){alarmaOn=false;el.hidden=true;if(!hayTormenta())document.body.classList.remove('alerta-tormenta');if(hayTormenta())toast(L3(['Todos a salvo dentro del hábitat.','Everyone is safe inside the habitat.','Tutti al sicuro nell\'habitat.']),'good')}
 }
 function avisoNoConstruir(){avisoCentro('No se puede construir durante la tormenta. Esperá a que pase.');Sonido.efecto('error')}
 function setModoConstruccion(on){
@@ -6021,6 +6160,7 @@ function setTool(ty){if(ty&&moverM)cancelarMover();if(!ty)fichaVisible=false;too
 // Notificaciones: ya no aparecen carteles sobre la pantalla; todo queda en el panel de abajo a la derecha
 const notifs=[];let notifSinLeer=0;
 function toast(msg,kind){
+  if(enIntro)return; // durante el timelapse de carga sólo se ve el recuadro del timelapse
   // aviso breve en pantalla (no se acumulan: ya no hay panel de notificaciones)
   {let cont=$('#avisosBreves');if(!cont){cont=document.createElement('div');cont.id='avisosBreves';$('#juego').appendChild(cont)}
    const el=document.createElement('div');el.className='aviso-breve '+(kind||'');el.innerHTML=msg;cont.appendChild(el);while(cont.children.length>3)cont.firstChild.remove();
@@ -6075,147 +6215,203 @@ function updateExpedicion(){const E=S.expedicion;if(!E||E.estado==='fin'||enIntr
       try{descubrirHielo((Math.random()-.5)*GRID*CELL*.7,(Math.random()-.5)*GRID*CELL*.7,4)}catch(_){}
       toast(L3(['¡Volvió la expedición! Trajeron muestras y mapas: +','The expedition is back! They brought samples and maps: +','La spedizione è tornata! Hanno portato campioni e mappe: +'])+pts+L3([' de presupuesto y una zona nueva de hielo.',' budget and a new ice area.',' di budget e una nuova zona di ghiaccio.']),'good');Sonido.efecto('mision');checkMissions()}}}
 // ===================== HACKEO A ROSARIO =====================
-// Cada 20 minutos (a velocidad ×1) aterriza un cohete; la primera y la segunda vez un robot intruso lo usa para hackear a Rosario.
-// El cadete (en primera o tercera persona) tiene que llegar a la computadora de Comunicaciones y reiniciarla, como en una terminal Unix.
-const EXE='§exe';
-const HACK_VAR=[
- {arbol:{'LEEME.txt':['Sistema de la base Arcadia. Escribí «ayuda» para ver los comandos.','Arcadia base system. Type «help» to see the commands.','Sistema della base Arcadia. Scrivi «aiuto» per vedere i comandi.'],
-   home:{cadete:{'notas.txt':['Recordatorio: la clave de emergencia está pegada en el monitor.','Reminder: the emergency password is stuck on the monitor.','Promemoria: la password di emergenza è attaccata al monitor.']}},
-   sistemas:{energia:{'paneles.log':['Paneles: OK. KRUSTY: OK.','Panels: OK. KRUSTY: OK.','Pannelli: OK. KRUSTY: OK.']},comms:{'antena.cfg':['Antena apuntando a la Tierra. Retardo: 14 min.','Antenna pointed at Earth. Delay: 14 min.','Antenna puntata verso la Terra. Ritardo: 14 min.']},
-     rosario:{voz:{'ladridos.wav':['(audio: ¡guau!)','(audio: woof!)','(audio: bau!)']},memoria:{'recuerdos.db':['Datos cifrados por el intruso.','Data encrypted by the intruder.','Dati cifrati dall\'intruso.']},nucleo:{'reset_rosario':EXE,'nucleo.cfg':['Para reiniciar a Rosario ejecutá ./reset_rosario','To reboot Rosario run ./reset_rosario','Per riavviare Rosario esegui ./reset_rosario']}}},
-   registros:{'intruso.log':['03:12 conexión desconocida desde el cohete de la plataforma.\n03:13 robot RX-7 tomó el control de ROSARIO.','03:12 unknown connection from the rocket on the pad.\n03:13 robot RX-7 took control of ROSARIO.','03:12 connessione sconosciuta dal razzo sulla piattaforma.\n03:13 il robot RX-7 ha preso il controllo di ROSARIO.']}},
-  prog:'reset_rosario',
-  amenazas:[['¡Ja! Rosario ahora es mía. En 3 minutos el cohete despega a la Tierra con todos los recursos.','Ha! Rosario is mine now. In 3 minutes the rocket takes off to Earth with all the supplies.','Ah! Rosario ora è mia. Tra 3 minuti il razzo parte per la Terra con tutte le risorse.'],
-   ['Los tanques del cohete ya se están llenando con TU agua.','The rocket tanks are already filling with YOUR water.','I serbatoi del razzo si stanno riempiendo con la TUA acqua.'],
-   ['Sin la antena, nadie en la Tierra va a escucharlos.','Without the antenna, nobody on Earth will hear you.','Senza l\'antenna, nessuno sulla Terra vi sentirà.'],
-   ['Guau... digo... ¡bip! Ya no soy un perro, soy el sistema.','Woof... I mean... beep! I am no dog anymore, I am the system.','Bau... cioè... bip! Non sono più un cane, sono il sistema.'],
-   ['Cuenta regresiva final. Despídanse de sus provisiones.','Final countdown. Say goodbye to your supplies.','Conto alla rovescia finale. Salutate le vostre provviste.']]},
- {arbol:{'LEEME.txt':['Sistema de la base Arcadia v2. El intruso movió los archivos: buscá con «ls» y «cd».','Arcadia base system v2. The intruder moved the files: search with «ls» and «cd».','Sistema della base Arcadia v2. L\'intruso ha spostato i file: cerca con «ls» e «cd».'],
-   usr:{bin:{'ls':EXE+'x','cd':EXE+'x'},compartido:{'mapa.txt':['Mapa de la base: control, esclusa, comunicaciones.','Base map: control, airlock, communications.','Mappa della base: controllo, camera stagna, comunicazioni.']}},
-   var:{log:{'hack.log':['El intruso dañó reset_rosario. Quedó una copia del script de arranque de los robots.','The intruder damaged reset_rosario. A copy of the robots\' boot script is left.','L\'intruso ha danneggiato reset_rosario. È rimasta una copia dello script di avvio dei robot.']},
-     robots:{'rx7.cfg':['Robot RX-7: MODO INVASOR.','Robot RX-7: INVADER MODE.','Robot RX-7: MODALITÀ INVASORE.'],rosario:{sensores:{'olfato.dat':['Olor detectado: galletitas.','Smell detected: cookies.','Odore rilevato: biscotti.']},arranque:{'reset_rosario.bak':['ARCHIVO DAÑADO POR EL INTRUSO. Usá el script de arranque.','FILE DAMAGED BY THE INTRUDER. Use the boot script.','FILE DANNEGGIATO DALL\'INTRUSO. Usa lo script di avvio.'],'reiniciar.sh':EXE}}}},
-   home:{cadete:{'tormenta.txt':['Si hay tormenta, no salgas: la terminal está adentro.','If there is a storm, do not go out: the terminal is inside.','Se c\'è tempesta, non uscire: il terminale è dentro.']}}},
-  prog:'reiniciar.sh',
-  amenazas:[['Volví. Esta vez escondí mejor el reinicio. 3 minutos.','I am back. This time I hid the reboot better. 3 minutes.','Sono tornato. Stavolta ho nascosto meglio il riavvio. 3 minuti.'],
-   ['La tormenta no me molesta: soy de metal.','The storm does not bother me: I am made of metal.','La tempesta non mi disturba: sono di metallo.'],
-   ['El cohete ya tiene cargado su oxígeno de reserva.','The rocket is already loaded with your spare oxygen.','Il razzo ha già caricato il vostro ossigeno di riserva.'],
-   ['Rosario ya no los reconoce. Bip.','Rosario no longer recognises you. Beep.','Rosario non vi riconosce più. Bip.'],
-   ['Diez segundos. Nueve. Ocho...','Ten seconds. Nine. Eight...','Dieci secondi. Nove. Otto...']]}];
-let robotHack=null,tm={cwd:[],clave:false,intentos:0,hist:[],hi:0};
-const Desesp=(function(){let timer=null,paso=0,gan=null;
-  function nota(c,f,t,d,tipo,v){const o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(gan);o.start(t);o.stop(t+d+.02)}
-  function tick(){const c=Sonido._ctx&&Sonido._ctx();if(!c||!gan)return;const t=c.currentTime+.03,sube=S.hack?Math.floor((180-S.hack.t)/45):0,N=n=>440*Math.pow(2,(n+sube-69)/12);
-    const bajo=[38,38,41,38,40,38,37,38][paso%8];nota(c,N(bajo),t,.11,'square',.07);if(paso%2===0)nota(c,N(bajo+12),t,.08,'sawtooth',.03);
-    if(paso%8===0){nota(c,70,t,.4,'sine',.3)}if(paso%16===4||paso%16===12)nota(c,N([62,65,68,67][(paso>>4)%4]),t,.22,'sawtooth',.045);
-    if(S.hack&&S.hack.t<30&&paso%4===2)nota(c,1760,t,.05,'square',.03);paso++}
-  return{iniciar(){const c=Sonido._ctx&&(Sonido.iniciar(),Sonido._ctx());if(!c||timer)return;gan=c.createGain();gan.gain.value=Ajustes.get('musica')/.5*.9;gan.connect(Sonido._salida());paso=0;timer=setInterval(tick,118)},
-    parar(){clearInterval(timer);timer=null;if(gan){const g=gan;setTimeout(()=>{try{g.disconnect()}catch(_){}},400)}gan=null}}})();
-function hackActivo(){return !!(S&&S.hack&&S.hack.activo)}
-function iniciarHack(){const H=S.hack;H.n++;H.activo=true;H.t=180;H.fallos=0;H.var=(H.n-1)%2;H.amen=0;tm={cwd:[],clave:false,intentos:0,hist:[],hi:0};$('#tmSalida').innerHTML='';
+// Cada unos 20 minutos (como máximo 2 veces) aterriza un cohete y un robot intruso hackea a Rosario: su cara pasa a ser la de un robot.
+// Los robots constructores salen despacio de su hangar a buscar al cadete; si lo alcanzan, le pegan y le bajan la vida.
+// El jugador va al área de computadoras (Control, Comunicaciones o Investigación), puede cerrar las puertas (los robots no las abren)
+// y en la PC entra a PROGRAMA › SEGURIDAD › ROSARIO › FORMATEAR SISTEMA y escribe la contraseña TRONADOR.
+const PC_SALAS=['control','comms','investigacion'];
+const AMENAZAS=[[['¡Voy a por ti!','I\'m coming for you!','Vengo a prenderti!'],['Mis robots ya salieron del hangar.','My robots have left the hangar.','I miei robot sono usciti dall\'hangar.'],['No podés esconderte en la base.','You cannot hide in the base.','Non puoi nasconderti nella base.'],['El cohete ya carga TU agua.','The rocket is already loading YOUR water.','Il razzo sta già caricando la TUA acqua.'],['Bip. Bip. Te encontré.','Beep. Beep. Found you.','Bip. Bip. Ti ho trovato.']],
+ [['¡Volví! ¡Voy a por ti!','I\'m back! I\'m coming for you!','Sono tornato! Vengo a prenderti!'],['Esta vez traje un robot más.','This time I brought one more robot.','Stavolta ho portato un robot in più.'],['La tormenta no frena a mis robots.','The storm does not stop my robots.','La tempesta non ferma i miei robot.'],['Rosario ya no te reconoce.','Rosario no longer recognises you.','Rosario non ti riconosce più.'],['Diez segundos. Nueve. Ocho...','Ten seconds. Nine. Eight...','Dieci secondi. Nove. Otto...']]];
+let robotsHack=[],fotoPerro=null;
+const hackActivo=()=>!!(S&&S.hack&&S.hack.activo);
+function pcMasCercana(){const C=cadete();if(!C)return null;const ms=S.mods.filter(m=>PC_SALAS.includes(m.type)&&m.obj.visible!==false);if(!ms.length)return null;return ms.sort((a,b)=>a.obj.position.distanceTo(C.g.position)-b.obj.position.distanceTo(C.g.position))[0]}
+function salaPCdelCadete(){const C=cadete();if(!C)return null;const z=zonaDe(C.g.position);return z.tipo==='dom'&&PC_SALAS.includes(z.m.type)?z.m:null}
+// ---- sirena tipo «Alien»: sube y baja sin parar mientras dura el hackeo ----
+const Sirena=(function(){let timer=null,gan=null;
+  function ciclo(){const c=Sonido._ctx&&Sonido._ctx();if(!c||!gan)return;const t=c.currentTime+.02;
+    for(const[m,v]of[[1,.07],[.5,.05],[1.007,.04]]){const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type=m===.5?'sawtooth':'square';o.frequency.setValueAtTime(420*m,t);o.frequency.exponentialRampToValueAtTime(980*m,t+.85);o.frequency.exponentialRampToValueAtTime(400*m,t+1.05);
+      f.type='lowpass';f.frequency.value=2600;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.08);g.gain.setValueAtTime(v,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+1.08);o.connect(f);f.connect(g);g.connect(gan);o.start(t);o.stop(t+1.12)}}
+  return{iniciar(){Sonido.iniciar&&Sonido.iniciar();const c=Sonido._ctx&&Sonido._ctx();if(!c||timer)return;gan=c.createGain();gan.gain.value=Math.max(.25,Ajustes.get('musica')/.5)*.8;gan.connect(Sonido._salida());ciclo();timer=setInterval(ciclo,1150)},
+    parar(){clearInterval(timer);timer=null;if(gan){const g=gan;setTimeout(()=>{try{g.disconnect()}catch(_){}},1200)}gan=null},get on(){return !!timer}}})();
+// ---- cara del robot que reemplaza a Rosario ----
+function caraRobot(){const cv=document.createElement('canvas');cv.width=cv.height=160;const g=cv.getContext('2d');g.fillStyle='#120406';g.fillRect(0,0,160,160);
+  const gr=g.createLinearGradient(0,30,0,140);gr.addColorStop(0,'#9aa3ad');gr.addColorStop(1,'#4a5058');g.fillStyle=gr;g.beginPath();g.roundRect?g.roundRect(28,38,104,96,18):g.rect(28,38,104,96);g.fill();
+  g.fillStyle='#6a727c';g.fillRect(76,14,8,26);g.fillStyle='#ff2020';g.beginPath();g.arc(80,13,7,0,7);g.fill();
+  for(const x of[58,102]){const e=g.createRadialGradient(x,78,2,x,78,20);e.addColorStop(0,'#fff');e.addColorStop(.25,'#ff3030');e.addColorStop(1,'rgba(255,0,0,0)');g.fillStyle=e;g.beginPath();g.arc(x,78,20,0,7);g.fill();g.fillStyle='#200';g.beginPath();g.arc(x,78,4,0,7);g.fill()}
+  g.strokeStyle='#ff3030';g.lineWidth=3;g.beginPath();g.moveTo(42,58);g.lineTo(72,66);g.moveTo(118,58);g.lineTo(88,66);g.stroke();
+  g.fillStyle='#1a1d22';g.fillRect(52,106,56,14);g.fillStyle='#ff4040';for(let k=0;k<6;k++)g.fillRect(55+k*9,108,5,10);return cv.toDataURL()}
+function ponerCaraRobot(on){const im=$('#img-perro');if(!im)return;if(on){if(!fotoPerro)fotoPerro=im.src;const u=caraRobot();im.src=u;document.querySelectorAll('img.hud-mperro,img.tu-perro').forEach(x=>x.src=u)}
+  else if(fotoPerro){im.src=fotoPerro;document.querySelectorAll('img.hud-mperro,img.tu-perro').forEach(x=>x.src=fotoPerro)}}
+function decirRobot(txt){const v=$('#hkVoz'),im=$('#img-perro');if(!v)return;v.textContent=txt;const r=im&&im.getBoundingClientRect();if(!r||!r.width){v.hidden=true;return}v.style.left=(r.right+12)+'px';v.style.top=(r.top+r.height/2-16)+'px';v.hidden=false}
+// ---- puertas del área de computadoras ----
+function puertasDe(m){return PUERTAS.filter(D=>D.m===m)}
+function cerrarPuertasSala(on){const m=salaPCdelCadete();if(!m){toast(L3(['Las puertas se cierran desde el área de computadoras.','The doors are closed from the computer area.','Le porte si chiudono dall\'area computer.']),'bad');return}
+  S.hack.puertas=on?m.id:null;for(const D of PUERTAS){D.bloq=on&&D.m===m;marcarCandado(D)}Sonido.efecto('servo');Sonido.puerta&&Sonido.puerta(!on);
+  toast(on?L3(['Puertas cerradas: los robots no pueden abrirlas.','Doors locked: the robots cannot open them.','Porte chiuse: i robot non possono aprirle.']):L3(['Puertas abiertas.','Doors unlocked.','Porte aperte.']),on?'good':'');pintarHack()}
+function marcarCandado(D){if(!D.d||!D.d.g)return;if(!D.luzCandado){const l=new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),new THREE.MeshBasicMaterial({color:0xff2020}));l.position.set(0,1.08,0);D.d.g.add(l);D.luzCandado=l}D.luzCandado.visible=!!D.bloq}
+function soltarPuertas(){for(const D of PUERTAS){D.bloq=false;marcarCandado(D)}if(S.hack)S.hack.puertas=null}
+// ---- robots que persiguen al cadete ----
+const VEL_ROBOT_HACK=.75;
+function crearRobotsHack(){quitarRobotsHack(true);if(!window.Modelos3D)return;asegurarHangar();const pu=puertaHangar(),n=S.hack.var?4:3;
+  for(let k=0;k<n;k++){const b=Modelos3D.robot();b.g.traverse(o=>{if(o.isMesh&&o.material&&o.material.color){o.material=o.material.clone();o.material.color.lerp(new THREE.Color(0x7a1a1a),.35)}});
+    const ojo=new THREE.PointLight(0xff2020,1.6,4);ojo.position.y=1.5;b.g.add(ojo);b.g.position.copy(pu).add(new THREE.Vector3((k-1)*.5,0,.2));b.g.visible=false;scene.add(b.g);
+    robotsHack.push({b,sale:5+k*6,ruta:[],replan:0,golpe:.6,bang:0,fase:k*1.3})}}
+function quitarRobotsHack(ya){for(const R of robotsHack){if(ya){scene.remove(R.b.g);continue}const B=R.b;let k=0;const caer=setInterval(()=>{k+=.06;B.g.rotation.x=-Math.min(1.5,k*1.6);if(k>1.4){clearInterval(caer);scene.remove(B.g)}},30)}robotsHack=[]}
+// cúpula «de referencia» de un punto (en un túnel, la punta más cercana)
+function domRef(p){const z=zonaDe(p);return z.tipo==='dom'?z.m:z.tipo==='tunel'?(z.tu.da.obj.position.distanceTo(p)<z.tu.db.obj.position.distanceTo(p)?z.tu.da:z.tu.db):null}
+function rutaRobotHack(pos,R){const C=cadete(),cp=C.g.position,zR=zonaDe(pos),domC=domRef(cp);if(R)R.domC=domC;
+  if(!domC)return zR.tipo==='fuera'?caminoRobot(pos,cp.clone(),null).slice(1):[];
+  if(zR.tipo==='fuera'){const r=rutaHacia({g:{position:pos.clone()},fuera:true},{m:domC})||[];const pts=r.map(w=>w.p.clone());pts.push(cp.clone());return pts}
+  // ya adentro: en la misma cúpula va directo; si no, por los túneles (en un túnel elige la punta que acerca al cadete)
+  const ini=zR.tipo==='dom'?[zR.m]:[zR.tu.da,zR.tu.db];let mejor=null;
+  for(const d of ini){const c=caminoEntre(d,domC);if(c==null)continue;const pts=[];if(zR.tipo==='tunel'){const boca=zR.tu.a.distanceTo(d.obj.position)<zR.tu.b.distanceTo(d.obj.position)?zR.tu.a:zR.tu.b;pts.push(boca.clone().setY(PISO))}
+    if(d!==domC||zR.tipo==='tunel'){const hb=hubLocal(d);pts.push(aMundoDom(d,hb.x,hb.z))}pts.push(...c.map(w=>w.p.clone()));pts.push(cp.clone());
+    const L=pts.reduce((a,p,i)=>a+(i?p.distanceTo(pts[i-1]):p.distanceTo(pos)),0);if(!mejor||L<mejor.L)mejor={pts,L}}
+  return mejor?mejor.pts:[cp.clone()]}
+function golpearCadete(n){const C=cadete();if(!C)return;C.vida=Math.max(0,(C.vida==null?100:C.vida)-n);const f=$('#golpeFlash');f.classList.add('on');setTimeout(()=>f.classList.remove('on'),60);Sonido.efecto('golpe');
+  if(modoCadete==='fp'){camera.position.x+=(Math.random()-.5)*.08;camera.position.y+=(Math.random()-.5)*.05}if(navigator.vibrate)try{navigator.vibrate(60)}catch(_){}
+  pintarHack();if(C.vida<=0)desmayoCadete()}
+function desmayoCadete(){const C=cadete(),f=$('#golpeFlash');f.classList.add('negro');S.health=Math.max(0,S.health-10);
+  toast(L3(['Los robots te alcanzaron y te desmayaste. Despertás en la enfermería: la misión vuelve a empezar.','The robots caught you and you passed out. You wake up in the infirmary: the mission starts again.','I robot ti hanno preso e sei svenuto. Ti risvegli in infermeria: la missione ricomincia.']),'bad');
+  const dest=S.mods.find(m=>m.type==='medico')||S.mods.find(m=>m.type==='dormitorio')||S.mods.find(m=>m.type==='control');
+  if(dest){const hb=hubLocal(dest);C.g.position.copy(aMundoDom(dest,hb.x,hb.z));C.g.position.y=PISO;C.fuera=false;if(C.trajePuesto)ponerTraje(C,false);C.ruta=[]}
+  C.vida=100;S.hack.t=180;S.hack.amen=0;S.hack.fallos=(S.hack.fallos||0)+1;soltarPuertas();crearRobotsHack();setTimeout(()=>f.classList.remove('negro'),900);pintarHack()}
+function updateRobotsHack(dt){if(!robotsHack.length)return;const C=cadete();if(!C)return;
+  for(const R of robotsHack){const B=R.b,pos=B.g.position;
+    if(R.sale>0){R.sale-=dt;if(R.sale<=0){B.g.visible=true;if(hangarObj)hangarObj.userData.abrir=clockT;Sonido.efecto('robot')}continue}
+    const f=clockT*7+R.fase,anda=(c)=>{B.pI.h.rotation.x=c*Math.sin(f)*.6;B.pD.h.rotation.x=-c*Math.sin(f)*.6;B.bI.h.rotation.x=-c*Math.sin(f)*.5;B.bD.h.rotation.x=c*Math.sin(f)*.5;B.bD.c.rotation.x=0;B.torso.rotation.x=0};
+    const zR=zonaDe(pos),zC=zonaDe(C.g.position),misma=zR.tipo===zC.tipo&&(zR.tipo!=='dom'||zR.m===zC.m),dC=Math.hypot(C.g.position.x-pos.x,C.g.position.z-pos.z);
+    if(dC<.8&&misma){B.g.lookAt(C.g.position.x,pos.y,C.g.position.z);R.golpe-=dt;B.bD.h.rotation.x=-1.6+Math.sin(clockT*14)*.7;B.bI.h.rotation.x=-.4;B.torso.rotation.x=.25;if(R.golpe<=0){R.golpe=1.3;golpearCadete(S.hack.var?8:6)}continue}
+    R.replan-=dt;if(R.replan<=0||!R.ruta.length||R.domC!==domRef(C.g.position)){R.replan=8;R.ruta=rutaRobotHack(pos.clone(),R)}
+    else if(R.ruta.length)R.ruta[R.ruta.length-1].copy(C.g.position); // el último punto sigue al cadete
+    const obj=R.ruta[0];if(!obj){anda(0);continue}
+    const to=obj.clone().sub(pos);to.y=0;const d=to.length();if(d<.2){R.ruta.shift();continue}
+    to.normalize();const paso=Math.min(d,VEL_ROBOT_HACK*dt),adelante=pos.clone().addScaledVector(to,.35),D=puertaCerrada(pos,adelante);
+    if(D&&D.bloq){// puerta cerrada: golpea y no puede pasar
+      B.g.lookAt(adelante.x,pos.y,adelante.z);R.bang-=dt;B.bD.h.rotation.x=-1.4+Math.sin(clockT*12)*.8;B.bI.h.rotation.x=-1.4+Math.cos(clockT*12)*.8;if(R.bang<=0){R.bang=.9;if(camera.position.distanceTo(pos)<14)Sonido.efecto('golpe')}
+      if(!R.avisoPuerta){R.avisoPuerta=true;toast(L3(['Un robot golpea la puerta cerrada: no puede entrar.','A robot is banging on the locked door: it cannot get in.','Un robot colpisce la porta chiusa: non può entrare.']),'rad')}continue}
+    if(D){D.robotT=clockT;anda(0);continue} // espera a que se abra
+    pos.addScaledVector(to,paso);const z=zonaDe(pos);pos.y=z.tipo==='fuera'?0:PISO;B.g.lookAt(pos.x+to.x,pos.y,pos.z+to.z);anda(1)}}
+// ---- inicio, cartel y final ----
+function iniciarHack(){const H=S.hack;H.n++;H.activo=true;H.t=180;H.fallos=0;H.var=(H.n-1)%2;H.amen=0;H.puertas=null;
   if(speed!==1)setSpeed(1);rocketT=-1;rocketBajan=0;rocket.visible=true;rocket.position.y=0;rocket.userData.flame.visible=false;rocketLight.intensity=0;
-  document.body.classList.add('rosario-hack');$('#hackBox').hidden=false;Desesp.iniciar();Sonido.efecto('alerta');
-  // el robot intruso: rojo, junto al cohete (la segunda vez trepado a la escalera del cohete)
-  if(window.Modelos3D){const b=Modelos3D.robot();b.g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();if(o.material.color)o.material.color.lerp(new THREE.Color(0x8a1010),.6);if('emissive' in o.material){o.material.emissive=new THREE.Color(0x550000)}}});
-    const luz=new THREE.PointLight(0xff2020,2.4,8);luz.position.y=1.4;b.g.add(luz);b.g.scale.setScalar(1.15);const a=H.var?2.2:-.9;b.g.position.set(rocket.position.x+Math.cos(a)*1.6,0,rocket.position.z+Math.sin(a)*1.6);scene.add(b.g);robotHack=b}
-  avisoCentro('ROSARIO.EXE: '+L3(HACK_VAR[H.var].amenazas[0]));toast(L3(['Un robot intruso hackeó a Rosario desde el cohete. Tomá el control de tu cadete (tecla C) y andá a la computadora de Comunicaciones.','An intruder robot hacked Rosario from the rocket. Take control of your cadet (C key) and go to the Communications computer.','Un robot intruso ha hackerato Rosario dal razzo. Prendi il controllo del tuo cadetto (tasto C) e vai al computer delle Comunicazioni.']),'bad');pintarHack()}
+  const C=cadete();if(C)C.vida=100;document.body.classList.add('rosario-hack');ponerCaraRobot(true);$('#hackBox').hidden=false;Sirena.iniciar();crearRobotsHack();
+  decirRobot(L3(AMENAZAS[H.var][0]));toast(L3(['¡Un robot intruso hackeó a Rosario! Los robots constructores salen a buscarte. Tomá el control de tu cadete y andá al área de computadoras.','An intruder robot hacked Rosario! The builder robots are coming for you. Take control of your cadet and go to the computer area.','Un robot intruso ha hackerato Rosario! I robot costruttori vengono a cercarti. Prendi il controllo del cadetto e vai all\'area computer.']),'bad');pintarHack()}
 function pintarHack(){const H=S.hack;if(!H||!H.activo)return;const m=Math.max(0,Math.ceil(H.t));$('#hkReloj').textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');$('#hkTit').textContent=L3(['ROSARIO HACKEADA','ROSARIO HACKED','ROSARIO HACKERATA']);
-  const C=cadete(),cm=S.mods.find(x=>x.type==='comms');const dentro=C&&cm&&zonaDe(C.g.position).m===cm;
-  $('#hkTxt').textContent=modoCadete==='auto'?L3(['Tomá el control de tu cadete (tecla C o el botón del cadete) en primera o tercera persona.','Take control of your cadet (C key or the cadet button) in first or third person.','Prendi il controllo del tuo cadetto (tasto C o il pulsante del cadetto) in prima o terza persona.'])
-    :dentro?L3(['Estás en Comunicaciones: tocá F (o elegí la cúpula) y abrí la «Terminal de emergencia».','You are in Communications: press F (or select the dome) and open the «Emergency terminal».','Sei nelle Comunicazioni: premi F (o scegli la cupola) e apri il «Terminale di emergenza».'])
-    :L3(['Llevá a tu cadete hasta la cúpula de Comunicaciones.','Take your cadet to the Communications dome.','Porta il tuo cadetto alla cupola delle Comunicazioni.'])+(H.fallos?' · '+L3(['Misión reiniciada','Mission restarted','Missione riavviata']):'')}
+  const C=cadete(),vida=C&&C.vida!=null?C.vida:100;$('#hkVida').style.width=vida+'%';$('#hkVida').style.background=vida>50?'#5fd38d':vida>25?'#ffd23f':'#ff4a4a';$('#hkVidaTxt').textContent=L3(['Vida','Health','Vita'])+' '+Math.round(vida);
+  const sala=salaPCdelCadete(),cerradas=!!H.puertas&&sala&&sala.id===H.puertas;
+  $('#hkTxt').textContent=modoCadete==='auto'?L3(['Tomá el control de tu cadete (tecla C o mantené Y) en primera o tercera persona.','Take control of your cadet (C key or hold Y) in first or third person.','Prendi il controllo del cadetto (tasto C o tieni premuto Y) in prima o terza persona.'])
+    :sala?(cerradas?L3(['Puertas cerradas. Entrá a la PC: PROGRAMA › SEGURIDAD › ROSARIO.','Doors locked. Use the PC: PROGRAM › SECURITY › ROSARIO.','Porte chiuse. Usa il PC: PROGRAMMA › SICUREZZA › ROSARIO.']):L3(['Cerrá las puertas para que no entren los robots y entrá a la PC.','Lock the doors so the robots cannot get in, then use the PC.','Chiudi le porte perché i robot non entrino e usa il PC.']))
+    :L3(['Los robots te buscan: corré al área de computadoras (🎯 en el minimapa).','The robots are hunting you: run to the computer area (🎯 on the minimap).','I robot ti cercano: corri all\'area computer (🎯 sulla minimappa).'])+(H.fallos?' · '+L3(['Misión reiniciada','Mission restarted','Missione riavviata']):'');
+  const bp=$('#hkPuertas'),bc=$('#hkPC');bp.hidden=!sala||modoCadete==='auto';bc.hidden=!sala||modoCadete==='auto';
+  bp.textContent=(cerradas?'🔓 '+L3(['Abrir puertas','Unlock doors','Apri porte']):'🚪 '+L3(['Cerrar puertas','Lock doors','Chiudi porte']))+(usandoMando?' (X)':'');bc.textContent='💻 '+L3(['Usar la PC','Use the PC','Usa il PC'])+(usandoMando?' (A)':' (F)')}
+$('#hkPuertas').onclick=()=>cerrarPuertasSala(!(S.hack&&S.hack.puertas));$('#hkPC').onclick=()=>abrirCompu();
 function updateHack(dt){if(!S||enIntro||S.over)return;S.hack=S.hack||{n:0,prox:1200,activo:false};const H=S.hack,v=dt*(speed||0);
-  if(robotHack){const B=robotHack;B.g.lookAt(rocket.position.x,0,rocket.position.z);B.bI.h.rotation.x=-1.2+Math.sin(clockT*14)*.25;B.bD.h.rotation.x=-1.2+Math.cos(clockT*13)*.25;B.g.position.y=Math.abs(Math.sin(clockT*3))*.03}
   if(!H.activo){if(H.n>=2||!active('comms'))return;H.prox-=v;if(H.prox<=0&&rocketT<0&&!MJ&&!compuAbierta())iniciarHack();return}
-  if(!document.body.classList.contains('rosario-hack')){document.body.classList.add('rosario-hack');$('#hackBox').hidden=false;Desesp.iniciar();rocket.visible=true;rocket.position.y=0;pintarHack()}
-  if(!v)return;H.t-=v;
-  const umbrales=[150,110,70,35,10];for(let k=H.amen;k<umbrales.length;k++){if(H.t<=umbrales[k]){H.amen=k+1;const a=HACK_VAR[H.var].amenazas[Math.min(k+1,4)];avisoCentro('ROSARIO.EXE: '+L3(a));toast('ROSARIO.EXE: '+L3(a),'bad');Sonido.efecto('alerta');break}}
-  if(Math.floor(H.t*2)!==Math.floor((H.t+v)*2))pintarHack();
+  if(!document.body.classList.contains('rosario-hack')){document.body.classList.add('rosario-hack');ponerCaraRobot(true);$('#hackBox').hidden=false;Sirena.iniciar();rocket.visible=true;rocket.position.y=0;if(!robotsHack.length)crearRobotsHack();pintarHack()}
+  if(!v)return;if(!(H.formateando))H.t-=v;updateRobotsHack(dt*(compuAbierta()?.6:1));
+  const umbrales=[150,110,70,35,10];for(let k=H.amen;k<umbrales.length;k++){if(H.t<=umbrales[k]){H.amen=k+1;const a=AMENAZAS[H.var][Math.min(k,4)];decirRobot(L3(a));Sonido.efecto('alerta');break}}
+  if(Math.floor(H.t*2)!==Math.floor((H.t+v)*2)){pintarHack();const im=$('#img-perro');if(!$('#hkVoz').hidden&&im)decirRobot($('#hkVoz').textContent)}
   if(H.t<=0)falloHack()}
 function falloHack(){const H=S.hack;H.fallos=(H.fallos||0)+1;const R=S.res;
-  if(H.fallos===1){// el cohete se va a la Tierra con los recursos y la base queda sin comunicaciones
-    rocketT=9;rocketBajan=0;R.mat=Math.round(R.mat*.6);R.water*=.7;R.o2*=.7;R.food*=.7;R.supp*=.7;S.mods.filter(m=>m.type==='comms'||m.type==='antena').forEach(m=>{m.desinc=true;if(m.type==='antena')m.desalineada=true});S.sinCommsHack=true;
-    toast(L3(['El cohete despegó a la Tierra con parte de los recursos. La base quedó sin comunicaciones. La misión se reinicia: reiniciá a Rosario.','The rocket took off to Earth with part of the supplies. The base lost communications. The mission restarts: reboot Rosario.','Il razzo è partito per la Terra con parte delle risorse. La base è senza comunicazioni. La missione riparte: riavvia Rosario.']),'bad')}
+  if(!H.cohetePerdido){// el cohete se va a la Tierra con parte de los recursos y la base queda sin comunicaciones
+    H.cohetePerdido=true;rocketT=9;rocketBajan=0;R.mat=Math.round(R.mat*.6);R.water*=.7;R.o2*=.7;R.food*=.7;R.supp*=.7;S.mods.filter(m=>m.type==='comms'||m.type==='antena').forEach(m=>{m.desinc=true;if(m.type==='antena')m.desalineada=true});S.sinCommsHack=true;
+    toast(L3(['Se acabó el tiempo: el cohete despegó a la Tierra con parte de los recursos y la base quedó sin comunicaciones. La misión se reinicia.','Time is up: the rocket took off to Earth with part of the supplies and the base lost communications. The mission restarts.','Tempo scaduto: il razzo è partito per la Terra con parte delle risorse e la base è senza comunicazioni. La missione riparte.']),'bad')}
   else{R.mat=Math.round(R.mat*.85);R.water*=.85;R.food*=.85;toast(L3(['Rosario sigue hackeada y borró más datos. La misión vuelve a empezar.','Rosario is still hacked and deleted more data. The mission starts again.','Rosario è ancora hackerata e ha cancellato altri dati. La missione ricomincia.']),'bad')}
-  Sonido.efecto('error');H.t=180;H.amen=0;tm={cwd:[],clave:false,intentos:0,hist:[],hi:0};if(!$('#terminal').hidden)reiniciarTerminal();pintarHack();renderStats&&renderStats()}
-function finHack(){const H=S.hack;H.activo=false;H.prox=1200;document.body.classList.remove('rosario-hack');$('#hackBox').hidden=true;Desesp.parar();
-  if(robotHack){const B=robotHack;let k=0;const caer=setInterval(()=>{k+=.06;B.g.rotation.x=-Math.min(1.5,k*1.5);B.g.position.y=0;if(k>1.2){clearInterval(caer);scene.remove(B.g)}},30);robotHack=null}
-  S.mods.forEach(m=>{if(S.sinCommsHack&&(m.type==='comms'||m.type==='antena')){/* la antena queda por realinear: es una reparación */}});S.sinCommsHack=false;
-  if(H.fallos===0){S.res.mat+=60}S.hecho=S.hecho||{};S.hecho['hack'+H.n]=true;if(rocket.visible&&rocketT<0){rocketT=6;rocketBajan=0}
-  toast(L3(['¡Rosario volvió a ser Rosario! El robot intruso quedó apagado.','Rosario is Rosario again! The intruder robot is shut down.','Rosario è tornata Rosario! Il robot intruso è spento.'])+(H.fallos===0?L3([' Premio: +60 de presupuesto.',' Reward: +60 budget.',' Premio: +60 di budget.']):''),'good');Sonido.efecto('mision');checkMissions()}
-// ---- terminal Unix ----
-function nodoEn(ruta){let n=HACK_VAR[S.hack.var].arbol;for(const p of ruta){if(!n||typeof n!=='object'||Array.isArray(n))return null;n=n[p]}return n}
-const esDir=n=>n&&typeof n==='object'&&!Array.isArray(n);
-function tmEscribir(html){const o=$('#tmSalida');o.insertAdjacentHTML('beforeend',html+'\n');o.scrollTop=o.scrollHeight}
-const escH=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
-function tmPrompt(){$('#tmPrompt').textContent=tm.clave?L3(['Clave (8 caracteres):','Password (8 characters):','Password (8 caratteri):']):'cadete@arcadia:/'+tm.cwd.join('/')+'$';$('#tmIn').type=tm.clave?'password':'text'}
-function reiniciarTerminal(){$('#tmSalida').innerHTML='';tm.cwd=[];tm.clave=false;
-  tmEscribir('<span class="tm-av">ARCADIA OS · '+L3(['terminal de emergencia','emergency terminal','terminale di emergenza'])+'</span>');
-  tmEscribir('<span class="tm-rosa">ROSARIO.EXE: '+L3(['acceso denegado... guau... bip.','access denied... woof... beep.','accesso negato... bau... bip.'])+'</span>');
-  tmEscribir(L3(['Es un sistema Unix. Buscá el programa que reinicia a Rosario. Escribí «ayuda».','It is a Unix system. Find the program that reboots Rosario. Type «help».','È un sistema Unix. Trova il programma che riavvia Rosario. Scrivi «aiuto».']));tmPrompt()}
-function abrirTerminal(){const C=cadete(),cm=S.mods.find(x=>x.type==='comms');
-  if(modoCadete==='auto'){avisoCentro(L3(['Primero tomá el control de tu cadete (tecla C): primera o tercera persona.','First take control of your cadet (C key): first or third person.','Prima prendi il controllo del tuo cadetto (tasto C): prima o terza persona.']));return}
-  if(!C||!cm||zonaDe(C.g.position).m!==cm){avisoCentro(L3(['Tu cadete tiene que estar adentro de Comunicaciones.','Your cadet must be inside Communications.','Il tuo cadetto deve essere dentro le Comunicazioni.']));return}
-  $('#terminal').hidden=false;$('#tmTit').textContent=L3(['TERMINAL DE EMERGENCIA · COMUNICACIONES','EMERGENCY TERMINAL · COMMUNICATIONS','TERMINALE DI EMERGENZA · COMUNICAZIONI']);if(!$('#tmSalida').innerHTML)reiniciarTerminal();else tmPrompt();setTimeout(()=>$('#tmIn').focus(),30);Sonido.efecto('radio')}
-function cerrarTerminal(){$('#terminal').hidden=true;$('#tmIn').blur()}
-function tmComando(lin){const H=S.hack;
-  if(tm.clave){tmEscribir('<span class="tm-prompt">'+L3(['Clave (8 caracteres):','Password (8 characters):','Password (8 caratteri):'])+'</span> '+'*'.repeat(lin.length));
-    if(lin.trim().toLowerCase()==='tronador'){tm.clave=false;tmEscribir('<span class="tm-ok">'+L3(['Clave correcta. Reiniciando a Rosario','Password accepted. Rebooting Rosario','Password corretta. Riavvio di Rosario'])+'... ██████████ 100 %</span>');tmEscribir('<span class="tm-rosa">ROSARIO: ¡'+L3(['Guau! Gracias, cadete. Ya soy yo otra vez.','Woof! Thanks, cadet. I am myself again.','Bau! Grazie, cadetto. Sono di nuovo io.'])+'</span>');tmPrompt();setTimeout(()=>{cerrarTerminal();finHack()},1800);return}
-    tm.intentos++;if(tm.intentos>=3){tmEscribir('<span class="tm-err">'+L3(['SISTEMA BLOQUEADO tras 3 claves incorrectas. Se reinicia la terminal...','SYSTEM LOCKED after 3 wrong passwords. Restarting the terminal...','SISTEMA BLOCCATO dopo 3 password errate. Riavvio del terminale...'])+'</span>');tm.intentos=0;tm.clave=false;Sonido.efecto('error');setTimeout(reiniciarTerminal,1500);return}
-    tmEscribir('<span class="tm-err">'+L3(['Clave incorrecta','Wrong password','Password errata'])+' ('+tm.intentos+'/3). '+L3(['Tiene 8 caracteres.','It has 8 characters.','Ha 8 caratteri.'])+'</span>');tm.clave=false;tmPrompt();Sonido.efecto('error');return}
-  tmEscribir('<span class="tm-prompt">cadete@arcadia:/'+escH(tm.cwd.join('/'))+'$</span> '+escH(lin));
-  const[c0,...args]=lin.trim().split(/\s+/),cmd=(c0||'').toLowerCase(),arg=args.join(' ');if(!cmd){tmPrompt();return}
-  const aqui=nodoEn(tm.cwd),prog=HACK_VAR[H.var].prog;
-  const ejecutar=nom=>{const n=aqui&&aqui[nom];if(n===EXE){tmEscribir('<span class="tm-av">'+escH(nom)+': '+L3(['se necesita la clave de administrador.','administrator password required.','serve la password di amministratore.'])+'</span>');tm.clave=true;tmPrompt();Sonido.efecto('servo');return}
-    if(typeof n==='string'&&n.startsWith(EXE)){tmEscribir(escH(nom)+': '+L3(['programa del sistema.','system program.','programma di sistema.']));return}
-    if(n){tmEscribir('<span class="tm-err">'+escH(nom)+': '+L3(['no es un programa','is not a program','non è un programma'])+'</span>');return}
-    tmEscribir('<span class="tm-err">'+escH(nom)+': '+L3(['no existe acá. Buscalo con «ls» y «cd».','not found here. Look for it with «ls» and «cd».','non esiste qui. Cercalo con «ls» e «cd».'])+'</span>')};
-  if(['ayuda','help','aiuto'].includes(cmd)){tmEscribir(L3(['Comandos:\n  ls          ver lo que hay en esta carpeta\n  cd CARPETA  entrar a una carpeta (cd .. sube una)\n  pwd         dónde estoy\n  cat ARCHIVO leer un archivo\n  ./PROGRAMA  ejecutar un programa\n  clear       limpiar la pantalla','Commands:\n  ls          list this folder\n  cd FOLDER   enter a folder (cd .. goes up)\n  pwd         where am I\n  cat FILE    read a file\n  ./PROGRAM   run a program\n  clear       clear the screen','Comandi:\n  ls          elenca questa cartella\n  cd CARTELLA entra in una cartella (cd .. sale)\n  pwd         dove sono\n  cat FILE    leggi un file\n  ./PROGRAMMA esegui un programma\n  clear       pulisci lo schermo']))}
-  else if(cmd==='ls'||cmd==='dir'){const n=arg?nodoEn([...tm.cwd,...arg.split('/').filter(Boolean)]):aqui;if(!esDir(n)){tmEscribir('<span class="tm-err">ls: '+L3(['no existe','not found','non esiste'])+'</span>')}else tmEscribir(Object.keys(n).map(k=>esDir(n[k])?'<span class="tm-dir">'+k+'/</span>':n[k]===EXE?'<span class="tm-exe">'+k+'*</span>':escH(k)).join('   ')||'('+L3(['vacía','empty','vuota'])+')')}
-  else if(cmd==='pwd')tmEscribir('/'+tm.cwd.join('/'));
-  else if(cmd==='cd'){if(!arg||arg==='/'||arg==='~'){tm.cwd=arg==='~'?['home','cadete']:[]}else{let r=arg.startsWith('/')?[]:[...tm.cwd];for(const p of arg.split('/').filter(Boolean)){if(p==='..')r.pop();else if(p!=='.')r.push(p)}if(esDir(nodoEn(r)))tm.cwd=r;else tmEscribir('<span class="tm-err">cd: '+escH(arg)+': '+L3(['no es una carpeta','not a folder','non è una cartella'])+'</span>')}}
-  else if(cmd==='cat'||cmd==='leer'||cmd==='less'||cmd==='more'){const n=aqui&&aqui[arg];if(Array.isArray(n))tmEscribir(escH(L3(n)));else if(n===EXE)tmEscribir('<span class="tm-av">'+L3(['Es un programa: ejecutalo con ./','It is a program: run it with ./','È un programma: eseguilo con ./'])+escH(arg)+'</span>');else tmEscribir('<span class="tm-err">cat: '+escH(arg||'?')+': '+L3(['no existe','not found','non esiste'])+'</span>')}
-  else if(cmd==='clear'||cmd==='limpiar'){$('#tmSalida').innerHTML=''}
-  else if(cmd.startsWith('./'))ejecutar(c0.slice(2));
-  else if(['sh','bash','run','ejecutar','esegui'].includes(cmd))ejecutar(arg.replace(/^\.\//,''));
-  else if(cmd===prog.toLowerCase())ejecutar(prog);
-  else if(cmd==='sudo')tmEscribir('<span class="tm-rosa">ROSARIO.EXE: '+L3(['Buen intento. Bip.','Nice try. Beep.','Bel tentativo. Bip.'])+'</span>');
-  else tmEscribir('<span class="tm-err">'+escH(cmd)+': '+L3(['comando no encontrado (probá «ayuda»)','command not found (try «help»)','comando non trovato (prova «aiuto»)'])+'</span>');
-  tmPrompt()}
-function tmCompletar(){const v=$('#tmIn').value,p=v.split(' '),ult=p[p.length-1],aqui=nodoEn(tm.cwd);if(!esDir(aqui))return;const pre=ult.replace(/^\.\//,''),op=Object.keys(aqui).filter(k=>k.startsWith(pre));if(op.length===1){p[p.length-1]=(ult.startsWith('./')?'./':'')+op[0]+(esDir(aqui[op[0]])?'/':'');$('#tmIn').value=p.join(' ')}else if(op.length>1)tmEscribir(op.join('   '))}
-addEventListener('keydown',e=>{if($('#terminal').hidden)return;e.stopImmediatePropagation();const k=e.key;
-  if(k==='Escape'){cerrarTerminal();return}
-  if(k==='Enter'){e.preventDefault();const v=$('#tmIn').value;$('#tmIn').value='';if(!tm.clave&&v.trim()){tm.hist.push(v);tm.hi=tm.hist.length}tmComando(v);return}
-  if(k==='Tab'){e.preventDefault();if(!tm.clave)tmCompletar();return}
-  if(k==='ArrowUp'&&!tm.clave){e.preventDefault();tm.hi=Math.max(0,tm.hi-1);$('#tmIn').value=tm.hist[tm.hi]||''}
-  if(k==='ArrowDown'&&!tm.clave){e.preventDefault();tm.hi=Math.min(tm.hist.length,tm.hi+1);$('#tmIn').value=tm.hist[tm.hi]||''}
-  if(document.activeElement!==$('#tmIn'))$('#tmIn').focus()},true);
-addEventListener('keyup',e=>{if(!$('#terminal').hidden)e.stopImmediatePropagation()},true);
-$('#tmX').onclick=cerrarTerminal;$('#terminal').addEventListener('pointerdown',e=>{if(e.target.id==='terminal')cerrarTerminal();else setTimeout(()=>$('#tmIn').focus(),0)});
-// ===================== COMPUTADORA =====================
-let osApp=null,juegoNaves=null,osRaf=0;
+  Sonido.efecto('error');H.t=180;H.amen=0;pintarHack();renderStats&&renderStats()}
+function finHack(){const H=S.hack;H.activo=false;H.prox=1200;H.formateando=false;H.cohetePerdido=false;document.body.classList.remove('rosario-hack');$('#hackBox').hidden=true;$('#hkVoz').hidden=true;Sirena.parar();ponerCaraRobot(false);soltarPuertas();quitarRobotsHack(false);
+  S.mods.forEach(m=>{if(m.type==='comms')m.desinc=false;if(m.type==='antena')m.desalineada=false});S.sinCommsHack=false;const C=cadete();if(C)C.vida=100;
+  if(!H.fallos)S.res.mat+=60;S.hecho=S.hecho||{};S.hecho['hack'+H.n]=true;if(rocket.visible&&rocketT<0){rocketT=6;rocketBajan=0}
+  toast(L3(['¡Rosario volvió! Los robots se apagaron y las comunicaciones funcionan.','Rosario is back! The robots shut down and communications work again.','Rosario è tornata! I robot si sono spenti e le comunicazioni funzionano.'])+(!H.fallos?L3([' Premio: +60 de presupuesto.',' Reward: +60 budget.',' Premio: +60 di budget.']):''),'good');Sonido.efecto('mision');checkMissions();renderInfo()}
+// ===================== COMPUTADORA (PC de la base) =====================
+let pcTab=null,pcPila=[],pcFoco=0,pcClave='',pcNavT=0,juegoNaves=null,pcRaf=0,pcBootT=null;
 const compuAbierta=()=>!$('#compu').hidden;
-function abrirCompu(){$('#compu').hidden=false;cerrarAppOS();Sonido.efecto('radio');pintarOS();S.hecho=S.hecho||{};S.hecho.compu=true;checkMissions()}
-function cerrarCompu(){if(osApp==='naves')juegoNaves=null;$('#compu').hidden=true;osApp=null;cancelAnimationFrame(osRaf);Sonido.efecto('atras')}
-function pintarOS(){$('#osReloj').textContent='SOL '+S.sol+' · '+String(Math.floor(S.hour)).padStart(2,'0')+':'+String(Math.floor(S.hour%1*60)).padStart(2,'0');
-  $('#osRuta').textContent=osApp?({naves:L3(['Naves de Arcadia','Arcadia Ships','Navi di Arcadia']),papers:L3(['Papers','Papers','Articoli']),rover:'Rover'})[osApp]:L3(['Inicio','Home','Home']);
-  $('#osT1').textContent=L3(['Naves de Arcadia','Arcadia Ships','Navi di Arcadia']);$('#osS1').textContent=L3(['Juego: defendé la base de las naves invasoras','Game: defend the base from the invading ships','Gioco: difendi la base dalle navi invasori']);
-  $('#osT2').textContent=L3(['Papers de investigación','Research papers','Articoli di ricerca']);$('#osS2').textContent=L3(['Artículos científicos sobre Marte','Scientific articles about Mars','Articoli scientifici su Marte']);
-  $('#osT3').textContent=L3(['Control del rover','Rover control','Controllo del rover']);$('#osS3').textContent=L3(['Manejalo en primera persona desde su cámara','Drive it in first person from its camera','Guidalo in prima persona dalla sua telecamera'])}
-function cerrarAppOS(){osApp=null;juegoNaves=null;cancelAnimationFrame(osRaf);$('#osApp').hidden=true;$('#osApp').innerHTML='';$('#osCajas').hidden=false;pintarOS()}
-function abrirAppOS(app){osApp=app;$('#osCajas').hidden=true;const a=$('#osApp');a.hidden=false;Sonido.efecto('ok');pintarOS();
-  const salir='<button class="btn" id="osSalir">⟵ '+L3(['Salir','Exit','Esci'])+'</button>';
-  if(app==='naves'){a.innerHTML='<canvas id="navesCv" width="960" height="540"></canvas><div class="os-fila">'+salir+'<span style="opacity:.8;font-size:13px">'+(matchMedia('(pointer:coarse)').matches?L3(['Tocá y arrastrá para mover y disparar','Touch and drag to move and shoot','Tocca e trascina per muoverti e sparare']):L3(['W / S o ↑ ↓ mover · Espacio disparar · Enter reintentar','W / S or ↑ ↓ move · Space shoot · Enter retry','W / S o ↑ ↓ muovi · Spazio spara · Invio riprova']))+(usandoMando?' · '+L3(['Stick: mover · A: disparar · B: salir','Stick: move · A: shoot · B: exit','Stick: muovi · A: spara · B: esci']):'')+'</span></div>';
-    iniciarNaves();const cv=$('#navesCv');let tocando=null;
-    cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tocando=(e.clientY-r.top)/r.height*540;if(juegoNaves){juegoNaves.disp=true;if(juegoNaves.fin)iniciarNaves()}});
-    cv.addEventListener('pointermove',e=>{if(tocando==null)return;const r=cv.getBoundingClientRect();tocando=(e.clientY-r.top)/r.height*540;if(juegoNaves)juegoNaves.objY=tocando});
-    const soltar=()=>{tocando=null;if(juegoNaves){juegoNaves.disp=false;juegoNaves.objY=null}};cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);cv.addEventListener('pointerleave',soltar);cv.style.touchAction='none';
-    let t0=performance.now();const loop=now=>{if(osApp!=='naves')return;const dt=Math.min(.05,(now-t0)/1000);t0=now;pasoNaves(dt);dibujarNaves(cv.getContext('2d'));osRaf=requestAnimationFrame(loop)};osRaf=requestAnimationFrame(loop)}
-  else if(app==='papers'){a.innerHTML='<div class="os-papers"><div class="os-paper"><b>'+L3(['Próximamente','Coming soon','Prossimamente'])+'</b><small>'+L3(['El equipo Tronador va a elegir los papers de investigación que aparecen en esta carpeta.','Team Tronador will choose the research papers that appear in this folder.','Il team Tronador sceglierà gli articoli di ricerca di questa cartella.'])+'</small></div>'+[1,2,3].map(k=>'<div class="os-paper" style="opacity:.45"><b>Paper '+k+'</b><small>'+L3(['Espacio reservado','Reserved slot','Spazio riservato'])+'</small></div>').join('')+'</div><div class="os-fila">'+salir+'</div>'}
-  else if(app==='rover'){a.innerHTML='<div class="os-papers"><div class="os-paper" style="border-color:#7c5cff"><b>'+L3(['Cámara delantera del rover','Rover front camera','Telecamera anteriore del rover'])+'</b><small>'+L3(['Vas a manejar el rover viendo lo mismo que su cámara. Su radar sigue buscando hielo bajo el suelo. Con tormenta no puede salir.','You will drive the rover seeing what its camera sees. Its radar keeps looking for ice under the ground. It cannot go out during a storm.','Guiderai il rover vedendo ciò che vede la sua telecamera. Il radar continua a cercare ghiaccio sotto il suolo. Con la tempesta non può uscire.'])+'</small></div></div><div class="os-fila">'+salir+'<button class="btn on" id="osRoverIr">'+L3(['Conectar con el rover','Connect to the rover','Collegati al rover'])+'</button></div>';
-    $('#osRoverIr').onclick=()=>{cerrarCompu();manejarRover(true,true)}}
-  $('#osSalir').onclick=()=>{cerrarAppOS();Sonido.efecto('atras')}}
-$('#osCajas').querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>abrirAppOS(b.dataset.app));$('#osX').onclick=cerrarCompu;
-// ---- juego de naves: la nave queda a la izquierda, sube y baja; los enemigos llegan desde la derecha y disparan ----
+// ---- sonidos de PC de los 90: ventilador, disco rígido, pitido de arranque y teclas ----
+const PCson=(function(){let fan=null;
+  const ctx=()=>Sonido._ctx&&Sonido._ctx(),out=()=>Sonido._salida();
+  function ruido(c,d){const b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;return s}
+  function clic(v=.08,f=2400){const c=ctx();if(!c)return;const t=c.currentTime,n=ruido(c,.03),h=c.createBiquadFilter(),g=c.createGain();h.type='bandpass';h.frequency.value=f;h.Q.value=1.5;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.025);n.connect(h);h.connect(g);g.connect(out());n.start(t);n.stop(t+.03)}
+  function disco(n=5){for(let k=0;k<n;k++)setTimeout(()=>clic(.05+Math.random()*.04,800+Math.random()*1600),k*(30+Math.random()*70))}
+  function pitido(f=1000,d=.18,v=.05){const c=ctx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(out());o.start(t);o.stop(t+d)}
+  function ventilador(on){const c=ctx();if(!c)return;if(on&&!fan){const n=ruido(c,2);n.loop=true;const f=c.createBiquadFilter(),g=c.createGain(),o=c.createOscillator(),og=c.createGain();f.type='lowpass';f.frequency.value=380;g.gain.value=0;g.gain.linearRampToValueAtTime(.05,c.currentTime+1.2);o.frequency.value=118;og.gain.value=.012;
+      n.connect(f);f.connect(g);o.connect(og);og.connect(g);g.connect(out());n.start();o.start();fan={n,o,g}}
+    else if(!on&&fan){const F=fan;fan=null;F.g.gain.linearRampToValueAtTime(0,c.currentTime+.4);setTimeout(()=>{try{F.n.stop();F.o.stop()}catch(_){}},500)}}
+  return{clic,disco,pitido,ventilador,error(){pitido(330,.16,.06);setTimeout(()=>pitido(220,.25,.06),180)},ok(){pitido(880,.08,.04);setTimeout(()=>pitido(1320,.12,.04),90)}}})();
+function abrirCompu(){if(hackActivo()){const sala=salaPCdelCadete();if(modoCadete==='auto'||!sala){toast(L3(['Para usar la PC, llevá a tu cadete (primera o tercera persona) al área de computadoras.','To use the PC, take your cadet (first or third person) to the computer area.','Per usare il PC, porta il cadetto (prima o terza persona) nell\'area computer.']),'bad');Sonido.efecto('error');return}}
+  $('#compu').hidden=false;$('#pcRestaura').hidden=true;pcTab=null;pcPila=[];pcFoco=0;S.hecho=S.hecho||{};S.hecho.compu=true;checkMissions();
+  $('#pcUsuario').textContent=L3(['Usuario: ','User: ','Utente: '])+(NOMBRE||'cadete');pintarHoraPC();pcArranque();PCson.ventilador(true)}
+function cerrarCompu(){juegoNaves=null;cancelAnimationFrame(pcRaf);clearInterval(pcBootT);$('#compu').hidden=true;PCson.ventilador(false);Sonido.efecto('atras')}
+function pintarHoraPC(){if(!S)return;$('#pcHora').textContent=L3(['Sol ','Sol ','Sol '])+S.sol+' · '+String(Math.floor(S.hour)).padStart(2,'0')+':'+String(Math.floor(S.hour%1*60)).padStart(2,'0')}
+// arranque como una PC de los 90 (se saltea con cualquier tecla, clic o botón)
+function pcArranque(){const b=$('#pcBoot');b.hidden=false;$('#pcEscritorio').style.visibility='hidden';PCson.pitido(1000,.2);
+  const L=['<b>ARCADIA BIOS v2.04</b>  (C) 2026 Equipo Tronador','CPU: RAD750 a 200 MHz','','MEM','','Detectando discos... HDD 0: ARCADIA-HAB 2,1 GB  <span class="ok">OK</span>','Detectando teclado...  <span class="ok">OK</span>','','Iniciando ARCADIA OS...'];let i=0,mem=0;
+  clearInterval(pcBootT);pcBootT=setInterval(()=>{if(L[i]==='MEM'){mem+=8192;PCson.clic(.03,3000);b.innerHTML=L.slice(0,i).join('\n')+'\n'+L3(['Prueba de memoria: ','Memory test: ','Test memoria: '])+mem+'K'+(mem>=65536?' <span class="ok">OK</span>':'');if(mem<65536)return;i++;return}
+    i++;if(i===6||i===8)PCson.disco(6);b.innerHTML=L.slice(0,i).join('\n').replace('MEM',L3(['Prueba de memoria: ','Memory test: ','Test memoria: '])+'65536K <span class="ok">OK</span>')+'_';if(i>=L.length){clearInterval(pcBootT);setTimeout(pcFinArranque,450)}},140)}
+function pcFinArranque(){if($('#pcBoot').hidden)return;clearInterval(pcBootT);$('#pcBoot').hidden=true;$('#pcEscritorio').style.visibility='';PCson.disco(4);pcIr(null);if(hackActivo())pcIr('programa')}
+const pcEnArranque=()=>!$('#pcBoot').hidden;
+// ---- pantallas ----
+function pcIr(tab,sub){PCson.clic();pcTab=tab;cancelAnimationFrame(pcRaf);juegoNaves=null;if(!sub)pcPila=tab?[tab]:[];
+  document.querySelectorAll('#pcTabs .pc-tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));const a=$('#pcArea'),volver='<button class="pc-bot az pc-foc pc-volver" data-pc="volver">‹ '+L3(['VOLVER','BACK','INDIETRO'])+'</button>';
+  const vista=sub||tab;
+  if(!vista){a.innerHTML='<div class="pc-texto">'+L3(['Bienvenido/a a ARCADIA OS. Elegí un programa arriba.','Welcome to ARCADIA OS. Choose a program above.','Benvenuto/a in ARCADIA OS. Scegli un programma in alto.'])+(hackActivo()?'<br><br><b style="color:#c00">⚠ '+L3(['ALERTA: ROSARIO NO RESPONDE','ALERT: ROSARIO IS NOT RESPONDING','ALLERTA: ROSARIO NON RISPONDE'])+'</b>':'')+'</div>'}
+  else if(vista==='playship'){a.innerHTML='<canvas id="navesCv" width="960" height="540"></canvas><div class="pc-ayuda">'+(matchMedia('(pointer:coarse)').matches?L3(['Tocá y arrastrá para mover y disparar','Touch and drag to move and shoot','Tocca e trascina per muoverti e sparare']):usandoMando?L3(['Stick: mover · A: disparar · B: salir','Stick: move · A: shoot · B: exit','Stick: muovi · A: spara · B: esci']):L3(['W / S o ↑ ↓ mover · Espacio disparar · Enter reintentar · Esc salir','W / S or ↑ ↓ move · Space shoot · Enter retry · Esc exit','W / S o ↑ ↓ muovi · Spazio spara · Invio riprova · Esc esci']))+'</div>';pcPlayship()}
+  else if(vista==='investigaciones'){a.innerHTML='<div class="pc-titulo">'+L3(['INVESTIGACIONES','RESEARCH','RICERCHE'])+'</div><div class="pc-texto">'+L3(['Próximamente: acá van a estar los papers de investigación que elija el equipo Tronador.','Coming soon: the research papers chosen by Team Tronador will be here.','Prossimamente: qui ci saranno gli articoli scelti dal team Tronador.'])+'</div>'}
+  else if(vista==='rover'){a.innerHTML='<div class="pc-texto">'+L3(['Cámara delantera del rover: lo manejás en primera persona y su radar sigue buscando hielo. Con tormenta no puede salir.','Rover front camera: drive it in first person while its radar keeps looking for ice. It cannot go out in a storm.','Telecamera anteriore del rover: guidalo in prima persona mentre il radar cerca ghiaccio. Con la tempesta non può uscire.'])+'</div><button class="pc-bot pc-foc" data-pc="conectarRover">'+L3(['CONECTAR CON EL ROVER','CONNECT TO THE ROVER','COLLEGATI AL ROVER'])+'</button>'}
+  else if(vista==='programa'){a.innerHTML='<div class="pc-grilla">'+[['energia',L3(['ENERGÍA','ENERGY','ENERGIA'])],['alimentos',L3(['ALIMENTOS','FOOD','CIBO'])],['seguridad',L3(['SEGURIDAD','SECURITY','SICUREZZA'])],['oxigeno',L3(['OXÍGENO','OXYGEN','OSSIGENO'])],['investig',L3(['INVESTIGACIONES','RESEARCH','RICERCHE'])],['comunic',L3(['COMUNICACIONES','COMMUNICATIONS','COMUNICAZIONI'])]].map(([k,n])=>'<button class="pc-bot pc-foc" data-sub="'+k+'">'+n+'</button>').join('')+'</div>'}
+  else if(vista==='seguridad'){a.innerHTML=volver+'<div class="pc-grilla dos">'+[['camaras',L3(['CÁMARAS','CAMERAS','TELECAMERE'])],['alarmas',L3(['ALARMAS','ALARMS','ALLARMI'])],['roverSeg','ROVER'],['rosario','ROSARIO']].map(([k,n])=>'<button class="pc-bot pc-foc" data-sub="'+k+'">'+n+'</button>').join('')+'</div>'}
+  else if(vista==='rosario'){a.innerHTML=volver+'<div class="pc-titulo">ROSARIO</div><div class="pc-grilla dos"><button class="pc-bot az pc-foc" data-sub="formatear">'+L3(['FORMATEAR SISTEMA','FORMAT SYSTEM','FORMATTA SISTEMA'])+'</button><button class="pc-bot az pc-foc" data-sub="cmd">CMD</button></div>'}
+  else if(vista==='cmd'){a.innerHTML=volver+'<div class="pc-cmd">C:\\ROSARIO&gt; _\n\n'+L3(['ACCESO DENEGADO.','ACCESS DENIED.','ACCESSO NEGATO.'])+'\n'+L3(['El intruso bloqueó la consola.','The intruder locked the console.','L\'intruso ha bloccato la console.'])+'</div>';PCson.error()}
+  else if(vista==='formatear'){if(!hackActivo()){a.innerHTML=volver+'<div class="pc-texto">'+L3(['Rosario funciona correctamente: no hace falta formatear su sistema.','Rosario is working fine: there is no need to format her system.','Rosario funziona bene: non serve formattare il sistema.'])+'</div>'}
+    else{pcClave='';a.innerHTML=volver+'<div class="pc-clave"><h3>'+L3(['CONTRASEÑA:','PASSWORD:','PASSWORD:'])+'</h3><div class="pc-campo" id="pcCampo">_</div><div class="pc-err" id="pcErr"></div><div class="pc-teclado">'+
+      [['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L','Ñ'],['Z','X','C','V','B','N','M','⌫','OK']].map(f=>'<div>'+f.map(k=>'<button class="pc-tecla pc-foc'+(k.length>1?' ancha':'')+'" data-k="'+k+'">'+(k==='⌫'?'⌫ '+L3(['BORRAR','DELETE','CANCELLA']):k)+'</button>').join('')+'</div>').join('')+'</div></div>'}}
+  else{// pantallas de estado (no llevan a ningún lado)
+    const R=S.res,fila=(a,b)=>'<div><span>'+a+'</span><b>'+b+'</b></div>';let h='';
+    if(vista==='energia')h=fila(L3(['Reserva de metano','Methane store','Riserva di metano']),fmt(R.batt||0,0)+' kWh')+fila(L3(['Paneles y reactores','Panels and reactors','Pannelli e reattori']),S.mods.filter(m=>m.type==='solar'||m.type==='krusty').length);
+    else if(vista==='alimentos')h=fila(L3(['Comida','Food','Cibo']),fmt(R.food,1)+' kg')+fila(L3(['Granjas','Farms','Serre']),S.mods.filter(m=>m.type==='granja').length);
+    else if(vista==='oxigeno')h=fila(L3(['Oxígeno','Oxygen','Ossigeno']),fmt(R.o2,1)+' kg')+fila('MOXIE',S.mods.filter(m=>m.type==='moxie').length);
+    else if(vista==='investig')h=fila(L3(['Misiones cumplidas','Missions completed','Missioni completate']),S.done.filter(Boolean).length);
+    else if(vista==='comunic')h=fila(L3(['Enlace con la Tierra','Link with Earth','Collegamento con la Terra']),active('comms')?L3(['OK','OK','OK']):L3(['SIN SEÑAL','NO SIGNAL','NESSUN SEGNALE']))+fila(L3(['Retardo','Delay','Ritardo']),fmt(S.delay||14,0)+' min');
+    else if(vista==='camaras')h=S.mods.filter(m=>DEF[m.type].kind==='dome').map(m=>fila(L3(['Cámara ','Camera ','Telecamera '])+nom(m.type),hackActivo()?'⚠ '+L3(['INTERVENIDA','TAMPERED','MANOMESSA']):'● REC')).join('');
+    else if(vista==='alarmas')h=fila(L3(['Alarma de tormentas','Storm alarm','Allarme tempeste']),L3(['ARMADA','ARMED','ATTIVO']))+fila(L3(['Intrusos','Intruders','Intrusi']),hackActivo()?'⚠ '+robotsHack.length+' '+L3(['ROBOTS','ROBOTS','ROBOT']):L3(['NINGUNO','NONE','NESSUNO']));
+    else if(vista==='roverSeg')h=fila('Rover',S.rover&&S.rover.enBase===false?L3(['EN USO','IN USE','IN USO']):L3(['EN SU CONTENEDOR','IN ITS CONTAINER','NEL CONTAINER']));
+    a.innerHTML=volver+'<div class="pc-datos">'+h+'</div>'}
+  pcEnlazar();{const els=pcFocos();let i=els.findIndex(e=>e.closest('#pcArea')&&!e.classList.contains('pc-volver'));if(i<0)i=els.findIndex(e=>e.closest('#pcArea'));if(i<0)i=els.findIndex(e=>e.classList.contains('on'));pcFoco=Math.max(0,i)}pcMarcar()}
+function pcEnlazar(){const a=$('#pcArea');a.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{pcPila.push(b.dataset.sub);pcIr(pcTab,b.dataset.sub)});
+  a.querySelectorAll('[data-pc=volver]').forEach(b=>b.onclick=pcAtras);a.querySelectorAll('[data-pc=conectarRover]').forEach(b=>b.onclick=()=>{cerrarCompu();manejarRover(true,true)});
+  a.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pcTeclear(b.dataset.k));
+  document.querySelectorAll('#compu .pc-foc').forEach(b=>b.onmouseenter=()=>{const els=pcFocos(),i=els.indexOf(b);if(i>=0&&i!==pcFoco){pcFoco=i;pcMarcar()}})}
+function pcAtras(){if(pcEnArranque()){pcFinArranque();return}if(!$('#pcRestaura').hidden)return;if(pcPila.length>1){pcPila.pop();const v=pcPila[pcPila.length-1];pcIr(pcTab,v===pcTab?null:v);if(v===pcTab)pcPila=[pcTab]}else if(pcTab)pcIr(null);else cerrarCompu()}
+$('#pcTabs').querySelectorAll('.pc-tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='salir'){cerrarCompu();return}pcIr(b.dataset.tab)});
+const pcFocos=()=>[...document.querySelectorAll('#compu .pc-foc')].filter(e=>e.offsetParent);
+function pcMarcar(){const els=pcFocos();els.forEach(e=>e.classList.remove('foco'));if(!els.length)return;pcFoco=Math.max(0,Math.min(els.length-1,pcFoco));if(!matchMedia('(pointer:coarse)').matches||usandoMando)els[pcFoco].classList.add('foco')}
+function pcMover(dir){const els=pcFocos();if(!els.length)return;const k=vecinoEnDireccion(els,pcFoco,dir);if(k!=null){pcFoco=k;pcMarcar();PCson.clic(.04,3200)}}
+function pcActivar(){const el=pcFocos()[pcFoco];if(el)el.click()}
+// ---- contraseña ----
+function pcTeclear(k){const campo=$('#pcCampo');if(!campo)return;PCson.clic(.06,2800);
+  if(k==='⌫')pcClave=pcClave.slice(0,-1);else if(k==='OK'){pcComprobar();return}else if(pcClave.length<12)pcClave+=k;
+  campo.textContent=pcClave+'_';$('#pcErr').textContent=''}
+function pcComprobar(){if(pcClave.toLowerCase()==='tronador'){PCson.ok();pcRestaurar();return}
+  PCson.error();const c=$('#pcCampo');c.classList.remove('mal');void c.offsetWidth;c.classList.add('mal');$('#pcErr').textContent=L3(['CONTRASEÑA INCORRECTA','WRONG PASSWORD','PASSWORD ERRATA']);pcClave='';c.textContent='_'}
+// ---- gran animación: se restablecen los sistemas y Rosario agradece ----
+function pcRestaurar(){const H=S.hack;H.formateando=true;Sirena.parar();const R=$('#pcRestaura');R.hidden=false;R.className='pc-restaura ruido';PCson.disco(10);
+  R.innerHTML='<div class="big">'+L3(['FORMATEANDO ROSARIO','FORMATTING ROSARIO','FORMATTAZIONE DI ROSARIO'])+'</div><div class="barra"><b id="pcBarra"></b></div><div id="pcSis"></div>';
+  let p=0;const bar=setInterval(()=>{p+=4;$('#pcBarra').style.width=Math.min(100,p)+'%';if(p%20===0)PCson.disco(3);if(p>=100){clearInterval(bar);R.classList.remove('ruido');sistemas()}},70);
+  const SIS=[L3(['ENERGÍA','ENERGY','ENERGIA']),L3(['OXÍGENO','OXYGEN','OSSIGENO']),L3(['AGUA','WATER','ACQUA']),L3(['PUERTAS','DOORS','PORTE']),L3(['ROBOTS CONSTRUCTORES','BUILDER ROBOTS','ROBOT COSTRUTTORI']),L3(['COMUNICACIONES CON LA TIERRA','COMMUNICATIONS WITH EARTH','COMUNICAZIONI CON LA TERRA']),'ROSARIO'];
+  function sistemas(){let i=0;const t=setInterval(()=>{if(i<SIS.length){$('#pcSis').insertAdjacentHTML('beforeend','<div class="sis"><span>'+SIS[i]+'</span><span>'+L3(['RESTABLECIDO','RESTORED','RIPRISTINATO'])+' ✔</span></div>');PCson.pitido(700+i*110,.09,.04);
+      if(i===4){quitarRobotsHack(false)}i++;return}
+    clearInterval(t);R.classList.add('flash');R.innerHTML='<div class="big">'+L3(['SISTEMAS RESTABLECIDOS','SYSTEMS RESTORED','SISTEMI RIPRISTINATI'])+'</div><div>📡 '+L3(['COMUNICACIONES CON LA TIERRA: OK','COMMUNICATIONS WITH EARTH: OK','COMUNICAZIONI CON LA TERRA: OK'])+'</div>';
+    [523,659,784,1047].forEach((f,k)=>setTimeout(()=>PCson.pitido(f,.16,.05),k*130));ponerCaraRobot(false);setTimeout(rosarioHabla,1900)},520)}}
+function guau(){const c=Sonido._ctx&&Sonido._ctx();if(!c)return;for(const d of[0,.28]){const t=c.currentTime+d,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(260,t+.16);f.type='bandpass';f.frequency.value=900;f.Q.value=2;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(f);f.connect(g);g.connect(Sonido._salida());o.start(t);o.stop(t+.22)}}
+function rosarioHabla(){const R=$('#pcRestaura');R.className='pc-restaura';const txt=L3(['¡Guau! ¡Gracias, ','Woof! Thank you, ','Bau! Grazie, '])+(NOMBRE||'cadete')+L3(['! Ese robot me había borrado la memoria y casi nos quedamos sin comunicaciones con la Tierra. Me salvaste a mí y a toda la base. ¡Sos un gran astronauta!','! That robot had wiped my memory and we almost lost communications with Earth. You saved me and the whole base. You are a great astronaut!','! Quel robot mi aveva cancellato la memoria e stavamo per perdere le comunicazioni con la Terra. Hai salvato me e tutta la base. Sei un grande astronauta!']);
+  R.innerHTML='<div class="pc-perro"><img src="'+(fotoPerro||$('#img-perro').src)+'" alt="Rosario"><div><b>ROSARIO</b><div id="pcDice"></div></div></div><button class="pc-bot pc-foc" data-pc="denada">'+L3(['¡DE NADA!','YOU ARE WELCOME!','PREGO!'])+'</button>';guau();
+  let i=0;const tip=setInterval(()=>{i+=2;$('#pcDice').textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(tip)},28);
+  const fin=()=>{clearInterval(tip);R.hidden=true;cerrarCompu();finHack()};R.querySelector('[data-pc=denada]').onclick=fin;pcFoco=0;pcMarcar()}
+// ---- juego PLAYSHIP (naves): la nave queda a la izquierda, sube y baja; los enemigos llegan desde la derecha y disparan ----
+function pcPlayship(){iniciarNaves();const cv=$('#navesCv');let tocando=null;
+  cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tocando=(e.clientY-r.top)/r.height*540;if(juegoNaves){juegoNaves.disp=true;if(juegoNaves.fin)iniciarNaves()}});
+  cv.addEventListener('pointermove',e=>{if(tocando==null)return;const r=cv.getBoundingClientRect();tocando=(e.clientY-r.top)/r.height*540;if(juegoNaves)juegoNaves.objY=tocando});
+  const soltar=()=>{tocando=null;if(juegoNaves){juegoNaves.disp=false;juegoNaves.objY=null}};cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);cv.addEventListener('pointerleave',soltar);cv.style.touchAction='none';
+  let t0=performance.now();const loop=now=>{if(pcTab!=='playship'||!juegoNaves||!compuAbierta())return;const dt=Math.min(.05,(now-t0)/1000);t0=now;pasoNaves(dt);dibujarNaves(cv.getContext('2d'));pcRaf=requestAnimationFrame(loop)};pcRaf=requestAnimationFrame(loop)}
 function iniciarNaves(){let rec=0;try{rec=+localStorage.getItem('arcadia-naves')||0}catch(_){}
   juegoNaves={y:270,vidas:3,pts:0,rec,balas:[],enemigas:[],balasE:[],chispas:[],ola:0,espera:1,cad:0,inv:0,fin:false,arr:false,ab:false,disp:false,objY:null,t:0,est:[...Array(90)].map(()=>({x:Math.random()*960,y:Math.random()*540,v:20+Math.random()*120}))}}
 function olaNaves(j){j.ola++;const n=5+Math.min(10,j.ola*2),tipo=j.ola%3;for(let k=0;k<n;k++){const fila=k%5,col=Math.floor(k/5);
@@ -6223,8 +6419,8 @@ function olaNaves(j){j.ola++;const n=5+Math.min(10,j.ola*2),tipo=j.ola%3;for(let
 function sonNave(f,d,tipo){try{const c=Sonido._ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=tipo||'square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(40,f*.3),t+d);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(Sonido._salida());o.start(t);o.stop(t+d+.02)}catch(_){}}
 function pasoNaves(dt){const j=juegoNaves;if(!j)return;j.t+=dt;for(const e of j.est){e.x-=e.v*dt;if(e.x<0){e.x=960;e.y=Math.random()*540}}
   if(j.fin)return;
-  const v=(j.ab?1:0)-(j.arr?1:0)+(usandoMando?mandoMov[1]:0);if(j.objY!=null)j.y+=(j.objY-j.y)*Math.min(1,dt*10);else j.y+=v*330*dt;j.y=Math.max(70,Math.min(500,j.y));
-  j.cad-=dt;if(j.disp&&j.cad<=0){j.cad=.22;j.balas.push({x:110,y:j.y});sonNave(1200,.08)}
+  const v=(j.ab||j.abM?1:0)-(j.arr||j.arrM?1:0)+(usandoMando?mandoMov[1]:0);if(j.objY!=null)j.y+=(j.objY-j.y)*Math.min(1,dt*10);else j.y+=v*330*dt;j.y=Math.max(70,Math.min(500,j.y));
+  j.cad-=dt;if((j.disp||j.dispM)&&j.cad<=0){j.cad=.22;j.balas.push({x:110,y:j.y});sonNave(1200,.08)}
   for(const b of j.balas)b.x+=720*dt;j.balas=j.balas.filter(b=>b.x<980);
   if(!j.enemigas.length){j.espera-=dt;if(j.espera<=0){olaNaves(j);j.espera=1.6}}
   for(const e of j.enemigas){e.x+=e.vx*dt;if(e.x<820)e.vx=Math.min(e.vx*.985,-35);e.y=e.y0+Math.sin(j.t*1.6+e.fase)*(30+e.tipo*14);e.cd-=dt;
@@ -6259,14 +6455,25 @@ function dibujarNaves(g){const j=juegoNaves;if(!j)return;g.fillStyle='#05060f';g
   g.fillStyle='#fff';g.font='700 22px monospace';g.textAlign='right';g.fillText(String(j.pts).padStart(6,'0'),940,522);g.font='12px monospace';g.fillStyle='#ffb14a';g.fillText(L3(['RÉCORD ','BEST ','RECORD '])+String(j.rec).padStart(6,'0'),940,494);
   g.textAlign='left';g.fillStyle='rgba(255,255,255,.6)';g.fillText(L3(['OLA ','WAVE ','ONDATA '])+j.ola,130,32);
   if(j.fin){g.fillStyle='rgba(5,6,15,.7)';g.fillRect(0,0,960,540);g.textAlign='center';g.fillStyle='#ff5f8f';g.font='800 54px Helvetica,Arial';g.fillText('GAME OVER',480,250);g.fillStyle='#fff';g.font='18px Helvetica,Arial';g.fillText(L3(['Puntaje: ','Score: ','Punteggio: '])+j.pts+'   ·   '+L3(['Enter o tocá para jugar otra vez','Enter or tap to play again','Invio o tocca per rigiocare']),480,295)}}
-// teclado y control mientras la computadora está abierta (no mueve nada del juego de fondo)
-addEventListener('keydown',e=>{if(!compuAbierta())return;e.stopImmediatePropagation();const k=e.key.toLowerCase();
-  if(k==='escape'){if(osApp)cerrarAppOS();else cerrarCompu();return}
-  if(osApp==='naves'&&juegoNaves){if(['arrowup','arrowdown',' '].includes(k))e.preventDefault();if(k==='w'||k==='arrowup')juegoNaves.arr=true;if(k==='s'||k==='arrowdown')juegoNaves.ab=true;if(k===' ')juegoNaves.disp=true;if(k==='enter'&&juegoNaves.fin)iniciarNaves()}},true);
+
+// ---- teclado y control mientras la PC está abierta (no mueve nada del juego de fondo) ----
+addEventListener('keydown',e=>{if(!compuAbierta())return;e.stopImmediatePropagation();const k=e.key,kl=k.toLowerCase();
+  if(pcEnArranque()){pcFinArranque();return}
+  if(juegoNaves&&pcTab==='playship'){if(['arrowup','arrowdown',' '].includes(kl))e.preventDefault();if(kl==='w'||kl==='arrowup')juegoNaves.arr=true;if(kl==='s'||kl==='arrowdown')juegoNaves.ab=true;if(k===' ')juegoNaves.disp=true;if(kl==='enter'&&juegoNaves.fin)iniciarNaves();if(kl==='escape')pcIr(null);return}
+  if($('#pcCampo')){if(/^[a-zñ]$/i.test(k)){pcTeclear(k.toUpperCase());return}if(k==='Backspace'){e.preventDefault();pcTeclear('⌫');return}if(k==='Enter'){e.preventDefault();pcComprobar();return}}
+  if(kl==='escape'||kl==='backspace'){e.preventDefault();pcAtras();return}
+  if(kl==='enter'||k===' '){e.preventDefault();pcActivar();return}
+  const d={arrowup:'arr',arrowdown:'aba',arrowleft:'izq',arrowright:'der'}[kl];if(d){e.preventDefault();pcMover(d)}},true);
 addEventListener('keyup',e=>{if(!compuAbierta())return;e.stopImmediatePropagation();const k=e.key.toLowerCase();if(juegoNaves){if(k==='w'||k==='arrowup')juegoNaves.arr=false;if(k==='s'||k==='arrowdown')juegoNaves.ab=false;if(k===' ')juegoNaves.disp=false}},true);
-function mandoCompu(p){if(p.apretado(1)){if(osApp)cerrarAppOS();else cerrarCompu();return}if(juegoNaves){juegoNaves.disp=p.botones[0]>.5;if(juegoNaves.fin&&p.apretado(0))iniciarNaves()}
-  else if(!osApp){const bs=[...document.querySelectorAll('#osCajas .os-caja')];let i=bs.indexOf(document.activeElement);if(p.apretado(12)){i=Math.max(0,i-1);bs[i].focus()}if(p.apretado(13)){i=Math.min(bs.length-1,i+1);bs[i].focus()}if(p.apretado(0)&&i>=0)bs[i].click()}
-  else if(p.apretado(0)){const b=$('#osRoverIr');if(b)b.click()}}
+$('#compu').addEventListener('pointerdown',()=>{if(pcEnArranque())pcFinArranque()});
+function mandoCompu(p,dt){if(pcEnArranque()){if(p.apretado(0)||p.apretado(1)||p.apretado(9))pcFinArranque();return}
+  if(juegoNaves&&pcTab==='playship'){juegoNaves.dispM=p.botones[0]>.5||p.botones[7]>.5;mandoMov=[0,Math.abs(p.ejes[1]||0)>.2?p.ejes[1]:0];juegoNaves.arrM=p.botones[12]>.5;juegoNaves.abM=p.botones[13]>.5;if(juegoNaves.fin&&p.apretado(0))iniciarNaves();if(p.apretado(1)){mandoMov=[0,0];pcIr(null)}return}
+  if(p.apretado(1)){pcAtras();return}if(p.apretado(0)){pcActivar();return}
+  if(p.apretado(4)||p.apretado(5)){const tabs=['playship','investigaciones','rover','programa'];const i=tabs.indexOf(pcTab);pcIr(tabs[(i+(p.apretado(5)?1:-1)+tabs.length+(i<0&&p.apretado(4)?1:0))%tabs.length]);return}
+  let dir=p.apretado(12)?'arr':p.apretado(13)?'aba':p.apretado(14)?'izq':p.apretado(15)?'der':null;
+  const lx=p.ejes[0]||0,ly=p.ejes[1]||0;pcNavT-=dt||.016;if(!dir&&Math.hypot(lx,ly)>.6&&pcNavT<=0){dir=Math.abs(lx)>Math.abs(ly)?(lx>0?'der':'izq'):(ly>0?'aba':'arr');pcNavT=.22}
+  if(Math.hypot(lx,ly)<.3)pcNavT=0;if(dir)pcMover(dir)}
+setInterval(()=>{if(compuAbierta())pintarHoraPC()},2000);
 // ===================== TELESCOPIO =====================
 // capas: [nombre es/en/it, radio relativo, color]
 const CUERPOS={
@@ -6373,13 +6580,13 @@ function abrirMapas(pest){$('#mapas').hidden=false;pintarMapas(pest||'base');Son
 function cerrarMapas(){$('#mapas').hidden=true;Sonido.efecto('atras')}
 function pintarMapas(pest){
   document.querySelectorAll('#mapas [data-mp]').forEach(b=>b.classList.toggle('on',b.dataset.mp===pest));
-  const c=$('#mapasCuerpo');
+  const c=window.__mapaDestino||$('#mapasCuerpo');
   if(pest==='base'){c.innerHTML=`<p class="mp-txt">${L3(['Mapa real de Arcadia Planitia con las capas de NASA Mars Trek (color, relieve, infrarrojo, geología e inercia térmica), la base y el hielo cercano.','Real map of Arcadia Planitia with NASA Mars Trek layers (colour, terrain, infrared, geology and thermal inertia), the base and nearby ice.','Mappa reale di Arcadia Planitia con i livelli NASA Mars Trek (colore, rilievo, infrarosso, geologia e inerzia termica), la base e il ghiaccio vicino.'])}</p><button class="btn on" id="mpAbrirBase">${L3(['Abrir el mapa de la base','Open the base map','Apri la mappa della base'])}</button>`;
     $('#mpAbrirBase').onclick=()=>{$('#mapas').hidden=true;MapaTrek.abrir()};return}
   const T=S.tormenta,act=T&&T.activa,min=T&&!act?Math.max(0,T.en/60):0,clima=S.clima;
   c.innerHTML=`<div class="mp-tormentas"><canvas id="mpCv" width="560" height="300"></canvas><div class="mp-datos">
    <div class="row"><span>${L3(['Clima ahora','Weather now','Clima adesso'])}</span><b>${t(clima)}${act?' · '+L3(['VENTISCA ACTIVA','BLIZZARD NOW','BUFERA IN CORSO']):''}</b></div>
-   <div class="row"><span>${L3(['Próxima ventisca','Next blizzard','Prossima bufera'])}</span><b>${S.climaOn===false?L3(['clima desactivado','weather off','clima disattivato']):act?L3(['en curso','now','in corso']):'≈ '+fmt(min,0)+' min'}</b></div>
+   <div class="row"><span>${L3(['Próxima tormenta','Next storm','Prossima tempesta'])}</span><b>${!tormentasHabilitadas()?L3(['todavía ninguna: empiezan cuando los robots cubren solos la base','none yet: they start once the robots cover the base by themselves','ancora nessuna: iniziano quando i robot coprono da soli la base']):S.climaOn===false?L3(['clima desactivado','weather off','clima disattivato']):act?L3(['en curso','now','in corso']):'≈ '+fmt(min,0)+' min'}</b></div>
    <div class="row"><span>${L3(['Tormenta solar','Solar storm','Tempesta solare'])}</span><b>${S.spe>0?L3(['¡AHORA! Refugio','NOW! Shelter','ORA! Rifugio']):S.speWarn>0?L3(['llega mañana','arrives tomorrow','arriva domani']):L3(['en unos ','in about ','tra circa '])+Math.max(1,S.nextSpe)+' sol'}</b></div>
    <div class="row"><span>${L3(['Dosis acumulada','Accumulated dose','Dose accumulata'])}</span><b>${fmt(S.dose||0,1)} mSv</b></div></div>
    <div class="fact">${L3(['Marte perdió su campo magnético global: las partículas del Sol (viento solar, erupciones y eyecciones de masa coronal) llegan casi sin freno. El orbitador MAVEN avisa a las misiones cuando sube la radiación y el detector RAD de Curiosity mide cuánta llega a la superficie. La misión ESCAPADE de la NASA (dos naves gemelas lanzadas el 13 de noviembre de 2025) estudia el clima espacial desde la Tierra hasta Marte para proteger a los futuros astronautas.','Mars lost its global magnetic field: particles from the Sun (solar wind, flares and coronal mass ejections) arrive almost unstopped. The MAVEN orbiter warns missions when radiation rises and Curiosity\'s RAD detector measures how much reaches the surface. NASA\'s ESCAPADE mission (twin spacecraft launched on 13 November 2025) studies space weather from Earth to Mars to protect future astronauts.','Marte ha perso il suo campo magnetico globale: le particelle del Sole (vento solare, brillamenti ed espulsioni di massa coronale) arrivano quasi senza freno. L\'orbiter MAVEN avvisa le missioni quando sale la radiazione e il rivelatore RAD di Curiosity misura quanta arriva in superficie. La missione ESCAPADE della NASA (due sonde gemelle lanciate il 13 novembre 2025) studia il meteo spaziale dalla Terra a Marte per proteggere i futuri astronauti.'])}<br><small>${L3(['Fuentes','Sources','Fonti'])}: NASA Ciencia, «Misión ESCAPADE de la NASA está lista para estudiar la meteorología espacial desde la Tierra hasta Marte» (2026) y «Científicos de la NASA se preparan para tormentas solares en Marte» (2024).</small></div></div>`;
@@ -6402,10 +6609,19 @@ function dibujarClimaEspacial(cv){
   const T=S.tormenta,inm=T&&!T.activa?Math.max(0,1-T.en/900):1;for(let k=0;k<60;k++){const x=px+10+((k*61+t*30*(1+inm*3))%180),y=60+((k*29)%200);c.fillStyle='rgba(214,140,80,'+(.15+inm*.5)+')';c.fillRect(x,y,8+inm*20,2)}
   c.fillStyle='#ffd23f';c.beginPath();c.arc(px+100,170,6,0,Math.PI*2);c.fill();c.fillStyle='#cfe3ff';c.fillText(L3(['Base','Base','Base']),px+110,174);
   if(!$('#mapas').hidden&&document.querySelector('#mapas [data-mp=tormentas].on'))requestAnimationFrame(()=>dibujarClimaEspacial(cv))}
-$('#btnMapa').onclick=()=>abrirMapas('base');$('#mapasX').onclick=cerrarMapas;$('#mapas').onclick=e=>{if(e.target.id==='mapas')cerrarMapas()};
+$('#btnMapa').onclick=()=>{mostrarCapaTormentas(false);MapaTrek.abrir();Sonido.efecto('nav')};
+// capa extra «Tormentas» dentro del mapa de Arcadia (se alterna con las capas de NASA Mars Trek)
+function mostrarCapaTormentas(on){let ov=$('#mapaTormentas');const cont=$('#mapaCapas');if(!cont)return;
+  if(!$('#capaTormentas')){const b=document.createElement('button');b.id='capaTormentas';cont.appendChild(b);b.onclick=()=>mostrarCapaTormentas(true);cont.addEventListener('click',e=>{const x=e.target.closest('button');if(x&&x.id!=='capaTormentas')mostrarCapaTormentas(false)},true)}
+  $('#capaTormentas').textContent='🌪 '+L3(['Tormentas','Storms','Tempeste']);
+  if(!ov){ov=document.createElement('div');ov.id='mapaTormentas';$('#mapaLienzo').appendChild(ov)}
+  window.__capaT=!!on;ov.hidden=!on;$('#capaTormentas').classList.toggle('on',!!on);
+  if(on){cont.querySelectorAll('button').forEach(b=>{if(b.id!=='capaTormentas')b.classList.remove('on')});window.__mapaDestino=ov;pintarMapas('tormentas');window.__mapaDestino=null;Sonido.efecto('nav')}}
+window.mostrarCapaTormentas=mostrarCapaTormentas;$('#mapasX').onclick=cerrarMapas;$('#mapas').onclick=e=>{if(e.target.id==='mapas')cerrarMapas()};
 document.querySelectorAll('#mapas [data-mp]').forEach(b=>b.onclick=()=>{pintarMapas(b.dataset.mp);Sonido.efecto('nav')});
 // Aviso central breve (sólo para lo que hay que ver en el momento, como no poder construir en una tormenta)
-function avisoCentro(msg){const a=$('#avisoCentro');a.textContent=msg;a.hidden=false;clearTimeout(a._t);a._t=setTimeout(()=>a.hidden=true,3200)}
+// los avisos «del centro» ahora van con los demás, abajo a la izquierda (no se repite el mismo si ya está en pantalla)
+function avisoCentro(msg){const c=$('#avisosBreves');if(c&&[...c.children].some(e=>e.textContent===msg&&!e.classList.contains('fuera')))return;toast(msg,'bad')}
 function setSpeed(s){speed=s;[0,1,3,10].forEach(k=>$('#sp'+k).classList.toggle('on',speed===k))}
 [0,1,3,10].forEach(k=>$('#sp'+k).onclick=()=>{if(!S.over){setSpeed(k);Sonido.efecto('clic')}});
 $('#goalsBtn').onclick=alternarMision;
@@ -6463,8 +6679,8 @@ let foco=null,holdA=null,holdY=null,fichaVisible=false,granjaFoco=0;
 const presionado=(p,n)=>(p.botones[n]||0)>.5;
 function elementosZona(z){
   if(z==='izq')return[$('#btnCorazon'),$('#btnCasco'),$('#btnCadete')];
-  if(z==='notif')return[$('#btnNotif')];
-  if(z==='sup')return[...$('#stats').querySelectorAll('.hud-stat'),$('#sp0'),$('#sp1'),$('#sp3'),$('#sp10'),$('#goalsBtn')];
+  if(z==='notif')return[$('#btnMapa')].filter(Boolean);
+  if(z==='sup')return[...$('#stats').querySelectorAll('.hud-stat'),$('#sp0'),$('#sp1'),$('#sp3'),$('#sp10'),$('#goalsBtn'),...['#momentoBtn','#climaBtn','#radioPausa','#radioReini'].map(q=>$(q)).filter(b=>b&&b.offsetParent)];
   if(z==='dock')return modoConstruccion?[...$('#cats').querySelectorAll('.hud-dock-btn')]:corazonAbierto?[...$('#barraCorazon').querySelectorAll('.hud-dock-btn')]:[];
   if(z==='panel')return panelTipo?elementosPanel():[];
   if(z==='info')return $('#info').hidden?[]:[...$('#info').querySelectorAll('.btns button'),...$('#info').querySelectorAll('.ph .x')];
@@ -6532,10 +6748,26 @@ function activarFoco(){
   setTimeout(marcarFoco,0);
 }
 function pickCentro(){mouse.set(0,0);ray.setFromCamera(mouse,camera);return pickMod()}
+// ventanas propias (telescopio, expedición): la cruceta o el stick mueven el foco, A elige, B cierra, LB/RB cambian de pestaña
+let ovFoco=0,ovNavT=0,ovActual=null;
+function overlayAbierto(){for(const q of['#telescopio','#expedicion','#mapas']){const e=$(q);if(e&&!e.hidden)return e}return null}
+function mandoOverlay(ov,p,dt){if(ov!==ovActual){ovActual=ov;ovFoco=0}
+  const els=[...ov.querySelectorAll('button,label')].filter(e=>e.offsetParent&&!e.disabled&&!e.closest('label')?.isSameNode?.(null));
+  const lista=els.filter((e,i,a)=>!(e.tagName==='BUTTON'&&e.closest('label')));if(!lista.length)return;ovFoco=Math.max(0,Math.min(lista.length-1,ovFoco));
+  let dir=p.apretado(12)?'arr':p.apretado(13)?'aba':p.apretado(14)?'izq':p.apretado(15)?'der':null;const lx=p.ejes[0]||0,ly=p.ejes[1]||0;ovNavT-=dt;
+  if(!dir&&Math.hypot(lx,ly)>.6&&ovNavT<=0){dir=Math.abs(lx)>Math.abs(ly)?(lx>0?'der':'izq'):(ly>0?'aba':'arr');ovNavT=.22}if(Math.hypot(lx,ly)<.3)ovNavT=0;
+  if(dir){const k=vecinoEnDireccion(lista,ovFoco,dir);if(k!=null){ovFoco=k;Sonido.efecto('nav')}}
+  if(p.apretado(4)||p.apretado(5)){const tabs=[...ov.querySelectorAll('[data-tp],[data-mp]')];if(tabs.length){const i=tabs.findIndex(t=>t.classList.contains('on'));tabs[(i+(p.apretado(5)?1:-1)+tabs.length)%tabs.length].click();ovFoco=0}}
+  document.querySelectorAll('.foco-mando').forEach(e=>e.classList.remove('foco-mando'));const el=[...ov.querySelectorAll('button,label')].filter(e=>e.offsetParent&&!e.disabled).filter(e=>!(e.tagName==='BUTTON'&&e.closest('label')))[ovFoco];if(el){el.classList.add('foco-mando');el.scrollIntoView({block:'nearest'})}
+  if(p.apretado(0)&&el){el.click();Sonido.efecto('ok')}
+  if(p.apretado(1)){const x=ov.querySelector('.x,#teleX,#exX,#mapasX');if(x)x.click();ovActual=null}}
 window.manejarMandoJuego=function(p,dt){
   const B=acc=>p.apretado(Ajustes.boton(acc));
+  {const ov=overlayAbierto();if(ov){modoMando(true);mandoOverlay(ov,p,dt);return}}
+  // durante el hackeo, en el área de computadoras: X cierra o abre las puertas
+  if(hackActivo()&&salaPCdelCadete()&&modoCadete!=='auto'&&p.apretado(2)){cerrarPuertasSala(!(S.hack&&S.hack.puertas));return}
   if(MJ){modoMando(true);mandoMinijuego(p,dt);return}
-  if(compuAbierta()){modoMando(true);mandoCompu(p);return}
+  if(compuAbierta()){modoMando(true);mandoCompu(p,dt);return}
   if(enGranja){const bs=[...$('#granjaBtns').querySelectorAll('button')];granjaFoco=Math.max(0,Math.min(bs.length-1,granjaFoco));
     if(p.apretado(14))granjaFoco=(granjaFoco+bs.length-1)%bs.length;if(p.apretado(15))granjaFoco=(granjaFoco+1)%bs.length;bs.forEach((b,k)=>b.classList.toggle('foco-mando',k===granjaFoco));
     if(p.apretado(0))bs[granjaFoco]?.click();if(p.apretado(1))salirGranja();return}
@@ -7054,7 +7286,8 @@ function cerca(P,pos,r){_dp.copy(P.g.position).sub(pos);_dp.y=0;return _dp.lengt
 function updatePuertas(dt){
   if(!PUERTAS.length)return;
   const gente=PJ.filter(P=>P.g.visible||P.id==='cadete');
-  for(const D of PUERTAS){if(D.tipo!=='tunel')continue;const abrir=gente.some(P=>cerca(P,D.pos,1.15))||(modoRover&&false);D.d.abrir(abrir)}
+  const robotCerca=D=>robotsHack.some(R=>R.b.g.visible&&R.b.g.position.distanceTo(D.pos)<1.3);
+  for(const D of PUERTAS){if(D.tipo!=='tunel')continue;const abrir=!D.bloq&&(gente.some(P=>cerca(P,D.pos,1.15))||robotCerca(D));D.d.abrir(abrir)}
   if(ESC){const E=ESC,pu=E.pu;
     // quién quiere pasar por cada puerta
     let quiereExt=false,quiereInt=false,enCamara=false;
@@ -7068,6 +7301,7 @@ function updatePuertas(dt){
     else if(E.estado==='vac'){E.ext.d.abrir(quiereExt);E.int.d.abrir(false);if(quiereInt&&!quiereExt&&!extAbierta){E.estado='subiendo';E.t=3;Sonido.efecto('presurizar');E.aviso='Presurizando la cámara…'}}
     else{E.ext.d.abrir(false);E.int.d.abrir(false);E.t-=dt;if(E.t<=0){E.estado=E.estado==='bajando'?'vac':'pres';E.aviso=''}}
     if(E.ext2)E.ext2.d.abrir(E.ext.d.objetivo>0);
+    for(const D of[E.ext,E.int,E.ext2]){if(!D)continue;if(D.bloq)D.d.abrir(false);else if(robotCerca(D))D.d.abrir(true)}
     if(E.luz)E.luz.material.emissive.setHex(E.estado==='pres'?0x40ff70:E.estado==='vac'?0xff3a2a:0xffb020)}
   const cam=camera.position;
   for(const D of PUERTAS){const a0=D.d.apertura;D.d.actualizar(dt);const ob=D.d.objetivo;
@@ -7163,13 +7397,18 @@ function updateTripulacion(dt){
       const sig=P.g.position.clone().addScaledVector(to.clone().normalize(),Math.min(dist,paso+.3));
       if(dist>.05&&puertaCerrada(P.g.position,sig)){animarPersona(P,dtj,'quieto');continue}
       {const dn=to.clone().normalize(),pp=P.g.position;
-       const otro=dist>.3&&PJ.find(Q=>{if(Q===P||Q.estado==='dormir'||Math.abs(Q.g.position.y-pp.y)>.4)return false;const dx=Q.g.position.x-pp.x,dz=Q.g.position.z-pp.z,dd=Math.hypot(dx,dz);return dd<.62&&(dx*dn.x+dz*dn.z)>dd*.35});
+       if(P.fantasma>0)P.fantasma-=dtj;
+       const otro=dist>.3&&!(P.fantasma>0)&&PJ.find(Q=>{if(Q===P||Q.estado==='dormir'||Math.abs(Q.g.position.y-pp.y)>.4)return false;const dx=Q.g.position.x-pp.x,dz=Q.g.position.z-pp.z,dd=Math.hypot(dx,dz);return dd<.62&&(dx*dn.x+dz*dn.z)>dd*.35});
        if(otro){P.cede=(P.cede||0)+dtj;const cedo=otro.estado==='caminar'&&PJ.indexOf(P)>PJ.indexOf(otro);
          if(cedo&&P.cede<1.4){animarPersona(P,dtj,'quieto');continue}
          // paso al costado para rodear al otro
          const lat=new THREE.Vector3(-dn.z,0,dn.x),lado=((otro.g.position.x-pp.x)*lat.x+(otro.g.position.z-pp.z)*lat.z)>0?-1:1;pp.addScaledVector(lat,lado*Math.min(.03,paso*.9))}
        else P.cede=0}
-      if(dist<=paso+.01){P.g.position.set(w.p.x,sueloDe(P),w.p.z);P.ruta.shift();
+      // si no avanza (empujado por otros en el mismo punto de paso), el punto intermedio se da por alcanzado y después se pasa de largo
+      {P.trabaT=(P.trabaT||0)+dtj;if(!P.trabaP)P.trabaP=P.g.position.clone();if(P.g.position.distanceTo(P.trabaP)>.25){P.trabaP.copy(P.g.position);P.trabaT=0}
+       if(P.trabaT>1.6){P.fantasma=3;P.trabaT=0;P.trabaP.copy(P.g.position)}}
+      const intermedio=P.ruta.length>1&&!w.esperarInt&&!w.esperarExt&&!w.vestirse;
+      if(dist<=paso+.01||(intermedio&&dist<.32)||(P.fantasma>0&&!P.ruta[1]&&dist<.5)){if(dist<=paso+.01||!intermedio)P.g.position.set(w.p.x,sueloDe(P),w.p.z);P.ruta.shift();
         if(!P.ruta.length){P.estado='hacer';P.t=(P.dest&&P.dest.trabajo?9:5)+Math.random()*7;if(w.ry!=null)P.yaw=w.ry+(w.m?w.m.obj.userData.model.rotation.y:0);else if(w.mira)P.yaw=Math.atan2(w.mira.x-P.g.position.x,w.mira.z-P.g.position.z);
           if(P.forzado){P.forzado=false;P.estado='manual'}
           if(P.dest&&P.dest.alLlegar){P.dest.alLlegar(P)}
@@ -7177,7 +7416,7 @@ function updateTripulacion(dt){
             P.yaw=ryb;P.g.position.set(c.x,PISO+.3,c.z).add(new THREE.Vector3(Math.cos(ryb),0,-Math.sin(ryb)).multiplyScalar(.32))}}}
       else{to.normalize();P.g.position.addScaledVector(to,paso);P.g.position.y=sueloDe(P);if(P.fuera)fueraDelCampo(P.g.position);const yo=Math.atan2(to.x,to.z);let d=yo-P.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));P.yaw+=d*Math.min(1,dtj*8)}
       P.g.rotation.set(0,P.yaw,0);animarPersona(P,dtj,corre?'correr':'caminar');continue}
-    if(P.estado==='hacer'){P.t-=dtj;P.g.rotation.set(0,P.yaw,0);animarPersona(P,dtj,P.actividad==='cinta'?'correr':P.fuera?'muestra':'trabajar');
+    if(P.estado==='hacer'){P.t-=dtj;if(P.actividad==='cinta'&&P.cintaDe)subirACinta(P);P.g.rotation.set(0,P.yaw,0);animarPersona(P,dtj,P.actividad==='cinta'?'correr':P.fuera?'muestra':'trabajar');
       if(P.t<=0){if(P.actividad)terminarActividad(P);P.estado='pensar';P.t=.5+Math.random()*2;P.lugar=null}}
   }
   separarTripulacion();
@@ -7188,7 +7427,7 @@ function fueraDelCampo(p){for(const m of S.mods){if(m.type!=='krusty'||m.on===fa
 function separarTripulacion(){
   const quieto=P=>P.estado==='dormir'||(P.id==='cadete'&&modoCadete!=='auto');
   for(let i=0;i<PJ.length;i++)for(let j=i+1;j<PJ.length;j++){const A=PJ[i],B=PJ[j];if(A.estado==='dormir'||B.estado==='dormir')continue;
-    const a=A.g.position,b=B.g.position;if(Math.abs(a.y-b.y)>.3)continue;let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>=.45)continue;
+    const a=A.g.position,b=B.g.position;if(Math.abs(a.y-b.y)>.3)continue;if(A.fantasma>0||B.fantasma>0||A.enCinta||B.enCinta)continue;let dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);if(d>=.45)continue;
     if(d<1e-3){dx=1;dz=0;d=1}const falta=(.45-Math.max(d,1e-3))/2,ux=dx/d,uz=dz/d,qa=quieto(A),qb=quieto(B);if(qa&&qb)continue;
     const fa=qa?0:qb?2:1,fb=qb?0:qa?2:1;a.x-=ux*falta*fa;a.z-=uz*falta*fa;b.x+=ux*falta*fb;b.z+=uz*falta*fb}
 }
@@ -7203,11 +7442,13 @@ const ACTIVIDADES={
 };
 function hacerActividad(tipo){
   const A=ACTIVIDADES[tipo],C=cadete();if(!A||!C)return false;
+  if(C.actividad===tipo){toast(L3(['Ya está en curso: ','Already in progress: ','Già in corso: '])+NOMBRE+' '+A.txt+'.');Sonido.efecto('nav');return false}
+  C.fantasma=2;C.trabaT=0;C.forzado=false;if(C.enCinta){C.enCinta=false;C.g.position.y=sueloDe(C)}
   const m=domos().find(d=>d.type===A.dom);if(!m){avisoCentro('Para eso necesitás: '+nom(A.dom)+'.');Sonido.efecto('error');return false}
   if(C.fuera){avisoCentro('Primero entrá al hábitat por la esclusa.');Sonido.efecto('error');return false}
   const ls=lugaresDom(m),L=ls[A.k%ls.length];
   const r=rutaHacia(C,{m,lugar:L,k:A.k});if(!r){Sonido.efecto('error');return false}
-  C.ruta=r;C.estado='caminar';C.actividad=tipo;C.lugar={m,L:A.k};C.dest={m,lugar:L,k:A.k,alLlegar:P=>{P.estado='hacer';P.t=A.dur;if(tipo==='cinta')subirACinta(P)}};
+  C.ruta=r;C.estado='caminar';C.actividad=tipo;C.lugar={m,L:A.k};C.dest={m,lugar:L,k:A.k,alLlegar:P=>{P.estado='hacer';P.t=A.dur;if(tipo==='cinta'){if(!P.cintaDe||!P.cintaDe.g){const md=m.obj.userData.model.userData;P.cintaDe=md.interior&&md.interior.userData.cinta}subirACinta(P)}}};
   if(tipo==='cinta'){const md=m.obj.userData.model.userData;C.cintaDe=md.interior&&md.interior.userData.cinta}
   toast(NOMBRE+' '+A.txt+'.');Sonido.efecto('ok');return true;
 }
@@ -7302,7 +7543,7 @@ function renderVR(){
 addEventListener('touchstart',()=>{if(vrActivo)vrToque=true},{passive:true});addEventListener('touchend',()=>{vrToque=false},{passive:true});
 function alternarModoCadete(){setModoCadete(modoCadete==='auto'?'arriba':modoCadete==='arriba'?'fp':'auto')}
 // mantener Y (control) u O (teclado): cambia entre primera y tercera persona
-function cambiarModalidad(){setModoCadete(modoCadete==='fp'?'arriba':'fp');avisoCentro(modoCadete==='fp'?'Primera persona':'Tercera persona (vista de arriba)')}
+function cambiarModalidad(){setModoCadete(modoCadete==='auto'?'fp':modoCadete==='fp'?'arriba':'auto');toast(modoCadete==='fp'?L3(['Primera persona','First person','Prima persona']):modoCadete==='arriba'?L3(['Tercera persona (vista de arriba)','Third person (top view)','Terza persona (vista dall\'alto)']):L3(['Cadete automático','Automatic cadet','Cadetto automatico']))}
 $('#btnCadete').onclick=alternarModoCadete;$('#vrSalir').onclick=()=>activarVR(false);
 const fpLuz=new THREE.PointLight(0xfff2e0,0,6,1.6);scene.add(fpLuz);
 // choques: muebles de cada habitación (rectángulos en coordenadas de la cúpula)
@@ -7370,7 +7611,7 @@ function cercanaAlCadete(){
   const C=cadete();if(!C)return null;const p=C.g.position,z=zonaDe(p);if(z.tipo==='dom')return z.m;
   let mejor=null,dm=2.8;for(const m of S.mods){if(DEF[m.type].kind!=='ext')continue;const d=Math.hypot(m.obj.position.x-p.x,m.obj.position.z-p.z)-Math.max(m.w,m.h)*CELL*.5;if(d<dm){dm=d;mejor=m}}return mejor;
 }
-function interactuarCadete(){if(modoRover){manejarRover(false);return true}const m=cercanaAlCadete();if(!m)return false;sel=m;demolishArm=0;showEnergy=false;Sonido.efecto('ok');renderInfo();return true}
+function interactuarCadete(){if(modoRover){manejarRover(false);return true}if(hackActivo()&&salaPCdelCadete()){abrirCompu();return true}const m=cercanaAlCadete();if(!m)return false;sel=m;demolishArm=0;showEnergy=false;Sonido.efecto('ok');renderInfo();return true}
 
 // arranque: partida nueva con intro, o partida cargada desde una ranura
 newGame(OPC.guardada);resize();
@@ -7390,7 +7631,7 @@ function ponerClima(on){S.climaOn=on;
   else{S.climaHoras=18+rnd()*24;programarTormenta();toast('Clima activado: vuelven las ventiscas, los tornados y las tormentas solares.','')}
   pintarClimaBtn();renderStats();renderInfo()}
 Ajustes.alCambiar(()=>{construirStats();renderStats();renderCats();if(panelTipo)renderPanelDer();if(misionVisible)renderMision();renderInfo();if(!$('#pausa').hidden)renderPausa();aplicarCalidad();pintarIconosHud()});
-window.__hab={rebuildConnectors:()=>rebuildConnectors(),get scene(){return scene},get camera(){return camera},get renderer(){return renderer},feedDe:m=>feedDe(m),ver:m=>{sel=m;showEnergy=false;renderInfo()},pasoTut:k=>{tutorial={k,alTerminar:null,prev:1};$('#tutorial').hidden=false;pasoTutorial()},get ESC(){return ESC},get PUERTAS(){return PUERTAS},manejarRover,hacerActividad,get modoRover(){return modoRover},cambiarModalidad,moverCadete,get PJ(){return PJ},setModoCadete,get modoCadete(){return modoCadete},get notifs(){return notifs},abrirNotifs,cerrarNotifs,get tuneles(){return tuneles},get S(){return S},get tutorial(){return tutorial},sigTutorial,finTutorial,abrirMinijuego,get MJ(){return MJ},verDentroGranja,salirGranja,dañosTormenta,camS,saltarIntro,get guia(){return guia},abrirPausa,construirConRobots,startRocket:b=>startRocket(b),Radio,abrirCompu:()=>abrirCompu(),abrirAppOS:a=>abrirAppOS(a),abrirTelescopio:()=>abrirTelescopio(),iniciarHack:()=>iniciarHack(),abrirTerminal:()=>abrirTerminal(),tmComando:c=>tmComando(c),abrirExpedicion:()=>abrirExpedicion(),get juegoNaves(){return juegoNaves},irYJugar:(...a)=>irYJugar(...a),llamarTripulacion:(...a)=>llamarTripulacion(...a),addMod:(...a)=>{const m=addMod(...a);rebuildConnectors();return m},cellToClient:(x,y)=>{const[wx,wz]=cellToWorld(x,y);const v=new THREE.Vector3(wx,0,wz).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
+window.__hab={rebuildConnectors:()=>rebuildConnectors(),get scene(){return scene},get camera(){return camera},get renderer(){return renderer},feedDe:m=>feedDe(m),ver:m=>{sel=m;showEnergy=false;renderInfo()},pasoTut:k=>{tutorial={k,alTerminar:null,prev:1};$('#tutorial').hidden=false;pasoTutorial()},get ESC(){return ESC},get PUERTAS(){return PUERTAS},manejarRover,hacerActividad,get modoRover(){return modoRover},cambiarModalidad,moverCadete,get PJ(){return PJ},setModoCadete,get modoCadete(){return modoCadete},get notifs(){return notifs},abrirNotifs,cerrarNotifs,get tuneles(){return tuneles},get S(){return S},get tutorial(){return tutorial},sigTutorial,finTutorial,abrirMinijuego,get MJ(){return MJ},verDentroGranja,salirGranja,dañosTormenta,camS,saltarIntro,get guia(){return guia},abrirPausa,construirConRobots,startRocket:b=>startRocket(b),Radio,abrirCompu:()=>abrirCompu(),pcIr:(a,b)=>pcIr(a,b),pcTeclear:k=>pcTeclear(k),abrirTelescopio:()=>abrirTelescopio(),iniciarHack:()=>iniciarHack(),golpearCadete:n=>golpearCadete(n),get robotsHack(){return robotsHack},cerrarPuertasSala:on=>cerrarPuertasSala(on),finHack:()=>finHack(),abrirExpedicion:()=>abrirExpedicion(),get juegoNaves(){return juegoNaves},irYJugar:(...a)=>irYJugar(...a),llamarTripulacion:(...a)=>llamarTripulacion(...a),addMod:(...a)=>{const m=addMod(...a);rebuildConnectors();return m},cellToClient:(x,y)=>{const[wx,wz]=cellToWorld(x,y);const v=new THREE.Vector3(wx,0,wz).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
 requestAnimationFrame(loop);
 }
 </script>
@@ -7552,8 +7793,8 @@ function mando(pd,dt){
   if(pd.apretado(0))elegirEn(cv.clientWidth/2,cv.clientHeight/2,30);
   if(pd.apretado(1)||pd.apretado(10))cerrar();
   if(pd.apretado(3))$('#mapaBase').click();
-  if(pd.apretado(4))ponerCapa(CAPAS.indexOf(capa)-1);
-  if(pd.apretado(5))ponerCapa(CAPAS.indexOf(capa)+1);
+  if(pd.apretado(4)||pd.apretado(5)){const extra=window.mostrarCapaTormentas?1:0,n=CAPAS.length+extra;let i=window.__capaT?CAPAS.length:CAPAS.indexOf(capa);i=(i+(pd.apretado(5)?1:-1)+n)%n;
+    if(i===CAPAS.length)window.mostrarCapaTormentas(true);else{if(extra)window.mostrarCapaTormentas(false);ponerCapa(i)}}
 }
 function abrir(){abierto=true;$('#mapa').hidden=false;ponerCapa(CAPAS.indexOf(capa));panel();pedirDibujo();cargarCrateres()}
 function cerrar(){abierto=false;$('#mapa').hidden=true}

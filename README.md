@@ -44,6 +44,49 @@ One sol (Martian day) lasts 10 minutes of play at ×1 speed. When each mission f
 
 **Building:** every structure can be up to 3 squares away from the base; domes that are lined up are joined automatically by long tunnels. Everything (including the starting base) can be moved, rotated or dismantled. Before building, «Are you sure?» appears. In Free mode building costs no budget. The statistics at the top are grouped into **HOUSING** (water, oxygen, food, energy, protection and budget) and the **player's name** (sanity, wellbeing and health). The build panel slides in from the left and the white **BUILD MODE** tab drops from the box at the top right. Every build order is carried out by three humanoid robots that assemble it in 5 seconds. Also included: a **Research habitat** (desks, ergonomic chairs, lights and computers), **huge methane tanks** (they replace batteries: spare energy is stored as methane) and **5 gas tanks** of 0.6 × 1.90 m (O₂, N₂, CH₄, CO₂ and CO). The Control Module has no beds (the base starts with a dormitory). Every module has a security camera outside and, at the same height inside, a screen that shows the outside in real time. The KRUSTY reactor, the ice drill (auger with tripod), the furniture and the cameras are the team's 3D models.
 
+## «Errores y mejoras» (2nd list) changes
+
+- **Base PC (new design):**
+  - **The screen:**
+    - It is a 90s-style computer with a boot sequence, BIOS-style font (VT323) and fan, hard-disk and beep sounds.
+    - The top bar shows «User: <player name>» and the Martian time.
+    - The boxes are PLAYSHIP · RESEARCH · ROVER CONTROL · PROGRAM · EXIT, and the selected one fills the large panel below.
+  - **What is inside:**
+    - PROGRAM has Energy, Food, Security, Oxygen, Research and Communications.
+    - Security has Cameras, Alarms, Rover and Rosario.
+    - Rosario has Format system and CMD (CMD always says access denied).
+  - **Controls:** it can be used with the mouse, the keyboard or a controller.
+- **Rosario hacked (new mission):**
+  - **What happens:**
+    - Rosario's portrait turns into a robot face that says «I'm coming for you!».
+    - An *Alien*-style siren sounds until the mission ends.
+    - The builder robots slowly leave their hangar to hunt your cadet; their hits slowly lower your health.
+  - **How to beat it:**
+    - In the computer area (Control, Communications or Research), «Lock doors» (X on a controller) keeps the robots out.
+    - Then, on the PC, go to PROGRAM › SECURITY › ROSARIO › FORMAT SYSTEM.
+    - Type TRONADOR with the on-screen keyboard (or the real keyboard).
+    - A big animation restores every system and communications, and Rosario thanks you.
+  - **If it goes wrong:**
+    - If the robots knock you out, you wake up in the infirmary and the mission starts again.
+    - If the 3 minutes run out, the rocket leaves with supplies.
+- **Storms:**
+  - None until the robots start covering the base with regolith by themselves.
+  - After that, one every 2 sols, lasting 1, 2 or 3 minutes (blizzard or tornado).
+  - A 10-second countdown next to the clock sends everyone inside.
+  - There is no red sign in the middle any more: the red frame is enough.
+- **Notices:** they never appear in the middle of the screen (they are at the bottom left) and none show during the loading timelapse.
+- **Astronauts no longer get stuck:** whoever stops moving for a moment walks past the others.
+- **Activities show their progress:** a chip at the bottom shows «On the way…» and a progress bar, and pressing the button again says it is already in progress. The runner stays on the treadmill.
+- **Controller:**
+  - Holding Y cycles automatic → first person → third person → automatic.
+  - The map button, the radio and the clock buttons can be reached with the D-pad.
+  - The telescope and expedition windows can be used with D-pad, A, B and LB/RB.
+- **First-person minimap:** it shows the whole base with your arrow, «📍 the room you are in» and «🎯 where to go» (the activity or the computer during the hack).
+- **Map:** the map button opens the map directly. LB/RB (or the buttons) switch between the NASA Mars Trek layers and the new 🌪 Storms layer.
+- **Supply storage:** a new Habitat module that fills an emergency reserve of water, oxygen and food when there is extra, and uses it automatically when something runs out.
+- **Tanks:** all tanks are now the same height (1.40 m).
+- **Wagner:** a more realistic orchestral arrangement with brass, strings, harps, tubas, timpani, cymbals and concert-hall reverb.
+
 ## «Errores y mejoras» changes
 
 - **Telescope:** a new **Observatory** dome (Habitat category) with a telescope inside. Look at the planets as seen from Mars (Earth and the Moon, Venus, Mercury, Jupiter, Saturn, Uranus, Neptune, Phobos and Deimos), each with facts and a cutaway of its inner layers, and at the interstellar visitors **1I/'Oumuamua** and **3I/ATLAS**, including the alien-technology hypotheses and why most scientists think they are natural.
