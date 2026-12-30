@@ -255,3 +255,9 @@ Values added for the game (not from the PDF): 0.84 kg of O₂ and 4 L of net wat
 ## VR viewer (in progress)
 
 The tools for viewing the game on a phone in a Cardboard-style viewer over USB are in [herramientas/vr/](herramientas/vr/) (see its README). The in-game VR mode is currently disabled and shown as «Coming soon».
+
+## Automated tests
+
+A small set of browser tests checks that the menu loads without JavaScript errors, that Survival and Explore can be started, and that switching between English, Spanish and Italian works. They run on GitHub Actions on every pull request and every change to `main`. The game itself does not need any of this.
+
+To run them on your computer (Node.js 22): `npm ci`, `npx playwright install chromium` and `npm test`. The tests are in `pruebas/`; they do not use the internet: three.js comes from `node_modules` and the NASA maps are replaced with a blank image.

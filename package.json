@@ -1,0 +1,14 @@
+{
+  "name": "arcadia-pruebas",
+  "private": true,
+  "description": "Pruebas en navegador de ARCADIA. El juego no necesita nada de esto para funcionar.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "http-server": "14.1.1",
+    "three-r128": "npm:three@0.128.0",
+    "three-r160": "npm:three@0.160.0"
+  }
+}
