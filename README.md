@@ -255,3 +255,5 @@ Values added for the game (not from the PDF): 0.84 kg of O₂ and 4 L of net wat
 ## VR viewer (in progress)
 
 The tools for viewing the game on a phone in a Cardboard-style viewer over USB are in [herramientas/vr/](herramientas/vr/) (see its README). The in-game VR mode is currently disabled and shown as «Coming soon».
+
+The USB bridge with the «Visor VR Tronador» app (`vr-puente.js`) is for development only and is not loaded in the public version. To turn it on, add `?vr=1` to the address, for example `http://localhost:8766/?vr=1`. It then looks for the phone at `ws://localhost:8080/ws` (F9 opens its panel, F10 changes the mode, F8 recentres).

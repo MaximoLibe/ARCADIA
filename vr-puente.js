@@ -1,8 +1,8 @@
 /* =====================================================================
    PUENTE VR POR USB — Misión Hábitat Marte (equipo Tronador)
    ---------------------------------------------------------------------
-   Se incluye en el juego DESPUÉS de three.min.js:
-       <script src="vr-puente.js"></script>
+   Solo para desarrollo: index.html lo carga DESPUÉS de three.min.js únicamente
+   si la dirección lleva ?vr=1 (por ejemplo http://localhost:8766/?vr=1).
 
    Qué hace:
    · Se conecta por WebSocket a la app «Visor VR Tronador» del celular
