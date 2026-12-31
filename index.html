@@ -509,6 +509,7 @@ button.tecla .bi{pointer-events:none}
 #explorar-app #help{font-family:var(--f-mono);font-size:11.5px;color:var(--ink);line-height:1.7;text-align:right;padding:10px 12px}
 #explorar-app #help kbd{font-family:var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:0 5px;background:rgba(255,255,255,.05)}
 #explorar-app .touch{display:none;position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:var(--gutter-l);right:var(--gutter-r);justify-content:space-between;pointer-events:none}
+#explorar-app #hud > .touch{pointer-events:none} /* la franja de las flechas no frena los toques a los botones de atrás */
 #explorar-app .touch .pad{display:flex;gap:10px;pointer-events:auto}
 #explorar-app .touch .pad.v{flex-direction:column}
 #explorar-app .tbtn{width:62px;height:62px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -598,6 +599,27 @@ button.tecla .bi{pointer-events:none}
 #explorar-app .tele{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 #explorar-app #help{display:none}
  }
+/* celular en horizontal: flechas en las esquinas de abajo, datos del rover en una franja y botones al medio, sin taparse */
+@media (pointer:coarse) and (max-height:520px) and (orientation:landscape){
+#explorar-app .hud-title h2{font-size:20px}
+#explorar-app #minimap{display:block;width:104px;height:104px}
+#explorar-app .poi-panel{top:62px;width:236px;padding:7px 10px}
+#explorar-app .poi-head{margin-bottom:4px}#explorar-app .poi-head h3{font-size:14px}
+#explorar-app #poi-list{gap:2px}#explorar-app #poi-list li{font-size:11.5px}#explorar-app #poi-list .pdist{font-size:11px}
+#explorar-app .tele{top:62px;bottom:auto;left:calc(var(--gutter-l) + 268px);right:auto;min-width:0;padding:7px 10px;gap:2px 10px;font-size:11px;grid-template-columns:auto auto}
+#explorar-app .tele .k{font-size:9px;letter-spacing:.06em}
+#explorar-app .tbtn{width:56px;height:56px}
+#explorar-app .touch{bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-content:flex-start;gap:12px}#explorar-app .touch .pad:last-child{margin-left:auto}
+#explorar-app .hud-br{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;right:auto;transform:translateX(-50%);flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;width:calc(100% - 420px);gap:6px}
+#explorar-app .hud-br .chip-btn{padding:7px 9px;font-size:10.5px;letter-spacing:.02em}
+#explorar-app .hud-br .bi,#explorar-app .hud-top .bi{display:none}
+#explorar-app #prompt{bottom:calc(98px + env(safe-area-inset-bottom,0px));padding:7px 12px;flex-wrap:nowrap}
+#explorar-app #prompt .pn{font-size:15px}#explorar-app #prompt .primary{font-size:14px;padding:7px 12px}
+#explorar-app #warn{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+#explorar-app .heli-msg{left:auto;right:var(--gutter-r);bottom:auto;top:14px;width:280px;padding:8px 12px;gap:3px}
+#explorar-app #hud:has(#heli-msg:not([hidden])) #minimap{display:none}
+#explorar-app .heli-msg h3{font-size:15px}#explorar-app .heli-msg p{font-size:11px;line-height:1.35}
+}
 @media (prefers-reduced-motion:reduce){#explorar-app #x-loading .bar i{animation:none;width:100%}
  }
 #explorar-app *{font-weight:700}
@@ -682,6 +704,13 @@ button.tecla .bi{pointer-events:none}
 .mj-cab{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.mj-cab b{font-size:17px;letter-spacing:.06em;text-transform:uppercase}.mj-cab span{font-size:12.5px;color:var(--muted)}
 #mjCv{display:block;width:100%;height:auto;border-radius:8px;background:#06101e;touch-action:none;cursor:crosshair}
 .mj-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:#cfe3ff}
+/* pantallas bajas (celular en horizontal): el juego a la izquierda y los textos con el botón Cerrar a la derecha */
+@media (max-height:560px) and (orientation:landscape){
+  .mj-caja{--lado:clamp(130px,20vw,200px);display:grid;grid-template-columns:auto var(--lado);grid-template-rows:auto 1fr;column-gap:12px;width:auto;max-width:calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));max-height:100%;padding:10px 12px}
+  #mjCv{grid-column:1;grid-row:1/3;width:min(calc((100vh - 28px)*12/7),calc(100vw - 64px - var(--lado) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
+  .mj-cab{flex-direction:column;gap:6px;margin:0}.mj-cab b{font-size:15px}
+  .mj-pie{flex-direction:column;justify-content:space-between;align-items:stretch;margin:10px 0 0}.mj-pie .btn{min-height:40px}
+}
 .st-astro{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-left:8px;padding:4px 12px;border-radius:10px;background:#fff;color:#0b1220;min-width:70px}
 .st-astro-n{display:flex;align-items:center;gap:6px}.st-astro-n svg{width:24px;height:24px;fill:none;stroke:#0b1220;stroke-width:2;stroke-linecap:round}.st-astro-n b{font-size:22px;line-height:1}
 .st-astro-r{font-size:10px;letter-spacing:.12em;font-weight:700;color:#0b1220}
@@ -828,12 +857,15 @@ body.tactil.en-intro #tactil,body.tactil:has(#minijuego:not([hidden])) #tactil,b
 /* HUD compacto en pantallas bajas (celular en horizontal) */
 body.tactil #btnsIzq{right:auto;bottom:auto;top:calc(72px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));gap:8px;zoom:.72}
 body.tactil #hint{display:none!important}
+/* el panel de un módulo se abre donde están los botones redondos: se corren a su derecha para no tapar el título */
+body.tactil:not(.panel-izq):has(#info:not([hidden])) #btnsIzq{left:calc(460px + env(safe-area-inset-left,0px))}
 body.tactil #minimapa{width:92px;height:92px;top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;right:max(12px,env(safe-area-inset-right,0px))}
 @media (max-height:520px){
   body.tactil #stats{zoom:.62}
   body.tactil #clockbox{top:calc(6px + env(safe-area-inset-top,0px))!important;bottom:auto!important;zoom:.62}
   body.tactil #cats{zoom:.7;max-width:none}
   body.tactil #info,body.tactil #panelDer{zoom:.78}
+  body.tactil:not(.panel-izq):has(#info:not([hidden])) #btnsIzq{left:calc(366px + env(safe-area-inset-left,0px))}
   body.tactil #mision,body.tactil #alertaRoja,body.tactil #avisoTormenta{zoom:.72}
   .tc-cruz,.tc-abc{width:140px;height:140px}.tc-cruz button,.tc-abc button{width:46px;height:46px}
   .tc-cruz .arr{left:47px}.tc-cruz .aba{left:47px}.tc-cruz .izq{top:47px}.tc-cruz .der{top:47px}
@@ -3571,7 +3603,7 @@ const D=[
 ['Ejercicio','Exercise','Esercizio'],['Nutrición','Nutrition','Nutrizione'],['Control','Check-ups','Controllo'],['Sueño','Sleep','Sonno'],['Mente','Mind','Mente'],
 ['corre en la cinta.','is running on the treadmill.','corre sul tapis roulant.'],['se hace un control médico.','is getting a medical check-up.','fa un controllo medico.'],['come algo caliente.','is eating something hot.','mangia qualcosa di caldo.'],['llama a su familia.','is calling the family.','chiama la famiglia.'],['se va a dormir.','is going to sleep.','va a dormire.'],
 ['¡Buen entrenamiento! +6 salud, +8 bienestar.','Good workout! +6 health, +8 wellbeing.','Bell\'allenamento! +6 salute, +8 benessere.'],['Control médico listo: todo en orden. +8 salud.','Check-up done: all fine. +8 health.','Controllo fatto: tutto a posto. +8 salute.'],['Comida caliente: +6 bienestar, +4 cordura.','Hot meal: +6 wellbeing, +4 sanity.','Pasto caldo: +6 benessere, +4 mente.'],['Hablaste con tu familia en la Tierra: +8 cordura.','You talked to your family on Earth: +8 sanity.','Hai parlato con la famiglia sulla Terra: +8 mente.'],
-['Dormiste 8 horas: empieza el sol','You slept 8 hours: sol','Hai dormito 8 ore: inizia il sol'],['. +5 salud, +6 cordura.',' begins. +5 health, +6 sanity.','. +5 salute, +6 mente.'],
+['. +5 salud, +6 cordura.',' begins. +5 health, +6 sanity.','. +5 salute, +6 mente.'],
 // ---------- avisos y notificaciones ----------
 ['No se puede construir durante la tormenta. Esperá a que pase.','You cannot build during the storm. Wait until it passes.','Non si può costruire durante la tempesta. Aspetta che passi.'],['Hay déficit de energía: sólo se puede construir lo que da energía.','There is an energy deficit: you can only build things that give energy.','C\'è un deficit di energia: si può costruire solo ciò che produce energia.'],
 ['No se puede salir mientras dura la tormenta.','You cannot go out during the storm.','Non si può uscire durante la tempesta.'],['Sacate el traje en el vestuario de la esclusa antes de pasar al hábitat.','Take off the suit in the airlock changing room before going into the habitat.','Togliti la tuta nello spogliatoio della camera stagna prima di entrare nell\'habitat.'],
@@ -3635,6 +3667,186 @@ const D=[
 ['Geología','Geology','Geologia'],['Inercia térmica','Thermal inertia','Inerzia termica'],['Mapa de Arcadia Planitia','Arcadia Planitia map','Mappa di Arcadia Planitia'],['Capa del mapa','Map layer','Livello della mappa'],['Mapa de Marte','Map of Mars','Mappa di Marte'],['Relieve','Terrain','Rilievo'],['Infrarrojo','Infrared','Infrarosso'],['Color','Colour','Colore'],
 // ---------- Explorar: botones y ayuda de teclas del rover y del dron ----------
 ['Desplegar Ingenuity','Deploy Ingenuity','Fai decollare Ingenuity'],['Volver al rover','Back to the rover','Torna al rover'],['Pilotar Ingenuity','Fly Ingenuity','Pilota Ingenuity'],['Foto aérea','Aerial photo','Foto aerea'],['Cámara: Navcam','Camera: Navcam','Telecamera: Navcam'],['Cámara: NAV (abajo)','Camera: NAV (down)','Telecamera: NAV (in basso)'],['Cámara: RTE (color)','Camera: RTE (colour)','Telecamera: RTE (colore)'],['avanzar / retroceder ·','forward / back ·','avanti / indietro ·'],['adelante / atrás ·','forward / back ·','avanti / indietro ·'],['girar','turn','gira'],['analizar ·','analyse ·','analizza ·'],['cámara ·','camera ·','telecamera ·'],['Ingenuity · arrastrar para mirar','Ingenuity · drag to look around','Ingenuity · trascina per guardare'],['Stick izq.','Left stick','Stick sin.'],['Stick der.','Right stick','Stick des.'],['Espacio','Space','Spazio'],['manejar ·','drive ·','guida ·'],['acelerar / frenar','accelerate / brake','accelera / frena'],['mirar ·','look ·','guarda ·'],['pausa','pause','pausa'],['subir ·','up ·','sali ·'],['bajar y aterrizar','down and land','scendi e atterra'],['volar y girar','fly and turn','vola e gira'],['foto aérea ·','aerial photo ·','foto aerea ·'],['volver al rover','back to the rover','torna al rover'],['· foto aérea ✓','· aerial photo ✓','· foto aerea ✓'],
+// ---------- Explorar: dron, fotos y pausa · mapas, clima y avisos de la base ----------
+['Desde el aire aparece la caldera completa, una cadena de pozos con paredes en escalones. Desde el suelo sólo se ve el borde más cercano; desde un helicóptero se entiende que es el techo hundido de una cámara de magma gigante.','From the air you can see the whole caldera, a chain of pits with stepped walls. From the ground you only see the nearest edge; from a helicopter you understand that it is the collapsed roof of a giant magma chamber.','Dall\'aria appare l\'intera caldera, una catena di pozzi con pareti a gradoni. Da terra si vede solo il bordo più vicino; da un elicottero si capisce che è il tetto crollato di una gigantesca camera magmatica.'],
+['Con altura se distinguen los pozos encimados de distinta edad: los más nuevos cortan a los más viejos, como cuando se superponen huellas en la arena. Así ordenan los geólogos qué pasó primero.','From above you can tell apart overlapping pits of different ages: the newer ones cut into the older ones, like footprints on top of each other in the sand. That is how geologists work out what happened first.','Dall\'alto si distinguono i pozzi sovrapposti di età diversa: i più recenti tagliano i più vecchi, come impronte una sopra l\'altra nella sabbia. Così i geologi capiscono che cosa è successo prima.'],
+['Desde arriba las coladas de lava se ven como lenguas que bajaron por la ladera. Un helicóptero en la cumbre volaría en un aire todavía más fino que el de Jezero: necesitaría rotores más grandes o más rápidos.','From above the lava flows look like tongues that ran down the slope. A helicopter at the summit would fly in air even thinner than Jezero\'s: it would need bigger or faster rotors.','Dall\'alto le colate di lava sembrano lingue scese lungo il pendio. Un elicottero sulla cima volerebbe in un\'aria ancora più sottile di quella di Jezero: avrebbe bisogno di rotori più grandi o più veloci.'],
+['Desde el aire el hielo forma un círculo brillante y casi perfecto dentro del cráter. Las ondas que se ven en la superficie las dibujan el viento y la sublimación, cuando el hielo pasa directamente a vapor.','From the air the ice forms a bright, almost perfect circle inside the crater. The ripples on the surface are drawn by the wind and by sublimation, when ice turns straight into vapour.','Dall\'aria il ghiaccio forma un cerchio brillante e quasi perfetto dentro il cratere. Le onde sulla superficie le disegnano il vento e la sublimazione, quando il ghiaccio passa direttamente a vapore.'],
+['Desde arriba se ve que el hielo ocupa sólo el fondo del cráter: el aire frío se acumula ahí abajo y lo protege. Afuera del cráter el suelo es rojizo y seco.','From above you can see that the ice only fills the bottom of the crater: cold air gathers down there and protects it. Outside the crater the ground is reddish and dry.','Dall\'alto si vede che il ghiaccio occupa solo il fondo del cratere: l\'aria fredda si accumula laggiù e lo protegge. Fuori dal cratere il suolo è rossastro e asciutto.'],
+['Con altura se ve el anillo completo del borde rodeando el hielo, como en la foto de Mars Express de 2018.','From above you can see the full ring of the rim around the ice, as in the 2018 Mars Express photo.','Dall\'alto si vede l\'intero anello del bordo attorno al ghiaccio, come nella foto di Mars Express del 2018.'],
+['Desde arriba se ve por qué eligieron este lugar como aeródromo: un rectángulo plano de unos 10 × 10 m, sin rocas grandes ni pendientes. En el primer vuelo, el 19 de abril de 2021, Ingenuity subió 3 m, quedó suspendido y volvió a aterrizar en el mismo punto: unos 40 segundos en total.','From above you can see why this place was chosen as an airfield: a flat rectangle of about 10 × 10 m, with no big rocks or slopes. On the first flight, on 19 April 2021, Ingenuity rose 3 m, hovered and landed again on the same spot: about 40 seconds in total.','Dall\'alto si vede perché questo posto fu scelto come aeroporto: un rettangolo piatto di circa 10 × 10 m, senza grandi rocce né pendenze. Nel primo volo, il 19 aprile 2021, Ingenuity salì di 3 m, restò sospeso e atterrò di nuovo nello stesso punto: circa 40 secondi in tutto.'],
+['Con altura se ve el frente del delta subiendo hacia el noroeste. Ingenuity hacía justamente esto para Perseverance: fotos aéreas que ayudaron a elegir la ruta para subir al delta de Jezero y a decidir qué rocas valía la pena visitar.','From above you can see the delta front rising to the northwest. Ingenuity did exactly this for Perseverance: aerial photos that helped choose the route up the Jezero delta and decide which rocks were worth visiting.','Dall\'alto si vede il fronte del delta che sale verso nord-ovest. Ingenuity faceva proprio questo per Perseverance: foto aeree che aiutarono a scegliere il percorso per salire sul delta di Jezero e a decidere quali rocce valesse la pena visitare.'],
+['Desde arriba se ven las rocas del piso del cráter, oscuras y quebradas, y las huellas del rover entre ellas. Así las veía Ingenuity cuando volaba por delante de Perseverance.','From above you can see the rocks of the crater floor, dark and broken, and the rover\'s tracks between them. That is how Ingenuity saw them when it flew ahead of Perseverance.','Dall\'alto si vedono le rocce del fondo del cratere, scure e spezzate, e le tracce del rover tra di esse. Così le vedeva Ingenuity quando volava davanti a Perseverance.'],
+['Con altura se nota que Kodiak es un pedazo suelto del delta, separado del frente principal. Ingenuity hacía justamente esto para Perseverance: fotos aéreas que ayudaron a elegir la ruta para subir al delta de Jezero y a decidir qué rocas valía la pena visitar.','From above you can tell that Kodiak is a loose piece of the delta, separated from the main front. Ingenuity did exactly this for Perseverance: aerial photos that helped choose the route up the Jezero delta and decide which rocks were worth visiting.','Dall\'alto si nota che Kodiak è un pezzo staccato del delta, separato dal fronte principale. Ingenuity faceva proprio questo per Perseverance: foto aeree che aiutarono a scegliere il percorso per salire sul delta di Jezero e a decidere quali rocce valesse la pena visitare.'],
+['Desde el aire se ve el valle Neretva, el antiguo cauce del río que entraba al cráter y formó el delta. Ingenuity ya no volaba cuando el rover encontró esta roca, en julio de 2024 (su último vuelo fue el 18 de enero de 2024), pero fotos como esta sirven para planear por dónde avanzar.','From the air you can see Neretva Vallis, the old bed of the river that flowed into the crater and built the delta. Ingenuity was no longer flying when the rover found this rock in July 2024 (its last flight was on 18 January 2024), but photos like this help plan where to go next.','Dall\'aria si vede la Neretva Vallis, l\'antico letto del fiume che entrava nel cratere e formò il delta. Ingenuity non volava più quando il rover trovò questa roccia, nel luglio 2024 (il suo ultimo volo fu il 18 gennaio 2024), ma foto come questa servono a pianificare dove andare.'],
+['Con altura se ve dónde la llanura se convierte en ladera: el borde real del montículo central, tal como lo midió HiRISE.','From above you can see where the plain becomes a slope: the real edge of the central mound, just as HiRISE measured it.','Dall\'alto si vede dove la pianura diventa pendio: il bordo reale del rilievo centrale, così come lo misurò HiRISE.'],
+['Dunas Bagnold','Bagnold Dunes','Dune Bagnold'],
+['Desde arriba aparece el dibujo de las dunas: crestas largas con ondas más chicas encima. Su forma indica hacia dónde sopla el viento. En la Tierra los científicos usan drones para lo mismo; en Marte, por ahora, sólo las vieron rovers y orbitadores.','From above the pattern of the dunes appears: long crests with smaller ripples on top. Their shape shows which way the wind blows. On Earth scientists use drones for the same thing; on Mars, so far, only rovers and orbiters have seen them.','Dall\'alto appare il disegno delle dune: creste lunghe con onde più piccole sopra. La loro forma indica dove soffia il vento. Sulla Terra gli scienziati usano i droni per lo stesso scopo; su Marte, per ora, le hanno viste solo rover e orbiter.'],
+['Canal Gediz Vallis','Gediz Vallis channel','Canale Gediz Vallis'],
+['Con altura se distingue el canal completo y los bloques de roca que arrastró, probablemente por flujos de agua y escombros bajando de la montaña. Desde el suelo el rover sólo ve un pedazo; desde el aire se entiende el recorrido entero.','From above you can make out the whole channel and the boulders it dragged along, probably in flows of water and debris coming down the mountain. From the ground the rover only sees a piece; from the air you understand the whole path.','Dall\'alto si distingue l\'intero canale e i blocchi di roccia che trascinò, probabilmente con flussi d\'acqua e detriti scesi dalla montagna. Da terra il rover ne vede solo un pezzo; dall\'aria si capisce l\'intero percorso.'],
+['Desde arriba las capas se ven como franjas que rodean la ladera, igual que en las imágenes de orbitadores como Mars Reconnaissance Orbiter. Un helicóptero ve más detalle que un satélite y llega a lugares demasiado empinados para un rover.','From above the layers look like bands around the slope, just as in images from orbiters such as Mars Reconnaissance Orbiter. A helicopter sees more detail than a satellite and reaches places too steep for a rover.','Dall\'alto gli strati sembrano fasce attorno al pendio, come nelle immagini di orbiter quali Mars Reconnaissance Orbiter. Un elicottero vede più dettagli di un satellite e arriva in luoghi troppo ripidi per un rover.'],
+['Pie de la pared sur','Foot of the south wall','Piede della parete sud'],
+['Desde el aire se ve la pared entera subiendo más de 3 km. Ningún rover puede trepar por acá, pero un helicóptero sí podría fotografiarla. Por eso la NASA estudia helicópteros marcianos más grandes, capaces de llevar instrumentos.','From the air you can see the whole wall rising more than 3 km. No rover can climb here, but a helicopter could photograph it. That is why NASA is studying bigger Martian helicopters that can carry instruments.','Dall\'aria si vede l\'intera parete salire per più di 3 km. Nessun rover può arrampicarsi qui, ma un elicottero potrebbe fotografarla. Per questo la NASA studia elicotteri marziani più grandi, capaci di portare strumenti.'],
+['Desde arriba las fracturas se ven como líneas rectas, mucho más fáciles de reconocer que desde el suelo. Así se identifican las fallas en las imágenes tomadas desde órbita.','From above the fractures look like straight lines, much easier to recognise than from the ground. That is how faults are identified in images taken from orbit.','Dall\'alto le fratture sembrano linee rette, molto più facili da riconoscere che da terra. Così si individuano le faglie nelle immagini prese dall\'orbita.'],
+['Desde el aire se ve la caída de la pared entera. Ningún rover puede bajar por acá, pero un helicóptero sí podría fotografiar las paredes. Por eso la NASA estudia helicópteros marcianos más grandes, capaces de llevar instrumentos científicos.','From the air you can see the drop of the whole wall. No rover can go down here, but a helicopter could photograph the walls. That is why NASA is studying bigger Martian helicopters that can carry scientific instruments.','Dall\'aria si vede lo strapiombo dell\'intera parete. Nessun rover può scendere da qui, ma un elicottero potrebbe fotografare le pareti. Per questo la NASA studia elicotteri marziani più grandi, capaci di portare strumenti scientifici.'],
+['Falla del plateau','Plateau fault','Faglia dell\'altopiano'],
+['Desde arriba la fosa se ve como una franja hundida y recta, mucho más fácil de reconocer que desde el suelo. Así se identifican las fallas en las imágenes tomadas desde órbita.','From above the trench looks like a straight, sunken strip, much easier to recognise than from the ground. That is how faults are identified in images taken from orbit.','Dall\'alto la fossa sembra una striscia infossata e dritta, molto più facile da riconoscere che da terra. Così si individuano le faglie nelle immagini prese dall\'orbita.'],
+['Desde el aire se ve cómo las vetas oscuras (RSL) bajan por la pendiente como dedos. Cada una mide desde medio metro hasta unos pocos metros de ancho: muy chicas para seguirlas desde órbita día a día, pero fáciles de vigilar volando.','From the air you can see how the dark streaks (RSL) run down the slope like fingers. Each one is from half a metre to a few metres wide: too small to follow from orbit day by day, but easy to watch from the air.','Dall\'aria si vede come le striature scure (RSL) scendono lungo il pendio come dita. Ognuna è larga da mezzo metro a pochi metri: troppo piccole per seguirle ogni giorno dall\'orbita, ma facili da sorvegliare in volo.'],
+['Estaba medio enterrada en el polvo rojo de','It was half buried in the red dust of','Era mezzo sepolto nella polvere rossa di'],
+['Pelotas encontradas:','Balls found:','Palloni trovati:'],
+['Límite de la zona de exploración','Edge of the exploration area','Limite della zona di esplorazione'],
+['Cuidado: Ingenuity está ahí. Rodealo.','Careful: Ingenuity is there. Go around it.','Attenzione: Ingenuity è lì. Giragli intorno.'],
+['Pendiente mayor a 30°: el rover se detiene por seguridad','Slope steeper than 30°: the rover stops for safety','Pendenza oltre 30°: il rover si ferma per sicurezza'],
+['Aterrizá a Ingenuity antes de guardarlo','Land Ingenuity before storing it','Fai atterrare Ingenuity prima di riporlo'],
+['Aterrizá a Ingenuity a menos de 6 m del rover para guardarlo','Land Ingenuity less than 6 m from the rover to store it','Fai atterrare Ingenuity a meno di 6 m dal rover per riporlo'],
+['Aterrizá a Ingenuity antes de volver al rover','Land Ingenuity before going back to the rover','Fai atterrare Ingenuity prima di tornare al rover'],
+['Se abre el cerrojo','The latch opens','Si apre il fermo'],
+['Ingenuity viaja de costado bajo la panza del rover. El escudo que lo protegía del polvo ya se soltó; ahora se libera el cerrojo que lo sostiene.','Ingenuity travels on its side under the rover\'s belly. The shield that protected it from dust has already dropped; now the latch that holds it is released.','Ingenuity viaggia di lato sotto la pancia del rover. Lo scudo che lo proteggeva dalla polvere si è già staccato; ora si libera il fermo che lo regge.'],
+['Giro y patas','Turn and legs','Rotazione e zampe'],
+['El helicóptero gira hasta quedar vertical y despliega sus cuatro patas de 38 cm.','The helicopter turns upright and unfolds its four 38 cm legs.','L\'elicottero ruota fino alla posizione verticale e apre le sue quattro zampe da 38 cm.'],
+['Al suelo','To the ground','A terra'],
+['Se suelta y cae unos centímetros. En la misión real todo esto llevó casi dos semanas: el escudo se soltó el 21 de marzo de 2021 e Ingenuity tocó el suelo el 3 de abril.','It lets go and drops a few centimetres. In the real mission all this took almost two weeks: the shield was released on 21 March 2021 and Ingenuity touched the ground on 3 April.','Si stacca e cade di pochi centimetri. Nella missione reale tutto questo richiese quasi due settimane: lo scudo si staccò il 21 marzo 2021 e Ingenuity toccò terra il 3 aprile.'],
+['El rover se aleja','The rover moves away','Il rover si allontana'],
+['Perseverance se aparta para no taparle el sol al panel solar ni estorbar el vuelo. En 2021 se alejó unos 100 m antes del primer vuelo; acá, unos metros.','Perseverance moves aside so it does not shade the solar panel or get in the way of the flight. In 2021 it moved about 100 m away before the first flight; here, a few metres.','Perseverance si sposta per non fare ombra al pannello solare e non intralciare il volo. Nel 2021 si allontanò di circa 100 m prima del primo volo; qui, di pochi metri.'],
+['Frená el rover antes de desplegar a Ingenuity','Stop the rover before deploying Ingenuity','Ferma il rover prima di rilasciare Ingenuity'],
+['Terreno inclinado: buscá un lugar plano para desplegar a Ingenuity','Sloping ground: find a flat spot to deploy Ingenuity','Terreno in pendenza: cerca un posto piano per rilasciare Ingenuity'],
+['Despliegue de Ingenuity · paso','Ingenuity deployment · step','Rilascio di Ingenuity · passo'],
+['Mantené apretado','Hold down','Tieni premuto'],
+['Mantené R o Espacio','Hold R or Space','Tieni premuto R o Spazio'],
+['Ingenuity · listo para volar','Ingenuity · ready to fly','Ingenuity · pronto a volare'],
+['Tu turno de pilotear','Your turn to fly','Tocca a te pilotare'],
+['para encender los rotores y despegar. Volá hasta un objetivo, subí a más de','to start the rotors and take off. Fly to a target, climb above','per accendere i rotori e decollare. Vola fino a un obiettivo, sali oltre'],
+['m y sacá una foto aérea. Cada vuelo dura como mucho unos','m and take an aerial photo. Each flight lasts at most about','m e scatta una foto aerea. Ogni volo dura al massimo circa'],
+['s, como el más largo del Ingenuity real.','s, like the longest one of the real Ingenuity.','s, come il più lungo del vero Ingenuity.'],
+['Ingenuity sólo voló en Jezero: acá el vuelo es una simulación de cómo ayudaría un helicóptero.','Ingenuity only flew in Jezero: here the flight simulates how a helicopter would help.','Ingenuity volò solo a Jezero: qui il volo simula come aiuterebbe un elicottero.'],
+['Ingenuity está fuera del alcance de radio (1 km)','Ingenuity is out of radio range (1 km)','Ingenuity è fuori dalla portata radio (1 km)'],
+['Batería baja: esperá a que el panel solar la cargue','Low battery: wait for the solar panel to charge it','Batteria bassa: aspetta che il pannello solare la ricarichi'],
+['Batería baja: buscá un lugar plano y aterrizá','Low battery: find a flat spot and land','Batteria bassa: cerca un posto piano e atterra'],
+['Sin batería: aterrizaje automático','Out of battery: automatic landing','Batteria scarica: atterraggio automatico'],
+['Altitud máxima: 24 m, el récord de Ingenuity','Maximum altitude: 24 m, Ingenuity\'s record','Quota massima: 24 m, il record di Ingenuity'],
+['Límite de radio: Ingenuity sólo se comunica hasta 1 km del rover','Radio limit: Ingenuity can only communicate up to 1 km from the rover','Limite radio: Ingenuity comunica solo fino a 1 km dal rover'],
+['No podés aterrizar sobre el rover','You cannot land on top of the rover','Non puoi atterrare sul rover'],
+['Terreno inclinado: Ingenuity necesita un lugar plano para aterrizar','Sloping ground: Ingenuity needs a flat spot to land','Terreno in pendenza: Ingenuity ha bisogno di un posto piano per atterrare'],
+['Vuelo terminado · n.º','Flight finished · no.','Volo terminato · n.'],
+['s en el aire','s in the air','s in aria'],
+['El panel solar recarga la batería mientras Ingenuity está en el suelo. En Marte lleva horas de sol; acá está acelerado.','The solar panel recharges the battery while Ingenuity is on the ground. On Mars it takes hours of sunlight; here it is sped up.','Il pannello solare ricarica la batteria mentre Ingenuity è a terra. Su Marte servono ore di sole; qui è accelerato.'],
+['NAV · blanco y negro · 640 × 480 · mira hacia abajo','NAV · black and white · 640 × 480 · looks down','NAV · bianco e nero · 640 × 480 · guarda in basso'],
+['RTE · color · 4208 × 3120 · mira hacia adelante','RTE · colour · 4208 × 3120 · looks ahead','RTE · colore · 4208 × 3120 · guarda in avanti'],
+['RTE · vuelo','RTE · flight','RTE · volo'],
+['· vista aérea','· aerial view','· vista aerea'],
+['Cámara RTE de Ingenuity','Ingenuity\'s RTE camera','Fotocamera RTE di Ingenuity'],
+['· color, 4208 × 3120 píxeles; mira hacia adelante, inclinada hacia el suelo','· colour, 4208 × 3120 pixels; looks ahead, tilted towards the ground','· colore, 4208 × 3120 pixel; guarda in avanti, inclinata verso il suolo'],
+['(Ingenuity sólo voló en Jezero: este vuelo es una simulación.)','(Ingenuity only flew in Jezero: this flight is a simulation.)','(Ingenuity volò solo a Jezero: questo volo è una simulazione.)'],
+['Ingenuity · cámara RTE','Ingenuity · RTE camera','Ingenuity · fotocamera RTE'],
+['La cámara a color del helicóptero (13 megapíxeles) mira hacia el horizonte mientras vuela a 5–24 m de altura. Sus fotos ayudaron a elegir por dónde manejar a Perseverance.','The helicopter\'s colour camera (13 megapixels) looks towards the horizon while it flies 5–24 m up. Its photos helped choose where to drive Perseverance.','La fotocamera a colori dell\'elicottero (13 megapixel) guarda verso l\'orizzonte mentre vola a 5–24 m di quota. Le sue foto aiutarono a scegliere dove guidare Perseverance.'],
+['Es del cráter Jezero, el único lugar donde voló Ingenuity.','It is from Jezero crater, the only place where Ingenuity flew.','È del cratere Jezero, l\'unico luogo dove volò Ingenuity.'],
+['Enviando la foto al rover por radio…','Sending the photo to the rover by radio…','Invio della foto al rover via radio…'],
+['Foto recibida · Perseverance la reenvía a la Tierra','Photo received · Perseverance relays it to Earth','Foto ricevuta · Perseverance la inoltra alla Terra'],
+['Foto recibida · Tomaste todas las fotos aéreas de la zona','Photo received · You took all the aerial photos in the area','Foto ricevuta · Hai scattato tutte le foto aeree della zona'],
+['· fotos aéreas','· aerial photos','· foto aeree'],
+['Subí a más de','Climb above','Sali oltre'],
+['m para la foto','m for the photo','m per la foto'],
+['Ver foto aérea (E)','See aerial photo (E)','Vedi foto aerea (E)'],
+['Foto aérea con RTE (E)','Aerial photo with RTE (E)','Foto aerea con RTE (E)'],
+['Ver resultado (E)','See result (E)','Vedi risultato (E)'],
+['Analizar con','Analyse with','Analizza con'],
+['Mastcam-Z (cámara izquierda)','Mastcam-Z (left camera)','Mastcam-Z (fotocamera sinistra)'],
+['Las dos cámaras con zoom del mástil, a unos 2 m del suelo. Sacan fotos en color y en 3D: con ellas los científicos eligen qué rocas estudiar y por dónde manejar.','The two zoom cameras on the mast, about 2 m above the ground. They take colour and 3D photos: scientists use them to choose which rocks to study and where to drive.','Le due fotocamere con zoom sull\'albero, a circa 2 m dal suolo. Scattano foto a colori e in 3D: con esse gli scienziati scelgono quali rocce studiare e dove guidare.'],
+['SuperCam · microcámara remota (RMI)','SuperCam · remote micro-imager (RMI)','SuperCam · microcamera remota (RMI)'],
+['Un telescopio en la cabeza del mástil: ve detalles de pocos milímetros a varios metros y apunta el láser que vaporiza la roca para saber de qué está hecha.','A telescope on the head of the mast: it sees details of a few millimetres from several metres away and aims the laser that vaporises the rock to find out what it is made of.','Un telescopio sulla testa dell\'albero: vede dettagli di pochi millimetri a diversi metri e punta il laser che vaporizza la roccia per sapere di che cosa è fatta.'],
+['PIXL · cámara de contexto','PIXL · context camera','PIXL · fotocamera di contesto'],
+['Está en la punta del brazo. Mira la roca muy de cerca mientras PIXL la recorre con rayos X para mapear sus elementos químicos punto por punto.','It is at the end of the arm. It looks at the rock very closely while PIXL scans it with X-rays to map its chemical elements point by point.','È sulla punta del braccio. Guarda la roccia molto da vicino mentre PIXL la scandisce con i raggi X per mappare gli elementi chimici punto per punto.'],
+['SHERLOC · cámara WATSON','SHERLOC · WATSON camera','SHERLOC · fotocamera WATSON'],
+['Una cámara-lupa del brazo: fotografía granos de roca más finos que un pelo para buscar texturas que pudieron dejar microbios antiguos.','A magnifying camera on the arm: it photographs rock grains finer than a hair to look for textures that ancient microbes may have left.','Una fotocamera-lente sul braccio: fotografa granelli di roccia più sottili di un capello per cercare tracce lasciate forse da antichi microbi.'],
+['Una cámara de ojo de pez que mira el cielo: sigue nubes y polvo para entender el clima y el viento de Marte.','A fisheye camera that looks at the sky: it follows clouds and dust to understand Mars\'s weather and wind.','Una fotocamera fisheye che guarda il cielo: segue nuvole e polvere per capire il clima e il vento di Marte.'],
+['Cámara trasera de peligros (Rear Hazcam)','Rear hazard camera (Rear Hazcam)','Fotocamera posteriore di sicurezza (Rear Hazcam)'],
+['RIMFAX es un radar y no saca fotos: está montado atrás, justo en la zona que muestra esta cámara. Mira el suelo bajo el rover hasta 10 m de profundidad.','RIMFAX is a radar and does not take photos: it is mounted at the back, right in the area this camera shows. It looks at the ground under the rover down to 10 m deep.','RIMFAX è un radar e non scatta foto: è montato dietro, proprio nella zona mostrata da questa fotocamera. Osserva il suolo sotto il rover fino a 10 m di profondità.'],
+['La gravedad de Marte es el 38 % de la de la Tierra: una mochila de 10 kg pesaría como una de 3,8 kg.','Mars\'s gravity is 38% of Earth\'s: a 10 kg backpack would feel like a 3.8 kg one.','La gravità di Marte è il 38 % di quella terrestre: uno zaino da 10 kg peserebbe come uno da 3,8 kg.'],
+['El cielo de Marte es color caramelo de día y azul al atardecer, por el polvo fino del aire.','The Martian sky is butterscotch by day and blue at sunset, because of the fine dust in the air.','Il cielo di Marte è color caramello di giorno e blu al tramonto, per la polvere fine nell\'aria.'],
+['La temperatura media de Marte es de unos −60 °C.','The average temperature on Mars is about −60 °C.','La temperatura media di Marte è di circa −60 °C.'],
+['El aire de Marte es 95 % dióxido de carbono y es unas 100 veces más fino que el de la Tierra.','Mars\'s air is 95% carbon dioxide and about 100 times thinner than Earth\'s.','L\'aria di Marte è per il 95 % anidride carbonica ed è circa 100 volte più sottile di quella terrestre.'],
+['Marte tiene dos lunas chiquitas: Fobos y Deimos.','Mars has two tiny moons: Phobos and Deimos.','Marte ha due piccole lune: Fobos e Deimos.'],
+['El polvo de Marte es rojo porque tiene óxido de hierro, como la herrumbre.','Mars\'s dust is red because it contains iron oxide, like rust.','La polvere di Marte è rossa perché contiene ossido di ferro, come la ruggine.'],
+['Perseverance guarda muestras de roca en tubos sellados para traerlas algún día a la Tierra.','Perseverance stores rock samples in sealed tubes to bring them back to Earth one day.','Perseverance conserva campioni di roccia in tubi sigillati per riportarli un giorno sulla Terra.'],
+['Ingenuity hizo 72 vuelos en Marte entre 2021 y 2024: estaba pensado para hacer sólo 5.','Ingenuity made 72 flights on Mars between 2021 and 2024: it was designed to make only 5.','Ingenuity fece 72 voli su Marte tra il 2021 e il 2024: era progettato per farne solo 5.'],
+['Fuente: NASA/JPL-Caltech','Source: NASA/JPL-Caltech','Fonte: NASA/JPL-Caltech'],
+['Mars 2020 · imágenes sin procesar','Mars 2020 · raw images','Mars 2020 · immagini grezze'],
+['No se pudo descargar la foto (revisá la conexión a internet). Podés verlas todas en el archivo de la NASA.','The photo could not be downloaded (check your internet connection). You can see them all in the NASA archive.','Impossibile scaricare la foto (controlla la connessione a internet). Puoi vederle tutte nell\'archivio NASA.'],
+['La tomó Perseverance en el cráter Jezero: ningún rover llegó todavía a','Perseverance took it in Jezero crater: no rover has yet reached','L\'ha scattata Perseverance nel cratere Jezero: nessun rover è ancora arrivato a'],
+['Reanudar exploración','Resume exploration','Riprendi esplorazione'],
+['Volver a manejar el rover','Go back to driving the rover','Torna a guidare il rover'],
+['Idioma, controles, sonido y gráficos','Language, controls, sound and graphics','Lingua, controlli, suono e grafica'],
+['Ver otra vez la entrada, el descenso y el aterrizaje','Watch the entry, descent and landing again','Rivedi l\'ingresso, la discesa e l\'atterraggio'],
+['Elegir otro destino','Choose another destination','Scegli un\'altra destinazione'],
+['Volver al globo de Marte para cambiar de lugar','Go back to the Mars globe to change place','Torna al globo di Marte per cambiare luogo'],
+['Terminar la exploración y volver al inicio del juego','End the exploration and go back to the start of the game','Termina l\'esplorazione e torna all\'inizio del gioco'],
+['Las misiones largas llevan reservas para semanas: la Estación Espacial Internacional guarda comida y agua para varios meses por si se atrasa un carguero.','Long missions carry reserves for weeks: the International Space Station stores food and water for several months in case a cargo ship is delayed.','Le missioni lunghe portano riserve per settimane: la Stazione Spaziale Internazionale conserva cibo e acqua per diversi mesi nel caso un cargo ritardi.'],
+['La atmósfera de Marte tiene apenas el','Mars\'s atmosphere has only','L\'atmosfera di Marte ha appena lo'],
+['de la presión de la de la Tierra y no hay luces de ciudades: el cielo nocturno es oscurísimo.','of the pressure of Earth\'s and there are no city lights: the night sky is extremely dark.','della pressione di quella terrestre e non ci sono luci di città: il cielo notturno è buissimo.'],
+['1.250 W ≈ 40 kg/día × 0,75 kWh/kg ÷ 24 h.','1,250 W ≈ 40 kg/day × 0.75 kWh/kg ÷ 24 h.','1.250 W ≈ 40 kg/giorno × 0,75 kWh/kg ÷ 24 h.'],
+['por sol.','per sol.','per sol.'],
+['dañado por el tornado','damaged by the tornado','danneggiato dal tornado'],
+['Dañado por el tornado','Damaged by the tornado','Danneggiato dal tornado'],
+['sin energía','no power','senza energia'],
+['en pausa: refugio','paused: shelter','in pausa: rifugio'],
+['desajustado: hacé el mantenimiento','out of adjustment: do the maintenance','sregolato: fai la manutenzione'],
+['cultivos secos: replantá','dry crops: replant','colture secche: ripianta'],
+['falta perforar hasta el hielo','still needs drilling down to the ice','manca perforare fino al ghiaccio'],
+['trabado: perforá a mano','jammed: drill by hand','bloccata: perfora a mano'],
+['Repararlo cuesta 5 de presupuesto. Los anclajes evitan daños.','Repairing it costs 5 budget. Anchors prevent damage.','Ripararlo costa 5 di budget. Gli ancoraggi evitano danni.'],
+['Clima templado. El tornado barrió el polvo de los paneles: producen 10 % más durante un sol.','Mild weather. The tornado swept the dust off the panels: they produce 10% more for one sol.','Clima mite. Il tornado ha spazzato la polvere dai pannelli: producono il 10 % in più per un sol.'],
+['Ventisca: viento helado cargado de polvo. Los paneles producen el 20 %, la calefacción gasta 25 % más y nadie puede salir, así que los taladros se detienen. Apagá lo que no sea vital.','Blizzard: freezing wind full of dust. Panels produce 20%, heating uses 25% more and nobody can go out, so the drills stop. Turn off anything that is not vital.','Bufera: vento gelido carico di polvere. I pannelli producono il 20 %, il riscaldamento consuma il 25 % in più e nessuno può uscire, quindi le trivelle si fermano. Spegni ciò che non è vitale.'],
+['¡Tornado de polvo! Puede dañar paneles, reactores, tanques y taladros. Activá los anclajes en Protección (usan 1.000 W).','Dust tornado! It can damage panels, reactors, tanks and drills. Turn on the anchors in Protection (they use 1,000 W).','Tornado di polvere! Può danneggiare pannelli, reattori, serbatoi e trivelle. Attiva gli ancoraggi in Protezione (usano 1.000 W).'],
+['¡Tormenta solar! Partículas del Sol llegan a Marte.','Solar storm! Particles from the Sun reach Mars.','Tempesta solare! Particelle del Sole arrivano su Marte.'],
+['La tripulación está en el refugio.','The crew is in the shelter.','L\'equipaggio è nel rifugio.'],
+['Activá el Refugio en Protección.','Turn on the Shelter in Protection.','Attiva il Rifugio in Protezione.'],
+['Aviso de la Tierra (tardó','Warning from Earth (it took','Avviso dalla Terra (ci ha messo'],
+['min en llegar): mañana llega una tormenta solar, como la registrada por NASA DONKI el','min to arrive): a solar storm arrives tomorrow, like the one recorded by NASA DONKI on','min ad arrivare): domani arriva una tempesta solare, come quella registrata da NASA DONKI il'],
+['¡Tormenta solar sin aviso! Sin antena no llegó la alerta. Evento real de referencia: DONKI','Solar storm without warning! Without an antenna the alert did not arrive. Real reference event: DONKI','Tempesta solare senza avviso! Senza antenna l\'allerta non è arrivata. Evento reale di riferimento: DONKI'],
+['No alcanza el presupuesto (5).','Not enough budget (5).','Il budget non basta (5).'],
+['No alcanza el presupuesto (10).','Not enough budget (10).','Il budget non basta (10).'],
+['Stick izquierdo: mover el plato (acimut y elevación) · mantené la mira sobre la Tierra','Left stick: move the dish (azimuth and elevation) · hold the crosshair on Earth','Stick sinistro: muovi il piatto (azimut ed elevazione) · tieni il mirino sulla Terra'],
+['Cada astronauta usa 4 L netos por sol; el resto se recicla. Hielo sin procesar:','Each astronaut uses 4 L net per sol; the rest is recycled. Unprocessed ice:','Ogni astronauta usa 4 L netti per sol; il resto si ricicla. Ghiaccio non lavorato:'],
+['Cada astronauta respira 0,84 kg por sol.','Each astronaut breathes 0.84 kg per sol.','Ogni astronauta respira 0,84 kg per sol.'],
+['Cada astronauta come 1 kg de verdura por sol. Suplementos:','Each astronaut eats 1 kg of vegetables per sol. Supplements:','Ogni astronauta mangia 1 kg di verdura per sol. Integratori:'],
+['(producción menos consumo). Metano guardado:','(production minus consumption). Stored methane:','(produzione meno consumo). Metano conservato:'],
+['mSv de un límite de juego de 150 mSv','mSv of a game limit of 150 mSv','mSv di un limite di gioco di 150 mSv'],
+[', en el refugio',', in the shelter',', nel rifugio'],
+['Límite de carrera de un astronauta de la NASA: 600 mSv.','Career limit for a NASA astronaut: 600 mSv.','Limite di carriera di un astronauta NASA: 600 mSv.'],
+['/sol). Tripulación:','/sol). Crew:','/sol). Equipaggio:'],
+['Llega con los cohetes (+50) y con cada misión cumplida (+50).','It comes with rockets (+50) and with each mission completed (+50).','Arriva con i razzi (+50) e con ogni missione compiuta (+50).'],
+['replegados por la ventisca','folded by the blizzard','ripiegati per la bufera'],
+['una cama por persona','one bed per person','un letto a persona'],
+['● Falta algo de la lista','● Something on the list is missing','● Manca qualcosa della lista'],
+['Cada pilar gasta un poco de energía o comida mientras está encendido.','Each pillar uses a little power or food while it is on.','Ogni pilastro consuma un po\' di energia o cibo mentre è acceso.'],
+['Paneles al 20 %, calefacción +25 % y nadie puede salir: apagá lo que no sea vital y usá el metano guardado o el reactor.','Panels at 20%, heating +25% and nobody can go out: turn off anything that is not vital and use the stored methane or the reactor.','Pannelli al 20 %, riscaldamento +25 % e nessuno può uscire: spegni ciò che non è vitale e usa il metano conservato o il reattore.'],
+['Riesgo de daños en estructuras exteriores: activá los anclajes.','Risk of damage to outdoor structures: turn on the anchors.','Rischio di danni alle strutture esterne: attiva gli ancoraggi.'],
+['La tripulación recibe mucha menos radiación, pero la granja, la cocina, el ocio, los taladros y la planta de agua se detienen y la cordura baja. Dosis:','The crew receives much less radiation, but the farm, kitchen, recreation, drills and water plant stop and sanity drops. Dose:','L\'equipaggio riceve molte meno radiazioni, ma la serra, la cucina, lo svago, le trivelle e l\'impianto idrico si fermano e la mente cala. Dose:'],
+['mSv/sol · acumulada','mSv/sol · total','mSv/sol · accumulata'],
+['Todos al refugio: menos radiación, pero se detiene la producción y baja la cordura.','Everyone to the shelter: less radiation, but production stops and sanity drops.','Tutti al rifugio: meno radiazioni, ma la produzione si ferma e la mente cala.'],
+['La tripulación salió del refugio y vuelve a trabajar.','The crew left the shelter and is back to work.','L\'equipaggio è uscito dal rifugio e torna al lavoro.'],
+['corre en la cinta','runs on the treadmill','corre sul tapis roulant'],
+['se hace un control médico','gets a medical check-up','fa un controllo medico'],
+['se va a dormir','goes to sleep','va a dormire'],
+['Sector centro-oriental de Arcadia Planitia. Es una llanura baja y lisa del hemisferio norte: buena para aterrizar, con más atmósfera encima (frena mejor y protege un poco de la radiación) y con hielo de agua a poca profundidad, que se puede sacar con taladros.','Central-eastern sector of Arcadia Planitia. It is a low, smooth plain in the northern hemisphere: good for landing, with more atmosphere above (it brakes better and shields a little from radiation) and with shallow water ice that drills can extract.','Settore centro-orientale di Arcadia Planitia. È una pianura bassa e liscia dell\'emisfero nord: adatta all\'atterraggio, con più atmosfera sopra (frena meglio e protegge un po\' dalle radiazioni) e con ghiaccio d\'acqua poco profondo, estraibile con le trivelle.'],
+['Ubicación elegida por el equipo Tronador.','Location chosen by the Tronador team.','Posizione scelta dal team Tronador.'],
+['Mosaico en color armado con las fotos de las sondas Viking (232 m por píxel). Así se vería Marte desde órbita.','Colour mosaic made from Viking orbiter photos (232 m per pixel). This is how Mars would look from orbit.','Mosaico a colori composto con le foto delle sonde Viking (232 m per pixel). Così si vedrebbe Marte dall\'orbita.'],
+['Altura del terreno medida con el láser MOLA y la cámara HRSC (200 m por píxel). Azul es bajo y rojo o blanco es alto. Arcadia es una llanura baja: por eso tiene más aire encima.','Terrain height measured with the MOLA laser and the HRSC camera (200 m per pixel). Blue is low and red or white is high. Arcadia is a low plain: that is why it has more air above.','Quota del terreno misurata con il laser MOLA e la fotocamera HRSC (200 m per pixel). Il blu è basso, il rosso o bianco è alto. Arcadia è una pianura bassa: per questo ha più aria sopra.'],
+['Mapa geológico global del Servicio Geológico de EE. UU. (USGS SIM 3292). Cada color es un tipo de terreno y una edad distinta.','Global geological map by the U.S. Geological Survey (USGS SIM 3292). Each colour is a different type of terrain and age.','Mappa geologica globale dello U.S. Geological Survey (USGS SIM 3292). Ogni colore è un tipo di terreno e un\'età diversa.'],
+['Antiguo lago con un delta. Lo explora el rover Perseverance desde 2021 y fue donde voló Ingenuity.','Ancient lake with a delta. The Perseverance rover has been exploring it since 2021 and it is where Ingenuity flew.','Antico lago con un delta. Lo esplora il rover Perseverance dal 2021 ed è dove volò Ingenuity.'],
+['Montaña de capas de sedimento en el centro del cráter Gale, recorrida por Curiosity.','Mountain of sediment layers in the centre of Gale crater, explored by Curiosity.','Montagna di strati di sedimento al centro del cratere Gale, percorsa da Curiosity.'],
+['El cañón más grande del sistema solar: más de 4.000 km de largo.','The largest canyon in the solar system: more than 4,000 km long.','Il canyon più grande del sistema solare: più di 4.000 km di lunghezza.'],
+['Impacto con hielo expuesto','Impact with exposed ice','Impatto con ghiaccio esposto'],
+['Un meteorito chico abrió un cráter nuevo y dejó a la vista hielo de agua limpio, que la cámara HiRISE vio desaparecer de a poco al sublimarse. Prueba de que hay hielo a muy poca profundidad.','A small meteorite opened a new crater and exposed clean water ice, which the HiRISE camera saw slowly disappear as it sublimated. It is proof that there is ice at very shallow depth.','Un piccolo meteorite ha aperto un nuovo cratere e scoperto ghiaccio d\'acqua pulito, che la fotocamera HiRISE ha visto sparire poco a poco sublimando. È la prova che c\'è ghiaccio a pochissima profondità.'],
+[', vía NASA Mars Trek',', via NASA Mars Trek',', via NASA Mars Trek'],
+['(máximo detalle de esta capa)','(maximum detail for this layer)','(massimo dettaglio di questo livello)'],
+['km de la base','km from the base','km dalla base'],
+['Cráter nuevo','New crater','Nuovo cratere'],
+['Cráteres cargados en vivo desde Mars Trek.','Craters loaded live from Mars Trek.','Crateri caricati dal vivo da Mars Trek.'],
+['Cráteres guardados de Mars Trek (no se pudo consultar en vivo).','Saved Mars Trek craters (live query failed).','Crateri salvati di Mars Trek (consultazione dal vivo non riuscita).'],
+['Cráter de impacto que apareció en los últimos años: en fotos viejas no estaba. Sirve para saber con qué frecuencia caen meteoritos sobre la base.','Impact crater that appeared in recent years: it was not there in old photos. It helps us know how often meteorites fall on the base.','Cratere da impatto apparso negli ultimi anni: nelle vecchie foto non c\'era. Serve a sapere con quale frequenza cadono meteoriti sulla base.'],
+['(de día)','(by day)','(di giorno)'],['(de noche)','(at night)','(di notte)'],['¡DEFENDÉ LA BASE!','DEFEND THE BASE!','DIFENDI LA BASE!'],
+[' m de 20 m',' m of 20 m',' m di 20 m'],
 ];
 const ESC=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 let idx=-1,largos=[],exactos=new Map();
@@ -3743,7 +3955,7 @@ const DEF={
  taladro:{kind:'ext',name:'Taladro de hielo',w:1250,cost:15,prio:8,
    desc:'Saca 40 kg de hielo por día. Sólo se puede poner sobre hielo: activá el radar.',fact:'1.250 W ≈ 40 kg/día × 0,75 kWh/kg ÷ 24 h.'},
 };
-// Nombres y descripciones en inglés e italiano (los datos curiosos quedan en español)
+// Nombres y descripciones en inglés e italiano (los datos curiosos los traduce el Traductor)
 const TRAD={
  control:[['Control module','Modulo di controllo'],'',['The heart of the base: computers, navigation and links to every module. It came with the ship.','Il centro della base: computer, navigazione e collegamento con ogni modulo. È arrivato con la nave.']],
  esclusa:[['Airlock','Camera stagna'],['Pressurization','Pressurizzazione'],['Double door: you go in, it closes, the air is pumped out and only then you open to the outside. Without an airlock nothing can be built outside.','Doppia porta: entri, si chiude, si toglie l\'aria e solo allora apri verso l\'esterno. Senza camera stagna non si costruisce all\'esterno.']],
@@ -3966,8 +4178,22 @@ function genTerrain(){
   let k=0;while(k<34){const i=(rnd()*GRID)|0,j=(rnd()*GRID)|0;if(Math.hypot(i-(GRID/2-.5),j-(GRID/2-.5))<4.5||isPad(i,j)||T(i,j).ice||T(i,j).crater)continue;T(i,j).crater=true;k++}
   for(let j=0;j<GRID;j++)for(let i=0;i<GRID;i++)if(isPad(i,j)){T(i,j).ice=false;T(i,j).crater=false}
 }
+// Al empezar de nuevo sin recargar la página: apaga todo lo que la partida anterior dejó en marcha (hackeo, tormenta, robots, cohete, rover)
+function limpiarPartida(){
+  if(compuAbierta())cerrarCompu();
+  if(modoRover)manejarRover(false);
+  if(moverM)cancelarMover();
+  Sirena.parar();ponerCaraRobot(false);soltarPuertas();quitarRobotsHack(true);
+  $('#hackBox').hidden=$('#hkVoz').hidden=true;$('#golpeFlash').classList.remove('on','negro');
+  Sonido.tormenta(false);alarmaOn=false;alarmaT=0;$('#alertaRoja').hidden=$('#avisoTormenta').hidden=true;
+  document.body.classList.remove('rosario-hack','tormenta-activa','alerta-tormenta');
+  rocketT=-1;rocketBajan=0;rocket.visible=false;rocketLight.intensity=0;
+  for(const v of vueltasRobots)scene.remove(v.b.g);vueltasRobots.length=0;
+  expedidos=[];hangarObj=null; // el hangar se vuelve a armar en el lugar que toque en el mapa nuevo
+}
 // Nueva partida (o partida cargada desde una ranura guardada)
 function newGame(guardada){
+  if(S)limpiarPartida();
   const dif=DIFICULTAD[OPC.dificultad]||DIFICULTAD.cadete;
   S={seed:(Date.now()%100000)+11,mods:[],nid:1,res:{o2:dif.o2,water:dif.water,ice:0,food:dif.food,supp:40,ch4:0,mat:dif.mat,batt:BATT_KWH},
     crew:2,sanity:80,health:100,bienestar:70,dose:0,hour:8,sol:1,spe:0,speWarn:0,speName:'',shelter:false,anclajes:false,
@@ -3986,7 +4212,9 @@ function newGame(guardada){
       // partidas viejas: las baterías pasan a ser tanques de metano (2 × 2) si hay lugar; si no, se devuelve su costo
       if(g.type==='solar'&&!g.modulo){let libre=g.i+4<GRID&&g.j+2<GRID;for(let y=g.j;y<g.j+3&&libre;y++)for(let x=g.i;x<g.i+5;x++)if(occ[y*GRID+x])libre=false;if(!libre){S.res.mat+=8;continue}}
       if(g.type==='bateria'){let libre=g.i+1<GRID&&g.j+1<GRID;for(let y=g.j;y<g.j+2&&libre;y++)for(let x=g.i;x<g.i+2;x++)if(occ[y*GRID+x])libre=false;if(!libre){S.res.mat+=20;continue}g.type='metano'}
-      if(!DEF[g.type]){S.res.mat+=6;continue}g.i+=corrimiento;g.j+=corrimiento;const m=addMod(g.type,g.shape,g.i,g.j,g.rot,true);m.on=g.on;m.shield=!!g.shield;m.dañado=!!g.dañado;m.sucio=g.sucio||0;m.cableCortado=!!g.cableCortado;m.desinc=!!g.desinc;m.regolitoCaido=!!g.regolitoCaido;m.desajustado=!!g.desajustado;m.trabado=!!g.trabado;m.cultivoDañado=!!g.cultivoDañado;if(g.perforado===false)m.perforado=false;m.desalineada=!!g.desalineada;m.pantallaOff=!!g.pantallaOff;if(m.shield)makeObj(m)}
+      if(!DEF[g.type]){S.res.mat+=6;continue}g.i+=corrimiento;g.j+=corrimiento;const m=addMod(g.type,g.shape,g.i,g.j,g.rot,true);m.on=g.on;m.shield=!!g.shield;m.dañado=!!g.dañado;m.sucio=g.sucio||0;m.cableCortado=!!g.cableCortado;m.desinc=!!g.desinc;m.regolitoCaido=!!g.regolitoCaido;m.desajustado=!!g.desajustado;m.trabado=!!g.trabado;m.cultivoDañado=!!g.cultivoDañado;if(g.perforado===false)m.perforado=false;m.desalineada=!!g.desalineada;m.pantallaOff=!!g.pantallaOff;m.cosechaLista=!!g.cosechaLista;m.necesitaAgua=!!g.necesitaAgua;m.necesitaSemillas=!!g.necesitaSemillas;if(m.shield)makeObj(m)
+      // partidas guardadas antes de que se guardara el estado de la granja: la misión en curso vuelve a prepararla
+      if(g.type==='granja'&&g.necesitaSemillas===undefined)S.prepHecho={}}
   }else if(OPC.dificultad==='cadete'){
     // Cadete: base completa (como la imagen del documento) con todas las cúpulas cubiertas de regolito
     const B=[['control','esfera',10,10,0],['dormitorio','cilindro',7,10,0],['investigacion','cilindro',10,7,1],['esclusa','cilindro',10,12,1],
@@ -4006,8 +4234,8 @@ function newGame(guardada){
     addMod('distribuidor',null,OFF+13,OFF+9,0,true);
     for(const[i,j]of[[OFF+7,OFF+7],[OFF+14,OFF+7],[OFF+7,OFF+14]])addMod('reflector',null,i,j,0,true);
   }
-  // el hielo hay que descubrirlo: nada se ve en el radar hasta que lo recorre el rover
-  S.hieloVisto=[];
+  // el hielo hay que descubrirlo: nada se ve en el radar hasta que lo recorre el rover (al cargar se conserva lo ya descubierto)
+  if(!guardada)S.hieloVisto=[];
   // el terreno debajo de las construcciones iniciales queda firme (sin cráteres ni hielo)
   for(const m of S.mods)for(let y=m.j;y<m.j+m.h;y++)for(let x=m.i;x<m.i+m.w;x++){const c=terrain[y*GRID+x];if(c){c.crater=false;if(m.type!=='taladro')c.ice=false}}
   sel=null;tool=null;
@@ -4017,7 +4245,7 @@ function newGame(guardada){
 // Datos para guardar una partida en una ranura
 function exportarPartida(){
   const s=JSON.parse(JSON.stringify({...S,pw:null,rate:{}}));
-  s.mods=S.mods.map(m=>({type:m.type,shape:m.shape,i:m.i,j:m.j,rot:m.rot,on:m.on,shield:m.shield,dañado:!!m.dañado,modulo:m.type==='solar',sucio:m.sucio||0,cableCortado:!!m.cableCortado,desinc:!!m.desinc,regolitoCaido:!!m.regolitoCaido,desajustado:!!m.desajustado,trabado:!!m.trabado,cultivoDañado:!!m.cultivoDañado,perforado:m.perforado,desalineada:!!m.desalineada,pantallaOff:!!m.pantallaOff}));
+  s.mods=S.mods.map(m=>({type:m.type,shape:m.shape,i:m.i,j:m.j,rot:m.rot,on:m.on,shield:m.shield,dañado:!!m.dañado,modulo:m.type==='solar',sucio:m.sucio||0,cableCortado:!!m.cableCortado,desinc:!!m.desinc,regolitoCaido:!!m.regolitoCaido,desajustado:!!m.desajustado,trabado:!!m.trabado,cultivoDañado:!!m.cultivoDañado,perforado:m.perforado,desalineada:!!m.desalineada,pantallaOff:!!m.pantallaOff,cosechaLista:!!m.cosechaLista,necesitaAgua:!!m.necesitaAgua,necesitaSemillas:!!m.necesitaSemillas}));
   return{S:s,dificultad:OPC.dificultad,nombre:NOMBRE,libre:OPC.libre,perfil:OPC.perfil||null,fecha:Date.now(),cam:{...camS}};
 }
 // ======================= REGLAS =======================
@@ -4096,7 +4324,8 @@ function step(h){
     else if(m.type==='reflector'&&m.on&&sunElev(S.hour)<.02)loads.push({label:'Reflectores LED (de noche)',w:d.w,prio:d.prio,m});
     else if((m.type==='antena'||m.type==='plasticos')&&m.on&&sano(m))loads.push({label:nom(m.type),w:d.w,prio:d.prio,m});}
 
-  loads.push({label:'Tripulantes ('+S.crew+' × 700 W)',w:S.crew*700,prio:1});
+  const gente=S.crew+1; // S.crew no cuenta al cadete
+  loads.push({label:'Tripulantes ('+gente+' × 700 W)',w:gente*700,prio:1});
   if(S.anclajes)loads.push({label:'Anclajes contra tornados',w:1000,prio:2,anclaje:true});
   for(const p of PILARES)if(S.pilares[p.id]&&pilarCumple(p)&&p.costo.w)loads.push({label:'Bienestar: '+L3(p.n),w:p.costo.w,prio:6,pilar:p.id});
   loads.sort((a,b)=>a.prio-b.prio);
@@ -4188,17 +4417,18 @@ function newSol(){
 }
 function gameOver(){
   S.over=true;setSpeed(0);
-  const why=S.res.o2<=0?'se acabó el oxígeno':S.res.water<=0?'se acabó el agua':S.res.food<=0?'se acabó la comida':S.cold?'la base se quedó sin calefacción':S.dose>DOSE_LIMIT?'recibieron demasiada radiación':'la tripulación estaba agotada';
-  $('#endBox').innerHTML=`<div class="eyebrow">Fin de la misión · Sol ${S.sol}</div><h2>La tripulación vuelve a la Tierra</h2><p>Todos están a salvo, pero la misión terminó porque ${why}.</p><p>Las misiones reales también aprenden de sus errores. ¿Qué cambiarías? Tal vez más energía antes de construir MOXIE, o tanques de metano extra para la noche.</p><button class="primary" id="againBtn">Intentar otra vez</button>`;
+  const why=L3(S.res.o2<=0?['se acabó el oxígeno','the oxygen ran out','è finito l\'ossigeno']:S.res.water<=0?['se acabó el agua','the water ran out','è finita l\'acqua']:S.res.food<=0?['se acabó la comida','the food ran out','è finito il cibo']
+    :S.cold?['la base se quedó sin calefacción','the base lost its heating','la base è rimasta senza riscaldamento']:S.dose>DOSE_LIMIT?['recibieron demasiada radiación','they received too much radiation','hanno ricevuto troppe radiazioni']:['la tripulación estaba agotada','the crew was exhausted','l\'equipaggio era esausto']);
+  $('#endBox').innerHTML=`<div class="eyebrow">${L3(['Fin de la misión','End of the mission','Fine della missione'])} · Sol ${S.sol}</div><h2>${L3(['La tripulación vuelve a la Tierra','The crew returns to Earth','L\'equipaggio torna sulla Terra'])}</h2><p>${L3(['Todos están a salvo, pero la misión terminó porque','Everyone is safe, but the mission ended because','Tutti sono al sicuro, ma la missione è finita perché'])} ${why}.</p><p>${L3(['Las misiones reales también aprenden de sus errores. ¿Qué cambiarías? Tal vez más energía antes de construir MOXIE, o tanques de metano extra para la noche.','Real missions learn from their mistakes too. What would you change? Maybe more power before building MOXIE, or extra methane tanks for the night.','Anche le missioni reali imparano dai propri errori. Che cosa cambieresti? Forse più energia prima di costruire il MOXIE, o serbatoi di metano in più per la notte.'])}</p><button class="primary" id="againBtn">${L3(['Intentar otra vez','Try again','Riprova'])}</button>`;
   $('#endOv').hidden=false;$('#againBtn').onclick=()=>{$('#endOv').hidden=true;newGame();setSpeed(1);ocultarMision();if(!OPC.libre)setTimeout(()=>anunciarMision(),900)};
 }
 // ---- Disparador de misiones: detecta objetivos cumplidos y avisa al módulo del perro ----
 // Con 3 misiones cumplidas, los robots humanoides cubren solos de regolito lo que se construya
 // (lo que se cae en una tormenta lo tiene que volver a cubrir el jugador)
-let robotsT=0,robotsAvisado=false;
+let robotsT=0;
 function robotsRegolito(dt){
   if(OPC.libre||S.done.filter(Boolean).length<3)return;
-  if(!robotsAvisado){robotsAvisado=true;if(!S.robotsAvisados){S.robotsAvisados=true;toast('¡Desbloqueaste los robots constructores! Desde ahora cubren solos de regolito cada construcción nueva.','good')}}
+  if(!S.robotsAvisados){S.robotsAvisados=true;toast('¡Desbloqueaste los robots constructores! Desde ahora cubren solos de regolito cada construcción nueva.','good')}
   robotsT-=dt;if(robotsT>0)return;robotsT=6;
   const m=S.mods.find(x=>(DEF[x.type].kind==='dome'||x.type==='taladro')&&!x.shield&&!x.regolitoCaido&&!x.obra&&x!==moverM&&!(S.tormenta&&S.tormenta.activa));
   if(!m)return;construirConRobots(m,true);
@@ -4209,7 +4439,7 @@ function checkMissions(){
   if(OPC.libre)return; // modo libre: sin misiones guiadas
   MISSIONS.forEach((m,k)=>{if(!S.done[k]&&m.c()){S.done[k]=true;S.res.mat+=50;lastSpend=0;misionCumplida(k)}});
   if(!S.won&&S.done.filter(Boolean).length===MISSIONS.length){S.won=true;setSpeed(0);
-    $('#endBox').innerHTML=`<div class="eyebrow">Misión cumplida</div><h2>Base marciana autosuficiente</h2><p>Tu tripulación respira, come, toma agua, está protegida de la radiación y está bien. Así trabajan los planificadores de misiones de la NASA: equilibrando energía, soporte vital y seguridad.</p><p>Metano fabricado para el cohete de regreso: <b>${fmt(S.res.ch4,1)} kg</b>. Dosis de radiación de la misión: <b>${fmt(S.dose,1)} mSv</b>.</p><button class="primary" id="contBtn">Seguir jugando</button>`;
+    $('#endBox').innerHTML=`<div class="eyebrow">${L3(['Misión cumplida','Mission accomplished','Missione compiuta'])}</div><h2>${L3(['Base marciana autosuficiente','Self-sufficient Mars base','Base marziana autosufficiente'])}</h2><p>${L3(['Tu tripulación respira, come, toma agua, está protegida de la radiación y está bien. Así trabajan los planificadores de misiones de la NASA: equilibrando energía, soporte vital y seguridad.','Your crew breathes, eats, drinks water, is protected from radiation and is well. This is how NASA mission planners work: balancing power, life support and safety.','Il tuo equipaggio respira, mangia, beve, è protetto dalle radiazioni e sta bene. Così lavorano i pianificatori di missioni della NASA: bilanciando energia, supporto vitale e sicurezza.'])}</p><p>${L3(['Metano fabricado para el cohete de regreso','Methane made for the return rocket','Metano prodotto per il razzo di ritorno'])}: <b>${fmt(S.res.ch4,1)} kg</b>. ${L3(['Dosis de radiación de la misión','Mission radiation dose','Dose di radiazioni della missione'])}: <b>${fmt(S.dose,1)} mSv</b>.</p><button class="primary" id="contBtn">${L3(['Seguir jugando','Keep playing','Continua a giocare'])}</button>`;
     $('#endOv').hidden=false;$('#contBtn').onclick=()=>{$('#endOv').hidden=true;setSpeed(1)}}
 }
 // ======================= MOTOR 3D =======================
@@ -4947,6 +5177,7 @@ function rebuildConnectors0(){
 let iceMesh,gridLines,pad,rocket,rocketLight;
 function rebuildTerrainDecor(){
   while(decorRoot.children.length)decorRoot.remove(decorRoot.children[0]);
+  if(hangarObj)decorRoot.add(hangarObj);if(polvoCohete)decorRoot.add(polvoCohete); // no dependen del terreno
   // hielo (radar)
   const ice=[];for(let j=0;j<GRID;j++)for(let i=0;i<GRID;i++)if(terrain[j*GRID+i].ice&&hieloVisto(i,j))ice.push([i,j]);
   const pg=new THREE.PlaneGeometry(CELL*.96,CELL*.96);pg.rotateX(-Math.PI/2);
@@ -5019,12 +5250,12 @@ addEventListener('keydown',e=>{
   else if(acc==='radar'){if(!modoConstruccion)setModoConstruccion(true);alternarRadar()}
   else if(acc==='desarmar')alternarDemoler();
   if(k===' '&&acc!=='pausa'&&!S.over)setSpeed(speed?0:1);
-  if(k==='delete'&&sel&&sel.type!=='control')demolish(sel);
+  if(k==='delete'&&!e.repeat&&sel&&sel.type!=='control'){if(demolishArm){demolishArm=0;demolish(sel)}else{demolishArm=1;renderInfo()}} // pide confirmación, igual que el botón
   const n=parseInt(k);if(n>=1&&n<=CATS.length&&!acc){if(!modoConstruccion)setModoConstruccion(true);abrirPanel(CATS[n-1].id)}
 });
 // Modales que frenan la entrada del juego (Aprende, Opciones, fin de misión, mapa y pausa)
 function hayModalAbierto(){return ['#learn','#opciones','#endOv','#mapa','#pausa','#minijuego'].some(s=>!$(s).hidden)||!!(guia&&guia.abierta)}
-function hayAlgoQueCancelar(){return corazonAbierto||notifAbierto()||confirmaAbierta()||!!moverM||!$('#learn').hidden||!!(tool||protTool||panelTipo||sel||showEnergy||modoConstruccion)}
+function hayAlgoQueCancelar(){return modoRover||corazonAbierto||notifAbierto()||confirmaAbierta()||!!moverM||!$('#learn').hidden||!!(tool||protTool||panelTipo||sel||showEnergy||modoConstruccion)}
 // "Volver / cancelar": cierra lo último abierto (Esc, clic derecho o B del control)
 function cancelar(){
   if(notifAbierto()){cerrarNotifs();return}
@@ -5148,7 +5379,10 @@ function cancelarMover(){
 function demolish(m){
   if(DEF[m.type].kind==='dome'&&!domesConnected(m.id)){toast('No se puede: otras cúpulas quedarían desconectadas.','bad');Sonido.efecto('error');return}
   for(let y=m.j;y<m.j+m.h;y++)for(let x=m.i;x<m.i+m.w;x++)occ[y*GRID+x]=0;
+  const pendientes=(S.urgentes||[]).filter(k=>REPARACIONES[k]&&!REPARACIONES[k].listo());
   S.mods=S.mods.filter(x=>x!==m);modRoot.remove(m.obj);S.res.mat+=Math.floor(costOf(m.type,m.shape)/2);
+  // desarmar lo que estaba roto cancela la reparación, pero no la da por hecha (si no, pagaría el premio)
+  if(pendientes.length)S.urgentes=S.urgentes.filter(k=>!(pendientes.includes(k)&&REPARACIONES[k].listo()));
   if(m.type==='metano')S.res.batt=Math.min(S.res.batt,battCap());
   rebuildConnectors();Sonido.efecto('clic');toast(t('desarmar')+': '+nom(m.type));if(sel===m)sel=null;renderInfo();if(panelTipo)renderPanelDer();
 }
@@ -5690,7 +5924,7 @@ function renderStats(){
   stat('energia',(net>=0?'+':'−')+corto(Math.abs(net),'W'),OPC.dificultad==='cadete'?(net>=0?.55+.45*bp:S.sofcActiva?.2+.3*bp:.12*bp):bp,S.blackout?'bad':net<0&&bp<.3?'warn':'',t('energia')+': '+(net>=0?'+':'')+fmt(net)+' W (producción menos consumo). Metano guardado: '+fmt(bp*100)+' %.');
   stat('proteccion',fmt(S.dose,S.dose<100?1:0),1-S.dose/DOSE_LIMIT,prot,t('proteccion')+': '+fmt(S.dose,1)+' mSv de un límite de juego de 150 mSv ('+fmt(S.doseRate,2)+' mSv/sol'+(S.shelter?', en el refugio':'')+'). Límite de carrera de un astronauta de la NASA: 600 mSv.');
   stat('cordura',fmt(S.sanity)+'%',S.sanity/100,S.sanity<20?'bad':S.sanity<45?'warn':'',t('cordura')+': '+fmt(S.sanity)+' % ('+(S.dsan>=0?'+':'')+fmt(S.dsan,1)+'/sol).');
-  stat('salud',fmt(S.health)+'%',S.health/100,S.health<30?'bad':S.health<60?'warn':'',t('salud')+': '+fmt(S.health)+' % ('+(S.dhealth>=0?'+':'')+fmt(S.dhealth)+'/sol). Tripulación: '+S.crew+' astronautas y '+beds()+' '+t('camas')+'.');
+  stat('salud',fmt(S.health)+'%',S.health/100,S.health<30?'bad':S.health<60?'warn':'',t('salud')+': '+fmt(S.health)+' % ('+(S.dhealth>=0?'+':'')+fmt(S.dhealth)+'/sol). Tripulación: '+(S.crew+1)+' astronautas y '+beds()+' '+t('camas')+'.');
   stat('gastos',fmt(R.mat),Math.min(1,R.mat/500),R.mat<10?'warn':'',t('gastos')+': '+fmt(R.mat)+(lastSpend?' (−'+lastSpend+')':'')+'. Llega con los cohetes (+50) y con cada misión cumplida (+50).');
   stat('bienestar',fmt(S.bienestar)+'%',S.bienestar/100,S.bienestar<35?'bad':S.bienestar<55?'warn':'',t('bienestar')+' de '+NOMBRE+': '+fmt(S.bienestar)+' % · '+pilaresActivos()+'/5 pilares activos ('+(S.dbien>=0?'+':'')+fmt(S.dbien)+'/sol).');
   // Tiempo y clima
@@ -6245,6 +6479,7 @@ $('#btnNotif').onclick=alternarNotifs;$('#notifX').onclick=cerrarNotifs;
 // Con 5 astronautas o más se puede mandar una expedición de hasta 4 a explorar. El jugador elige el día en un calendario:
 // sale a las 8:00 y vuelve a las 20:00. Si hay una tormenta mientras están afuera, mueren todos los que fueron.
 let exSel=[],exSol=null,expedidos=[];
+const escaparHtml=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const EXP_SALE=8,EXP_VUELVE=20;
 function tormentaPrevista(){if(!S.tormenta||S.tormenta.activa)return S.tormenta&&S.tormenta.activa?{sol:S.sol,hora:S.hour,ahora:true}:null;const h=S.hour+S.tormenta.en/HOUR_SEC;return{sol:S.sol+Math.floor(h/24),hora:h%24,dura:(S.tormenta.dura||55)/HOUR_SEC}}
 function abrirExpedicion(){if(S.expedicion&&S.expedicion.estado!=='fin'){avisoCentro(L3(['Ya hay una expedición planificada para el sol ','There is already an expedition planned for sol ','C\'è già una spedizione per il sol '])+S.expedicion.sol+'.');return}
@@ -6253,7 +6488,7 @@ function abrirExpedicion(){if(S.expedicion&&S.expedicion.estado!=='fin'){avisoCe
 function pintarExp(){$('#exTit').textContent=L3(['Expedición de exploración','Exploration expedition','Spedizione di esplorazione']);
   $('#exIntro').textContent=L3(['Elegí hasta 4 astronautas y el día. Salen a las 8:00, recorren la región buscando hielo y minerales, y vuelven a las 20:00. ¡Cuidado! Si los agarra una tormenta afuera, no sobreviven.','Choose up to 4 astronauts and the day. They leave at 8:00, explore the region looking for ice and minerals, and come back at 20:00. Careful! If a storm catches them outside, they will not survive.','Scegli fino a 4 astronauti e il giorno. Partono alle 8:00, esplorano la regione cercando ghiaccio e minerali, e tornano alle 20:00. Attenzione! Se una tempesta li sorprende fuori, non sopravvivono.']);
   $('#exH1').textContent=L3(['Tripulación (máximo 4)','Crew (up to 4)','Equipaggio (massimo 4)'])+' · '+exSel.length+'/4';$('#exH2').textContent=L3(['Calendario','Calendar','Calendario']);
-  const disp=PJ.filter(P=>P.id!=='cadete');$('#exTripu').innerHTML=disp.map(P=>'<label class="'+(exSel.includes(P.id)?'on':'')+'"><input type="checkbox" data-id="'+P.id+'"'+(exSel.includes(P.id)?' checked':'')+'> '+escH(P.nombre)+'</label>').join('');
+  const disp=PJ.filter(P=>P.id!=='cadete');$('#exTripu').innerHTML=disp.map(P=>'<label class="'+(exSel.includes(P.id)?'on':'')+'"><input type="checkbox" data-id="'+P.id+'"'+(exSel.includes(P.id)?' checked':'')+'> '+escaparHtml(P.nombre)+'</label>').join('');
   $('#exTripu').querySelectorAll('input').forEach(i=>i.onchange=()=>{const id=i.dataset.id;if(i.checked){if(exSel.length>=4){i.checked=false;avisoCentro(L3(['Como máximo 4 astronautas.','Up to 4 astronauts.','Al massimo 4 astronauti.']));return}exSel.push(id)}else exSel=exSel.filter(x=>x!==id);pintarExp();Sonido.efecto('nav')});
   const tp=active('comms')?tormentaPrevista():null,ini=S.hour<EXP_SALE?S.sol:S.sol+1;let html='';
   for(let k=0;k<14;k++){const sol=ini+k,tor=tp&&sol===tp.sol;html+='<button data-sol="'+sol+'" class="'+(sol===exSol?'on ':'')+(tor?'tor':'')+'"><span>'+L3(['Sol','Sol','Sol'])+'</span><b>'+sol+'</b><small>'+(tor?'🌪 '+String(Math.floor(tp.hora)).padStart(2,'0')+':00':'☀')+'</small></button>'}
@@ -6634,7 +6869,7 @@ function abrirArcade(m){
   if(modoCadete!=='auto'&&zonaDe(cadete().g.position).m!==m)return no(['Llevá a tu cadete a la sala de ocio.','Take your cadet to the recreation room.','Porta il tuo cadetto nella sala svago.']);
   $('#arcadeX').textContent='✕ '+L3(['Salir de la máquina','Leave the machine','Lascia il cabinato']);keys.clear();
   Sonido.efecto('ok');const c=Sonido._ctx();if(c)setTimeout(()=>{if(arcadeAbierta())c.suspend()},250);
-  window.__arcade={salir:cerrarArcade,volumen:k=>Math.min(1,Ajustes.get(k)/{musica:.5,efectos:.7}[k])};
+  window.__arcade={idioma:{en:1,it:2}[Ajustes.get('idioma')]||0,textos:ARCADE_TEXTOS,salir:cerrarArcade,volumen:k=>Math.min(1,Ajustes.get(k)/{musica:.5,efectos:.7}[k])};
   const f=arcadeMarco=document.createElement('iframe');f.title='ARCADIA · Modo Juan';f.allow='autoplay; gamepad';f.onload=()=>f.contentWindow.focus();
   const codigo=$('#arcade-codigo').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<'+'!--'),fin=codigo.lastIndexOf('</body>');
   f.srcdoc=codigo.slice(0,fin)+'<style>'+ARCADE_CSS+'</style><'+'script>('+puenteArcade+')();('+introArcade+')()<\/script>'+codigo.slice(fin);
@@ -6648,6 +6883,458 @@ const ARCADE_CSS='#aviso-orientacion{display:none}#consola{background:#0b0b14}#p
   +'#cubierta:not([hidden]){position:fixed;inset:0;width:100%;height:100%!important;margin:0;padding:0;background:none;box-shadow:none;pointer-events:none}#cubierta button,.cruceta{pointer-events:auto}.marca{display:none}.hombros button{position:absolute;width:64px;height:34px;top:52px}.hombros [data-b=armaPrev]{left:14px}.hombros [data-b=fijar]{left:88px}.hombros [data-b=terminal]{right:88px}.hombros [data-b=armaSig]{right:14px}'
   +'.cruceta,.acciones{position:absolute;width:140px;top:calc(50% - 48px)}.cruceta{left:14px}.acciones{right:14px}.centro{display:contents}.pildora{position:absolute;bottom:16px;width:70px;height:26px}.pildora[data-b=select]{left:50px}.pildora[data-b=start]{right:50px}'
   +'#cubierta button,#cubierta .acc,.cruceta span{background:none!important;border:1px solid rgba(255,255,255,.28);box-shadow:none!important;color:rgba(255,255,255,.45)}.cruceta .b-cen{border:0}#cubierta button.on{background:rgba(255,255,255,.2)!important}}';
+// Textos del arcade (español|inglés|italiano, uno por renglón). El juego los escribe en español y el puente los cambia al dibujarlos.
+// Los que son parte de una frase («OLEADA » + número) también se reemplazan, siempre como palabra entera.
+const ARCADE_TEXTOS=`
+PROFUNDIDAD TÁCTICA|TACTICAL DEPTH|PROFONDITÀ TATTICA
+TÁCTICA|TACTICAL|TATTICA
+ACCIÓN ARCADE PURA|PURE ARCADE ACTION|PURA AZIONE ARCADE
+CARABINA|CARBINE|CARABINA
+ESCOPETA|SHOTGUN|FUCILE
+SUBFUSIL|SMG|MITRA
+RIEL PERF.|RAILGUN|RAILGUN
+COHETES|ROCKETS|RAZZI
+MECA TRANSFORMABLE|TRANSFORMING MECH|MECH TRASFORMABILE
+COLOSO ACORAZADO|ARMORED COLOSSUS|COLOSSO CORAZZATO
+ESCUDO FRONTAL: FLANQUEALO O USÁ AL ALIADO|FRONT SHIELD: FLANK IT OR USE YOUR ALLY|SCUDO FRONTALE: AGGIRALO O USA L'ALLEATO
+ARIETE TITÁN|TITAN RAM|ARIETE TITANO
+ESQUIVÁ LA EMBESTIDA Y GOLPEÁ SU NÚCLEO|DODGE THE CHARGE AND HIT ITS CORE|SCHIVA LA CARICA E COLPISCI IL NUCLEO
+REINA DEL ENJAMBRE|SWARM QUEEN|REGINA DELLO SCIAME
+MOVETE: SE ENTIERRA Y CONTROLA EL ÁREA|KEEP MOVING: IT BURROWS UNDERGROUND|MUOVITI: SI NASCONDE SOTTOTERRA
+VIDA ILIMITADA|UNLIMITED HEALTH|VITA ILLIMITATA
+VIDA ∞|HP ∞|VITA ∞
+MUNICIÓN ILIMITADA|UNLIMITED AMMO|MUNIZIONI ILLIMITATE
+MUN ∞|AMMO ∞|MUN ∞
+PULSO DE ZONA|AREA PULSE|IMPULSO D'AREA
+PULSO|PULSE|IMPULSO
+VELOCIDAD|SPEED|VELOCITÀ
+VEL|SPD|VEL
+APOYO ORBITAL|ORBITAL SUPPORT|SUPPORTO ORBITALE
+APOYO|SUPPORT|SUPPORTO
+BOTIQUÍN|MEDKIT|MEDIKIT
+BOTIQ|MEDKIT|MEDIKIT
+RECURSOS INSUFICIENTES|NOT ENOUGH RESOURCES|RISORSE INSUFFICIENTI
+RECURSOS|RESOURCES|RISORSE
+REC|RES|RIS
+POTENCIA +15%|POWER +15%|POTENZA +15%
+MÁS DAÑO POR BALA|MORE DAMAGE PER SHOT|PIÙ DANNO A COLPO
+CADENCIA +12%|RATE +12%|CADENZA +12%
+DISPARÁS MÁS RÁPIDO|YOU SHOOT FASTER|SPARI PIÙ VELOCE
+MOVILIDAD +8%|MOBILITY +8%|MOBILITÀ +8%
+CORRÉS MÁS RÁPIDO|YOU RUN FASTER|CORRI PIÙ VELOCE
+BLINDAJE +20|ARMOR +20|CORAZZA +20
+VIDA MÁX. Y CURA|MAX HEALTH AND HEAL|VITA MAX E CURA
+RECARGA DE DASH|DASH RECHARGE|RICARICA DELLO SCATTO
+DASH|DASH|SCATTO
+IMÁN +40%|MAGNET +40%|MAGNETE +40%
+RECOGÉS DE MÁS LEJOS|PICK UP FROM AFAR|RACCOGLI DA PIÙ LONTANO
+ALIADO +20%|ALLY +20%|ALLEATO +20%
+DAÑO DEL CENTINELA|SENTINEL DAMAGE|DANNO DELLA SENTINELLA
+TORRETAS +25%|TURRETS +25%|TORRETTE +25%
+DAÑO DE TORRETAS|TURRET DAMAGE|DANNO DELLE TORRETTE
+CRÁTER ALFA|ALPHA CRATER|CRATERE ALFA
+CAÑÓN ROJO|RED CANYON|CANYON ROSSO
+CAMPO DE HIELO|ICE FIELD|CAMPO DI GHIACCIO
+RESTOS DE SONDA|PROBE WRECK|RESTI DI SONDA
+MESA BASÁLTICA|BASALT MESA|MESA BASALTICA
+DUNA NEGRA|BLACK DUNE|DUNA NERA
+DEFENDER BASE|DEFEND BASE|DIFENDI LA BASE
+AVANZAR/FLANQUEAR|ADVANCE/FLANK|AVANZA/AGGIRA
+AVANZAR|ADVANCE|AVANZA
+FLANQUEAR|FLANK|AGGIRA
+OBJETIVO PRIORITARIO|PRIORITY TARGET|BERSAGLIO PRIORITARIO
+SIN MÚSICA|NO MUSIC|SENZA MUSICA
+ESP|SPC|SPAZ
+SUPERVIVENCIA|SURVIVAL|SOPRAVVIVENZA
+CADETE|CADET|CADETTO
+COMANDANTE|COMMANDER|COMANDANTE
+LIBRE|FREE|LIBERA
+MÓDULOS|MODULES|MODULI
+MÓDULO|MODULE|MODULO
+SALUD|HEALTH|SALUTE
+OLEADAS|WAVES|ONDATE
+OLEADA|WAVE|ONDATA
+OL|WV|ON
+NV|LV|LV
+PTS|PTS|PTI
+RECARGANDO|RELOADING|RICARICA
+SIN MUNICIÓN|OUT OF AMMO|SENZA MUNIZIONI
+CENTINELA DE NUEVO EN COMBATE|SENTINEL BACK IN ACTION|SENTINELLA DI NUOVO IN AZIONE
+CENTINELA FUERA DE COMBATE (8 S)|SENTINEL DOWN (8 S)|SENTINELLA FUORI GIOCO (8 S)
+CENTINELA|SENTINEL|SENTINELLA
+¡NÚCLEO EXPUESTO!|CORE EXPOSED!|NUCLEO ESPOSTO!
+SE ENTERRÓ: ¡MOVETE!|IT BURROWED: MOVE!|È SOTTOTERRA: MUOVITI!
+JEFE DERROTADO|BOSS DEFEATED|BOSS SCONFITTO
+ARMA|WEAPON|ARMA
+NÚCLEO ENERGÉTICO +30 REC|ENERGY CORE +30 RES|NUCLEO ENERGETICO +30 RIS
+NÚCLEO ENERGÉTICO DETECTADO|ENERGY CORE DETECTED|NUCLEO ENERGETICO RILEVATO
+SUMINISTROS RECUPERADOS|SUPPLIES RECOVERED|RIFORNIMENTI RECUPERATI
+SUMINISTROS|SUPPLIES|RIFORNIMENTI
+NIVEL|LEVEL|LIVELLO
+ASTRONAUTA CAÍDO|ASTRONAUT DOWN|ASTRONAUTA A TERRA
+¡LA BASE ESTÁ BAJO ATAQUE!|THE BASE IS UNDER ATTACK!|LA BASE È SOTTO ATTACCO!
+BASE ESPACIAL DESTRUIDA|SPACE BASE DESTROYED|BASE SPAZIALE DISTRUTTA
+REPARAR BASE +30%|REPAIR BASE +30%|RIPARA BASE +30%
+TORRETA|TURRET|TORRETTA
+PERÍMETRO|PERIMETER|PERIMETRO
+REFUERZO ALIADO|ALLY UPGRADE|RINFORZO ALLEATO
+CERRAR TERMINAL|CLOSE TERMINAL|CHIUDI TERMINALE
+TERMINAL DE BASE|BASE TERMINAL|TERMINALE DELLA BASE
+TERMINAL BASE|BASE TERMINAL|TERMINALE BASE
+TERMINAL|TERMINAL|TERMINALE
+NO DISPONIBLE|NOT AVAILABLE|NON DISPONIBILE
+ATAQUE DESDE|ATTACK FROM|ATTACCO DA
+ESTE|EAST|EST
+SURESTE|SOUTHEAST|SUDEST
+SUR|SOUTH|SUD
+SUROESTE|SOUTHWEST|SUDOVEST
+OESTE|WEST|OVEST
+NOROESTE|NORTHWEST|NORDOVEST
+NORTE|NORTH|NORD
+NORESTE|NORTHEAST|NORDEST
+¡ALERTA|ALERT|ALLERTA
+SUPERADA|CLEARED|SUPERATA
+TORMENTA DE POLVO EN CAMINO|DUST STORM INCOMING|TEMPESTA DI POLVERE IN ARRIVO
+LLUVIA DE SUMINISTROS: VER RADAR|SUPPLY DROP: CHECK RADAR|RIFORNIMENTI: GUARDA IL RADAR
+ZONA DESCUBIERTA|AREA DISCOVERED|ZONA SCOPERTA
+COMBO FINAL|FINAL COMBO|COMBO FINALE
+COMBO MÁX.|MAX COMBO|COMBO MAX
+EN|IN|IN
+EMPEZAR YA|START NOW|INIZIA ORA
+¡NIVEL|LEVEL|LIVELLO
+ELEGÍ UNA MEJORA|CHOOSE AN UPGRADE|SCEGLI UN POTENZIAMENTO
+ELEGIR|CHOOSE|SCEGLI
+CONFIRMAR|CONFIRM|CONFERMA
+COMPRAR|BUY|COMPRA
+SALIR|EXIT|ESCI
+MÓDULO DE CONTROL|CONTROL MODULE|MODULO DI CONTROLLO
+CEREBRO DE LA BASE. SI SE APAGA, TODO FALLA.|THE BASE'S BRAIN. IF IT GOES OFF, EVERYTHING FAILS.|CERVELLO DELLA BASE. SE SI SPEGNE, SI FERMA TUTTO.
+DORMITORIO|BEDROOM|DORMITORIO
+DESCANSO: SUBE LA CORDURA (+4/SOL).|REST: RAISES SANITY (+4/SOL).|RIPOSO: AUMENTA LA MENTE (+4/SOL).
+O2 A PARTIR DEL CO2 DEL AIRE: +1,4 KG/SOL.|O2 FROM THE CO2 IN THE AIR: +1.4 KG/SOL.|O2 DALLA CO2 DELL'ARIA: +1,4 KG/SOL.
+ELECTROLIZADOR|ELECTROLYZER|ELETTROLIZZATORE
+AGUA -> O2 (+2,2 KG) Y METANO. USA 2,5 L/SOL.|WATER -> O2 (+2.2 KG) AND METHANE. USES 2.5 L/SOL.|ACQUA -> O2 (+2,2 KG) E METANO. USA 2,5 L/SOL.
+PLANTA DE AGUA|WATER PLANT|IMPIANTO IDRICO
+RECICLA: EL CONSUMO DE AGUA BAJA UN 55%.|RECYCLES: WATER USE DROPS BY 55%.|RICICLA: IL CONSUMO D'ACQUA CALA DEL 55%.
+GRANJA HIDROPÓNICA|HYDROPONIC FARM|SERRA IDROPONICA
++2,6 RACIONES/SOL. USA 3 L DE AGUA.|+2.6 RATIONS/SOL. USES 3 L OF WATER.|+2,6 RAZIONI/SOL. USA 3 L ACQUA.
+LABORATORIO|LABORATORY|LABORATORIO
+CIENCIA: +30 $/SOL Y CORDURA.|SCIENCE: +30 $/SOL AND SANITY.|SCIENZA: +30 $/SOL E MENTE.
+REFUGIO|SHELTER|RIFUGIO
+BAJA 90% LA DOSIS EN TORMENTAS SOLARES.|CUTS THE DOSE BY 90% IN SOLAR STORMS.|RIDUCE DEL 90% LA DOSE NELLE TEMPESTE SOLARI.
+PANEL SOLAR|SOLAR PANEL|PANNELLO SOLARE
++2,4 KW A MEDIODÍA. DE NOCHE, NADA.|+2.4 KW AT NOON. NOTHING AT NIGHT.|+2,4 KW A MEZZOGIORNO. DI NOTTE, NIENTE.
+REACTOR KRUSTY|KRUSTY REACTOR|REATTORE KRUSTY
++6 KW DÍA Y NOCHE. LEJOS DEL HÁBITAT.|+6 KW DAY AND NIGHT. AWAY FROM THE HABITAT.|+6 KW GIORNO E NOTTE. LONTANO DALL'HABITAT.
+TANQUE DE METANO|METHANE TANK|SERBATOIO DI METANO
+GUARDA +30 KWH PARA LA NOCHE.|STORES +30 KWH FOR THE NIGHT.|CONSERVA +30 KWH PER LA NOTTE.
+TALADRO DE HIELO|ICE DRILL|TRIVELLA PER GHIACCIO
++9 L/SOL DE AGUA (x1,6 SOBRE HIELO).|+9 L/SOL OF WATER (x1.6 ON ICE).|+9 L/SOL D'ACQUA (x1,6 SUL GHIACCIO).
+ANTENA|ANTENNA|ANTENNA
+ALERTAS DE CLIMA Y COHETES DE LA TIERRA.|WEATHER ALERTS AND ROCKETS FROM EARTH.|ALLERTE METEO E RAZZI DALLA TERRA.
+ENERGÍA|POWER|ENERGIA
+CONSTRUÍ UN PANEL SOLAR|BUILD A SOLAR PANEL|COSTRUISCI UN PANNELLO SOLARE
+SIN ENERGÍA NO HAY OXÍGENO NI AGUA. ¡EMPECEMOS POR AHÍ!|WITHOUT POWER THERE IS NO OXYGEN OR WATER. LET'S START THERE!|SENZA ENERGIA NON C'È OSSIGENO NÉ ACQUA. INIZIAMO DA LÌ!
+AGUA|WATER|ACQUA
+CONSTRUÍ UN TALADRO SOBRE HIELO|BUILD A DRILL ON ICE|COSTRUISCI UNA TRIVELLA SUL GHIACCIO
+ARCADIA TIENE HIELO CERCA DE LA SUPERFICIE: LAS MANCHAS CELESTES.|ARCADIA HAS ICE NEAR THE SURFACE: THE LIGHT BLUE PATCHES.|ARCADIA HA GHIACCIO VICINO ALLA SUPERFICIE: LE MACCHIE AZZURRE.
+OXÍGENO|OXYGEN|OSSIGENO
+CONSTRUÍ UN ELECTROLIZADOR|BUILD AN ELECTROLYZER|COSTRUISCI UN ELETTROLIZZATORE
+MOXIE SOLO NO ALCANZA PARA 4 PERSONAS. EL AGUA TAMBIÉN DA O2.|MOXIE ALONE IS NOT ENOUGH FOR 4 PEOPLE. WATER ALSO GIVES O2.|IL MOXIE DA SOLO NON BASTA PER 4 PERSONE. ANCHE L'ACQUA DÀ O2.
+COMIDA|FOOD|CIBO
+CONSTRUÍ OTRA GRANJA|BUILD ANOTHER FARM|COSTRUISCI UN'ALTRA SERRA
+CADA ASTRONAUTA COME UNA RACIÓN POR SOL. ¡HAY QUE CULTIVAR MÁS!|EACH ASTRONAUT EATS ONE RATION PER SOL. WE MUST GROW MORE!|OGNI ASTRONAUTA MANGIA UNA RAZIONE PER SOL. BISOGNA COLTIVARE DI PIÙ!
+PROTECCIÓN|PROTECTION|PROTEZIONE
+CUBRÍ 3 MÓDULOS CON REGOLITO|COVER 3 MODULES WITH REGOLITH|COPRI 3 MODULI CON REGOLITE
+EL REGOLITO FRENA LA RADIACIÓN. ACERCATE A UN MÓDULO Y PULSÁ A.|REGOLITH STOPS RADIATION. GO NEAR A MODULE AND PRESS A.|LA REGOLITE FERMA LE RADIAZIONI. AVVICINATI A UN MODULO E PREMI A.
+COMUNICACIONES|COMMUNICATIONS|COMUNICAZIONI
+CONSTRUÍ UNA ANTENA|BUILD AN ANTENNA|COSTRUISCI UN'ANTENNA
+CON ANTENA LLEGAN ALERTAS DE TORMENTA Y COHETES DE LA TIERRA.|AN ANTENNA BRINGS STORM ALERTS AND ROCKETS FROM EARTH.|CON L'ANTENNA ARRIVANO ALLERTE DI TEMPESTA E RAZZI DALLA TERRA.
+CONSTRUÍ UN TANQUE DE METANO|BUILD A METHANE TANK|COSTRUISCI UN SERBATOIO DI METANO
+DE NOCHE LOS PANELES NO DAN NADA. HAY QUE GUARDAR ENERGÍA.|AT NIGHT THE PANELS GIVE NOTHING. YOU HAVE TO STORE POWER.|DI NOTTE I PANNELLI NON DANNO NULLA. BISOGNA CONSERVARE ENERGIA.
+RADIACIÓN|RADIATION|RADIAZIONI
+CONSTRUÍ UN REFUGIO|BUILD A SHELTER|COSTRUISCI UN RIFUGIO
+EN UNA TORMENTA SOLAR LA TRIPULACIÓN SE PROTEGE AHÍ.|IN A SOLAR STORM THE CREW TAKES COVER THERE.|IN UNA TEMPESTA SOLARE L'EQUIPAGGIO SI PROTEGGE LÌ.
+CIENCIA|SCIENCE|SCIENZA
+CONSTRUÍ UN LABORATORIO|BUILD A LABORATORY|COSTRUISCI UN LABORATORIO
+LA CIENCIA ES EL MOTIVO DE LA MISIÓN... ¡Y TRAE PRESUPUESTO!|SCIENCE IS THE REASON FOR THE MISSION... AND IT BRINGS BUDGET!|LA SCIENZA È IL MOTIVO DELLA MISSIONE... E PORTA BUDGET!
+SUMÁ OTRO REACTOR KRUSTY|ADD ANOTHER KRUSTY REACTOR|AGGIUNGI UN ALTRO REATTORE KRUSTY
+UN SEGUNDO REACTOR DA ENERGÍA ESTABLE PARA CRECER.|A SECOND REACTOR GIVES STEADY POWER TO GROW.|UN SECONDO REATTORE DÀ ENERGIA STABILE PER CRESCERE.
+MODO LIBRE (SIN MISIONES NI OBJETIVO)|FREE MODE (NO MISSIONS OR GOAL)|MODALITÀ LIBERA (SENZA MISSIONI)
+MODO LIBRE|FREE MODE|MODALITÀ LIBERA
+SOBREVIVÍ|SURVIVE|SOPRAVVIVI
+SOLES|SOLS|SOL
+¡COMPLETASTE TODAS MIS MISIONES! AHORA, A SOBREVIVIR. ¡GUAU!|YOU COMPLETED ALL MY MISSIONS! NOW, SURVIVE. WOOF!|HAI COMPLETATO TUTTE LE MIE MISSIONI! ORA SOPRAVVIVI. BAU!
+MISIÓN CUMPLIDA|MISSION ACCOMPLISHED|MISSIONE COMPIUTA
+MISIÓN FALLIDA|MISSION FAILED|MISSIONE FALLITA
+OBJETIVO|GOAL|OBIETTIVO
+LA TRIPULACIÓN SOBREVIVIÓ|THE CREW SURVIVED|L'EQUIPAGGIO È SOPRAVVISSUTO
+LA TRIPULACIÓN NO SOBREVIVIÓ|THE CREW DID NOT SURVIVE|L'EQUIPAGGIO NON È SOPRAVVISSUTO
+CORDURA AGOTADA: MISIÓN ABORTADA|SANITY GONE: MISSION ABORTED|MENTE ESAURITA: MISSIONE ANNULLATA
+¡SIN RESERVA DE ENERGÍA! SE APAGAN MÓDULOS|NO POWER RESERVE! MODULES SHUTTING OFF|SENZA ENERGIA! I MODULI SI SPENGONO
+¡SIN|NO|SENZA
+LA SALUD BAJA|HEALTH IS DROPPING|LA SALUTE CALA
+¡SE ACERCA UNA TORMENTA!|A STORM IS COMING!|ARRIVA UNA TEMPESTA!
+AVISO DE LA ANTENA|ANTENNA WARNING|AVVISO DELL'ANTENNA
+TORMENTA SIN AVISO: ¡FALTA UNA ANTENA!|STORM WITHOUT WARNING: YOU NEED AN ANTENNA!|TEMPESTA A SORPRESA: MANCA UN'ANTENNA!
+TORMENTA DE POLVO|DUST STORM|TEMPESTA DI POLVERE
+PANELES AL 20%|PANELS AT 20%|PANNELLI AL 20%
+NO TE ALEJES|STAY CLOSE|NON ALLONTANARTI
+URGENTE|URGENT|URGENTE
+LA TORMENTA CORTÓ|THE STORM CUT|LA TEMPESTA HA TAGLIATO
+CABLE|CABLE|CAVO
+CABLES|CABLES|CAVI
+Y ENSUCIÓ LOS PANELES. ¡A REPARAR!|AND DIRTIED THE PANELS. TIME TO REPAIR!|E HA SPORCATO I PANNELLI. RIPARIAMO!
+¡TORMENTA SOLAR!|SOLAR STORM!|TEMPESTA SOLARE!
+LLEGA EN 1 H|ARRIVES IN 1 H|ARRIVA TRA 1 H
+REFUGIO Y REGOLITO|SHELTER AND REGOLITH|RIFUGIO E REGOLITE
+TORMENTA SOLAR|SOLAR STORM|TEMPESTA SOLARE
+TRIPULACIÓN EN EL REFUGIO|CREW IN THE SHELTER|EQUIPAGGIO NEL RIFUGIO
+SIN REFUGIO: DOSIS ALTA|NO SHELTER: HIGH DOSE|SENZA RIFUGIO: DOSE ALTA
+SIN REFUGIO LA DOSIS DE RADIACIÓN SE DISPARA. ¡CONSTRUÍ UNO Y CUBRÍ CON REGOLITO!|WITHOUT A SHELTER THE RADIATION DOSE SHOOTS UP. BUILD ONE AND COVER WITH REGOLITH!|SENZA RIFUGIO LA DOSE DI RADIAZIONI SCHIZZA. COSTRUISCINE UNO E COPRI CON REGOLITE!
+AVERÍA|BREAKDOWN|GUASTO
+¡IMPACTO DE MICROMETEORITO!|MICROMETEORITE IMPACT!|IMPATTO DI MICROMETEORITE!
+COHETE DE SUMINISTROS|SUPPLY ROCKET|RAZZO DI RIFORNIMENTI
+BUSCALO CON EL INDICADOR|FIND IT WITH THE POINTER|CERCALO CON L'INDICATORE
+SIN ANTENA NO LLEGAN COHETES|NO ANTENNA, NO ROCKETS|SENZA ANTENNA NIENTE RAZZI
+TRAJE SIN O2: RESCATE DE EMERGENCIA (-8 SALUD)|SUIT OUT OF O2: RESCUED (-8 HEALTH)|TUTA SENZA O2: SOCCORSO (-8 SALUTE)
+¡CAMPO DE RADIACIÓN DEL KRUSTY!|KRUSTY RADIATION FIELD!|CAMPO DI RADIAZIONI DEL KRUSTY!
+REPARADO|REPAIRED|RIPARATO
+PANEL LIMPIO|PANEL CLEAN|PANNELLO PULITO
+TERRENO OCUPADO|GROUND OCCUPIED|TERRENO OCCUPATO
+ESTÁS PARADO AHÍ|YOU ARE STANDING THERE|CI SEI SOPRA
+MUY LEJOS DE LA BASE|TOO FAR FROM THE BASE|TROPPO LONTANO DALLA BASE
+DEBE TOCAR OTRO MÓDULO|MUST TOUCH ANOTHER MODULE|DEVE TOCCARE UN ALTRO MODULO
+MUY CERCA DEL HÁBITAT|TOO CLOSE TO THE HABITAT|TROPPO VICINO ALL'HABITAT
+NO SE CONSTRUYE EN TORMENTA|NO BUILDING IN A STORM|NON SI COSTRUISCE IN TEMPESTA
+FALTA PRESUPUESTO|NOT ENOUGH BUDGET|BUDGET INSUFFICIENTE
+LOS ROBOTS CONSTRUYEN|THE ROBOTS ARE BUILDING|I ROBOT COSTRUISCONO
+APAGAR|TURN OFF|SPEGNI
+ENCENDER|TURN ON|ACCENDI
+CUBRIR CON REGOLITO|COVER WITH REGOLITH|COPRI CON REGOLITE
+DESARMAR|DISMANTLE|SMONTA
+CERRAR|CLOSE|CHIUDI
+SIN E|NO E|NO E
+COM|FOOD|CIBO
+PROT|PROT|PROT
+CORD|SANI|MENT
+SAL|HLTH|SAL
+TORMENTA|STORM|TEMPESTA
+T. SOLAR|SOLAR ST.|T. SOLARE
+DOSIS|DOSE|DOSE
+TRAJE|SUIT|TUTA
+CONSTRUIR|BUILD|COSTRUISCI
+REPARÁ|REPAIR|RIPARA
+MANTENÉ|HOLD|TIENI
+REPARAR|REPAIR|RIPARA
+LIMPIAR|CLEAN|PULISCI
+BALANCE DE LA BASE (POR SOL)|BASE BALANCE (PER SOL)|BILANCIO DELLA BASE (PER SOL)
+BALANCE|BALANCE|BILANCIO
+AVERIADO|BROKEN|GUASTO
+APAGADO POR FALTA DE ENERGÍA:|OFF DUE TO LACK OF POWER:|SPENTI PER MANCANZA DI ENERGIA:
+APAGADO|OFF|SPENTO
+SIN ENERGÍA|NO POWER|SENZA ENERGIA
+FUNCIONANDO|WORKING|IN FUNZIONE
+ESTADO|STATUS|STATO
+REGOLITO|REGOLITH|REGOLITE
+HIELO|ICE|GHIACCIO
+PRIORIDAD|PRIORITY|PRIORITÀ
+ENERGÍA AHORA|POWER NOW|ENERGIA ORA
+USO|USE|USO
+RESERVA|RESERVE|RISERVA
+RAC.|RAT.|RAZ.
+CON REGOLITO|WITH REGOLITH|CON REGOLITE
+DOSIS ACUMULADA|TOTAL DOSE|DOSE ACCUMULATA
+LÍMITE|LIMIT|LIMITE
+NINGUNO|NONE|NESSUNO
+CADA ASTRONAUTA POR SOL:|EACH ASTRONAUT PER SOL:|OGNI ASTRONAUTA PER SOL:
+L AGUA|L WATER|L ACQUA
+1 RACIÓN|1 RATION|1 RAZIONE
+TRIPULACIÓN|CREW|EQUIPAGGIO
+· BASE: ARCADIA PLANITIA|· BASE: ARCADIA PLANITIA|· ARCADIA PLANITIA
+EL VOLCÁN MÁS ALTO DEL SISTEMA SOLAR|THE TALLEST VOLCANO IN THE SOLAR SYSTEM|IL VULCANO PIÙ ALTO DEL SISTEMA SOLARE
+OLYMPUS MONS SE ELEVA UNOS 22 KM: CASI TRES VECES EL EVEREST.|OLYMPUS MONS RISES ABOUT 22 KM: ALMOST THREE TIMES EVEREST.|OLYMPUS MONS È ALTO CIRCA 22 KM: QUASI TRE VOLTE L'EVEREST.
+SU BASE MIDE UNOS 600 KM: MÁS DEL DOBLE DE LA PROVINCIA DE SANTA FE.|ITS BASE IS ABOUT 600 KM WIDE: IT COVERS AN AREA THE SIZE OF ITALY.|LA SUA BASE È LARGA CIRCA 600 KM: COPRE UN'AREA GRANDE COME L'ITALIA.
+ES UN VOLCÁN EN ESCUDO, HECHO DE COLADAS DE LAVA MUY FLUIDA, COMO LOS DE HAWÁI.|IT IS A SHIELD VOLCANO, MADE OF VERY RUNNY LAVA FLOWS, LIKE THOSE IN HAWAII.|È UN VULCANO A SCUDO, FATTO DI COLATE DI LAVA MOLTO FLUIDA, COME ALLE HAWAII.
+UN ACANTILADO DE VARIOS KILÓMETROS (HASTA UNOS 8 KM) RODEA SU BASE.|A CLIFF SEVERAL KILOMETERS HIGH (UP TO ABOUT 8 KM) SURROUNDS ITS BASE.|UNA SCARPATA DI VARI CHILOMETRI (FINO A CIRCA 8 KM) CIRCONDA LA BASE.
+EN LA CIMA TIENE UNA CALDERA DE UNOS 60 A 80 KM DE ANCHO.|AT THE TOP IT HAS A CALDERA ABOUT 60 TO 80 KM WIDE.|IN CIMA HA UNA CALDERA LARGA CIRCA 60-80 KM.
+CRÁTER KOROLEV|KOROLEV CRATER|CRATERE KOROLEV
+UN CRÁTER LLENO DE HIELO TODO EL AÑO|A CRATER FULL OF ICE ALL YEAR ROUND|UN CRATERE PIENO DI GHIACCIO TUTTO L'ANNO
+KOROLEV MIDE UNOS 82 KM DE DIÁMETRO Y ESTÁ CERCA DEL POLO NORTE.|KOROLEV IS ABOUT 82 KM ACROSS AND LIES NEAR THE NORTH POLE.|KOROLEV HA UN DIAMETRO DI CIRCA 82 KM ED È VICINO AL POLO NORD.
+ESTÁ LLENO DE HIELO DE AGUA: UNA CAPA DE HASTA 1,8 KM DE ESPESOR.|IT IS FULL OF WATER ICE: A LAYER UP TO 1.8 KM THICK.|È PIENO DI GHIACCIO D'ACQUA: UNO STRATO SPESSO FINO A 1,8 KM.
+GUARDA UNOS 2.200 KM3 DE HIELO, PERMANENTE TODO EL AÑO.|IT HOLDS ABOUT 2,200 KM3 OF ICE, ALL YEAR ROUND.|CONSERVA CIRCA 2.200 KM3 DI GHIACCIO, TUTTO L'ANNO.
+EL AIRE FRÍO, MÁS DENSO, QUEDA SOBRE EL HIELO Y LO AÍSLA: UNA TRAMPA FRÍA.|COLD, DENSER AIR SITS ON THE ICE AND INSULATES IT: A COLD TRAP.|L'ARIA FREDDA, PIÙ DENSA, RESTA SUL GHIACCIO E LO ISOLA: UNA TRAPPOLA FREDDA.
+LLEVA EL NOMBRE DE SERGUÉI KOROLIOV, JEFE DEL PROGRAMA ESPACIAL SOVIÉTICO.|IT IS NAMED AFTER SERGEI KOROLEV, HEAD OF THE SOVIET SPACE PROGRAM.|PORTA IL NOME DI SERGEJ KOROLEV, CAPO DEL PROGRAMMA SPAZIALE SOVIETICO.
+CRÁTER JEZERO|JEZERO CRATER|CRATERE JEZERO
+UN ANTIGUO LAGO CON DELTA DE RÍO|AN ANCIENT LAKE WITH A RIVER DELTA|UN ANTICO LAGO CON DELTA DI FIUME
+JEZERO MIDE UNOS 45 KM Y HACE MÁS DE 3.500 MILLONES DE AÑOS FUE UN LAGO.|JEZERO IS ABOUT 45 KM WIDE AND WAS A LAKE OVER 3.5 BILLION YEARS AGO.|JEZERO È LARGO CIRCA 45 KM E PIÙ DI 3,5 MILIARDI DI ANNI FA ERA UN LAGO.
+PERSEVERANCE ATERRIZÓ ACÁ EL 18 DE FEBRERO DE 2021.|PERSEVERANCE LANDED HERE ON FEBRUARY 18, 2021.|PERSEVERANCE È ATTERRATO QUI IL 18 FEBBRAIO 2021.
+EL DELTA DEJÓ CAPAS DE SEDIMENTOS: BUEN LUGAR PARA BUSCAR VIDA ANTIGUA.|THE DELTA LEFT LAYERS OF SEDIMENT: A GOOD PLACE TO LOOK FOR ANCIENT LIFE.|IL DELTA HA LASCIATO STRATI DI SEDIMENTI: UN BUON POSTO PER CERCARE VITA ANTICA.
+PERSEVERANCE GUARDA MUESTRAS EN TUBOS PARA TRAERLAS A LA TIERRA EN EL FUTURO.|PERSEVERANCE STORES SAMPLES IN TUBES TO BRING THEM TO EARTH IN THE FUTURE.|PERSEVERANCE CONSERVA CAMPIONI IN TUBI PER PORTARLI SULLA TERRA IN FUTURO.
+INGENUITY HIZO EL PRIMER VUELO MOTORIZADO EN OTRO PLANETA (19/4/2021) Y VOLÓ 72 VECES.|INGENUITY MADE THE FIRST POWERED FLIGHT ON ANOTHER PLANET (APRIL 19, 2021) AND FLEW 72 TIMES.|INGENUITY HA FATTO IL PRIMO VOLO A MOTORE SU UN ALTRO PIANETA (19/4/2021) E HA VOLATO 72 VOLTE.
+MONTE SHARP|MOUNT SHARP|MONTE SHARP
+UNA MONTAÑA DE CAPAS EN EL CRÁTER GALE|A LAYERED MOUNTAIN IN GALE CRATER|UNA MONTAGNA A STRATI NEL CRATERE GALE
+EL MONTE SHARP MIDE UNOS 5,5 KM Y ESTÁ EN EL CENTRO DEL CRÁTER GALE.|MOUNT SHARP IS ABOUT 5.5 KM HIGH AND STANDS IN THE MIDDLE OF GALE CRATER.|IL MONTE SHARP È ALTO CIRCA 5,5 KM ED È AL CENTRO DEL CRATERE GALE.
+CURIOSITY LLEGÓ A GALE EN AGOSTO DE 2012 Y EXPLORA LA BASE DEL MONTE.|CURIOSITY REACHED GALE IN AUGUST 2012 AND EXPLORES THE FOOT OF THE MOUNTAIN.|CURIOSITY È ARRIVATO A GALE NELL'AGOSTO 2012 ED ESPLORA LA BASE DEL MONTE.
+SUS CAPAS SON COMO PÁGINAS: CUENTAN CÓMO MARTE PASÓ DE HÚMEDO A SECO.|ITS LAYERS ARE LIKE PAGES: THEY TELL HOW MARS WENT FROM WET TO DRY.|I SUOI STRATI SONO COME PAGINE: RACCONTANO COME MARTE DA UMIDO DIVENNE SECCO.
+CURIOSITY HALLÓ MOLÉCULAS ORGÁNICAS Y ARCILLAS QUE INDICAN AGUA ANTIGUA.|CURIOSITY FOUND ORGANIC MOLECULES AND CLAYS THAT POINT TO ANCIENT WATER.|CURIOSITY HA TROVATO MOLECOLE ORGANICHE E ARGILLE CHE INDICANO ACQUA ANTICA.
+LA DOSIS EN LA SUPERFICIE ES DE UNOS 0,67 MSV POR SOL (MEDIDA DE CURIOSITY).|THE DOSE ON THE SURFACE IS ABOUT 0.67 MSV PER SOL (MEASURED BY CURIOSITY).|LA DOSE IN SUPERFICIE È DI CIRCA 0,67 MSV PER SOL (MISURATA DA CURIOSITY).
+EL GRAN CAÑÓN DE MARTE (COPRATES CHASMA)|THE GRAND CANYON OF MARS (COPRATES)|IL GRAN CANYON DI MARTE (COPRATES)
+VALLES MARINERIS SUPERA LOS 4.000 KM: CRUZARÍA ARGENTINA DE PUNTA A PUNTA.|VALLES MARINERIS IS OVER 4,000 KM LONG: ABOUT AS WIDE AS THE UNITED STATES.|VALLES MARINERIS SUPERA I 4.000 KM: È LUNGO QUASI QUANTO GLI STATI UNITI.
+EN ALGUNOS TRAMOS TIENE UNOS 7 KM DE PROFUNDIDAD.|IN SOME PLACES IT IS ABOUT 7 KM DEEP.|IN ALCUNI TRATTI È PROFONDO CIRCA 7 KM.
+SE LLAMA ASÍ POR LA SONDA MARINER 9, QUE LO FOTOGRAFIÓ EN 1971-1972.|IT IS NAMED AFTER THE MARINER 9 PROBE, WHICH PHOTOGRAPHED IT IN 1971-1972.|SI CHIAMA COSÌ PER LA SONDA MARINER 9, CHE LO FOTOGRAFÒ NEL 1971-1972.
+NO LO CAVÓ UN RÍO: SE ABRIÓ POR TENSIONES DE LA CORTEZA CERCA DE THARSIS.|NO RIVER CARVED IT: THE CRUST CRACKED OPEN UNDER STRESS NEAR THARSIS.|NON L'HA SCAVATO UN FIUME: SI È APERTO PER TENSIONI DELLA CROSTA VICINO A THARSIS.
+SUS PAREDES MUESTRAN GRANDES DESLIZAMIENTOS Y CAPAS DE ROCA.|ITS WALLS SHOW HUGE LANDSLIDES AND LAYERS OF ROCK.|LE SUE PARETI MOSTRANO GRANDI FRANE E STRATI DI ROCCIA.
+YA COMPLETADO|ALREADY COMPLETED|GIÀ COMPLETATO
+DETECTOR ENCENDIDO|DETECTOR ON|RILEVATORE ACCESO
+DETECTOR APAGADO|DETECTOR OFF|RILEVATORE SPENTO
+DETECTOR PELOTA|BALL DETECTOR|RILEVA PALLONE
+DETECTOR|DETECTOR|RILEVATORE
+INGENUITY SE PERDIÓ|INGENUITY WAS LOST|INGENUITY È ANDATO PERSO
+INGENUITY EN VUELO|INGENUITY IN FLIGHT|INGENUITY IN VOLO
+INGENUITY ACOPLADO: CARGANDO|INGENUITY DOCKED: CHARGING|INGENUITY AGGANCIATO: IN CARICA
+VOLVÉ CERCA DEL ROVER PARA ATERRIZAR|GO BACK NEAR THE ROVER TO LAND|TORNA VICINO AL ROVER PER ATTERRARE
+ALCANCE MÁXIMO DE RADIO (1 KM)|MAXIMUM RADIO RANGE (1 KM)|PORTATA RADIO MASSIMA (1 KM)
+¡ALGO REDONDO EN LA FOTO!|SOMETHING ROUND IN THE PHOTO!|QUALCOSA DI ROTONDO NELLA FOTO!
+OBJETIVO(S) MARCADO(S)|TARGET(S) MARKED|OBIETTIVI SEGNATI
+FOTO AÉREA SIN HALLAZGOS|AERIAL PHOTO: NOTHING FOUND|FOTO AEREA: NIENTE DI NUOVO
+FOTO AÉREA|AERIAL PHOTO|FOTO AEREA
+INGENUITY SIN BATERÍA|INGENUITY OUT OF BATTERY|INGENUITY SENZA BATTERIA
+NO PUDO ATERRIZAR CERCA DEL ROVER|IT COULD NOT LAND NEAR THE ROVER|NON È ATTERRATO VICINO AL ROVER
+BATERÍA BAJA: EL MMRTG ESTÁ RECARGANDO|LOW BATTERY: THE MMRTG IS RECHARGING|BATTERIA BASSA: L'MMRTG RICARICA
+ARENA SUELTA: SPIRIT QUEDÓ ATRAPADO EN 2009|LOOSE SAND: SPIRIT GOT STUCK IN 2009|SABBIA: SPIRIT RIMASE BLOCCATO NEL 2009
+REMOLINO: LIMPIÓ LOS PANELES DE SPIRIT Y OPPORTUNITY|DUST DEVIL: IT CLEANED SPIRIT'S PANELS|VORTICE: PULÌ I PANNELLI DI SPIRIT
+DESTINO COMPLETADO|DESTINATION COMPLETED|LUOGO COMPLETATO
+PUNTOS DE CIENCIA|SCIENCE POINTS|PUNTI SCIENZA
+PELOTA|BALL|PALLONE
+SÍ|YES|SÌ
+DRON|HELI|ELIC
+FOTO|PHOTO|FOTO
+ATERRIZAR|LAND|ATTERRA
+ANALIZAR ROCA|ANALYZE ROCK|ANALIZZA ROCCIA
+ANALIZAR|ANALYZE|ANALIZZA
+¡ENCONTRASTE LA PELOTA!|YOU FOUND THE BALL!|HAI TROVATO IL PALLONE!
+SEMIENTERRADA EN|HALF BURIED IN|MEZZO SEPOLTO IN
+ANÁLISIS CON|ANALYSIS WITH|ANALISI CON
+CONTINUAR|CONTINUE|CONTINUA
+ZONAS|AREAS|ZONE
+PUNTOS|POINTS|PUNTI
+MISIONES|MISSIONS|MISSIONI
+EXPLORAR MARTE|EXPLORE MARS|ESPLORA MARTE
+EXPLORAR|EXPLORE|ESPLORA
+OBJETIVOS|TARGETS|OBIETTIVI
+OBJ|TGT|OB
+CARGAR PARTIDA|LOAD GAME|CARICA PARTITA
+AJUSTES / AHORRO|SETTINGS / SAVER|IMPOSTAZIONI
+AJUSTES|SETTINGS|IMPOSTAZIONI
+CONTROLES|CONTROLS|COMANDI
+MISIÓN HÁBITAT MARTE|MARS HABITAT MISSION|MISSIONE HABITAT MARTE
+SUPERV.|SURVIV.|SOPRAV.
+DESTINOS|DESTINATIONS|LUOGHI
+ACEPTAR|ACCEPT|ACCETTA
+ELEGÍ TU ESTILO|CHOOSE YOUR STYLE|SCEGLI IL TUO STILE
+RÉCORD|RECORD|RECORD
+JUGAR|PLAY|GIOCA
+VOLVER AL JUEGO|BACK TO THE GAME|TORNA AL GIOCO
+VOLVER|BACK|INDIETRO
+ELEGÍ TU MISIÓN|CHOOSE YOUR MISSION|SCEGLI LA MISSIONE
+BASE EN ARCADIA PLANITIA|BASE IN ARCADIA PLANITIA|BASE IN ARCADIA PLANITIA
+BASE COMPLETA EN CRUZ, KRUSTY,|FULL CROSS-SHAPED BASE, KRUSTY,|BASE COMPLETA A CROCE, KRUSTY,
+2 PANELES Y TANQUE DE METANO.|2 PANELS AND A METHANE TANK.|2 PANNELLI E SERBATOIO.
+TORMENTAS CADA 2 SOLES.|STORMS EVERY 2 SOLS.|TEMPESTE OGNI 2 SOL.
+BASE MÍNIMA: CONTROL, DORMITORIO,|SMALL BASE: CONTROL, BEDROOM,|BASE MINIMA: CONTROLLO, LETTI,
+MOXIE, 2 PANELES Y UN TANQUE.|MOXIE, 2 PANELS AND A TANK.|MOXIE, 2 PANNELLI E SERBATOIO.
+MÁS TORMENTAS Y PENALIDADES.|MORE STORMS AND PENALTIES.|PIÙ TEMPESTE E PENALITÀ.
+ACTIVADO|ON|ATTIVO
+DESACTIVADO|OFF|DISATTIVATO
+ROSARIO, LA PERRA ASTRONAUTA, TE GUÍA|ROSARIO, THE ASTRONAUT DOG, GUIDES YOU|TI GUIDA ROSARIO, LA CAGNA ASTRONAUTA
+EMPEZAR OLEADA|START WAVE|INIZIA ONDATA
+EMPEZAR|START|INIZIA
+BASE ARCADIA|ARCADIA BASE|BASE ARCADIA
+BUSCÁ LA PELOTA|FIND THE BALL|CERCA IL PALLONE
+DESTINO|DESTINATION|LUOGO
+PARTIDA GUARDADA|GAME SAVED|PARTITA SALVATA
+GUARDADA SÓLO EN MEMORIA|SAVED IN MEMORY ONLY|SALVATA SOLO IN MEMORIA
+GUARDADO EN MEMORIA|SAVED IN MEMORY|SALVATO IN MEMORIA
+ERROR AL GUARDAR|COULD NOT SAVE|ERRORE NEL SALVATAGGIO
+¿SOBRESCRIBIR LA|OVERWRITE|SOVRASCRIVERE LO
+RANURA BORRADA|SLOT ERASED|SLOT CANCELLATO
+LA RANURA|SLOT|LO SLOT
+RANURA|SLOT|SLOT
+¿BORRAR|ERASE|CANCELLARE
+EL AUTOGUARDADO|THE AUTOSAVE|IL SALVATAGGIO AUTO
+NO SE PUEDE DESHACER.|THIS CANNOT BE UNDONE.|NON SI PUÒ ANNULLARE.
+GUARDAR PARTIDA|SAVE GAME|SALVA PARTITA
+AUTOGUARDADO|AUTOSAVE|SALVATAGGIO AUTO
+VACÍA|EMPTY|VUOTO
+GUARDAR|SAVE|SALVA
+CARGAR|LOAD|CARICA
+BORRAR|ERASE|CANCELLA
+MÚSICA|MUSIC|MUSICA
+EFECTOS|EFFECTS|EFFETTI
+AHORRO / BAJO CONSUMO|POWER SAVER|RISPARMIO ENERGIA
+AHORRO|SAVER|RISPARMIO
+SACUDIDA DE CÁMARA|CAMERA SHAKE|SCOSSA CAMERA
+DIAGNÓSTICO|DIAGNOSTICS|DIAGNOSTICA
+MANDOS TÁCTILES|TOUCH CONTROLS|COMANDI TATTILI
+TECLADO WASD:|WASD KEYS:|TASTI WASD:
+TECLADO|KEYBOARD|TASTIERA
+ZONA MUERTA STICK|STICK DEAD ZONE|ZONA MORTA STICK
+ALMACENAMIENTO BLOQUEADO: SÓLO MEMORIA|STORAGE BLOCKED: MEMORY ONLY|ARCHIVIO BLOCCATO: SOLO MEMORIA
+CAMBIAR ARMA|CHANGE WEAPON|CAMBIA ARMA
+CAMBIAR|CHANGE|CAMBIA
+MOVER|MOVE|MUOVI
+CRUCETA / STICK IZQ|D-PAD / LEFT STICK|CROCE / STICK SIN
+APUNTAR|AIM|MIRA
+STICK DER (O AUTO)|RIGHT STICK (OR AUTO)|STICK DES (O AUTO)
+DISPARAR|SHOOT|SPARA
+A (MANTENER)|A (HOLD)|A (TIENI)
+ORDEN ALIADO|ALLY ORDER|ORDINE ALLEATO
+FIJAR MIRA|LOCK AIM|BLOCCA MIRA
+RT (EN LA BASE)|RT (AT THE BASE)|RT (ALLA BASE)
+PAUSA|PAUSE|PAUSA
+CAMINAR|WALK|CAMMINA
+USAR MÓDULO|USE MODULE|USA MODULO
+REPARAR/LIMPIAR|REPAIR/CLEAN|RIPARA/PULISCI
+MANTENER A|HOLD A|TIENI A
+FICHA DEL MÓDULO|MODULE CARD|SCHEDA MODULO
+Y (ENTRA/SALE)|Y (ENTER/EXIT)|Y (ENTRA/ESCI)
+TIPO A CONSTRUIR|WHAT TO BUILD|COSA COSTRUIRE
+CONDUCIR|DRIVE|GUIDA
+Y (DESPEGAR/ATERRIZAR)|Y (TAKE OFF/LAND)|Y (DECOLLA/ATTERRA)
+A (VOLANDO)|A (FLYING)|A (IN VOLO)
+FLECHAS|ARROWS|FRECCE
+SHIFT DER.|RIGHT SHIFT|SHIFT DES.
+SHIFT D|R SHIFT|SHIFT D
+PÁGINA|PAGE|PAGINA
+OTRO DESTINO|ANOTHER DESTINATION|ALTRO LUOGO
+SALIR AL MENÚ|EXIT TO MENU|TORNA AL MENU
+¿SALIR AL MENÚ?|EXIT TO MENU?|TORNARE AL MENU?
+SE AUTOGUARDA LA PARTIDA.|THE GAME IS SAVED AUTOMATICALLY.|LA PARTITA SI SALVA DA SOLA.
+EL PROGRESO DEL DESTINO|YOUR PROGRESS HERE|IL PROGRESSO QUI
+YA QUEDÓ GUARDADO.|IS ALREADY SAVED.|È GIÀ SALVATO.
+SEGUÍ SOBREVIVIENDO|KEEP SURVIVING|CONTINUA A SOPRAVVIVERE
+¡NUEVO RÉCORD!|NEW RECORD!|NUOVO RECORD!
+SEGUIR (MODO LIBRE)|GO ON (FREE MODE)|CONTINUA (LIBERA)
+REINTENTAR|TRY AGAIN|RIPROVA
+MENÚ PRINCIPAL|MAIN MENU|MENU PRINCIPALE
+PARTIDA CARGADA|GAME LOADED|PARTITA CARICATA
+SALTAR|SKIP|SALTA
+EXPLORÁ MARTE, DEFENDÉ LA|EXPLORE MARS, DEFEND THE|ESPLORA MARTE, DIFENDI LA
+BASE Y DIRIGÍ A TU ALIADO.|BASE AND LEAD YOUR ALLY.|BASE E GUIDA L'ALLEATO.
+VENTANAS TÁCTICAS ENTRE|TACTICAL BREAKS BETWEEN|PAUSE TATTICHE TRA
+OLEADAS Y EVENTOS.|WAVES AND EVENTS.|ONDATE ED EVENTI.
+RITMO FRENÉTICO, COMBOS|FRANTIC PACE, CHAINED|RITMO FRENETICO, COMBO
+EN CADENA, DASH CON|COMBOS, INVINCIBLE DASH|A CATENA, SCATTO CON
+INVENCIBILIDAD Y CAÍDAS|AND CONSTANT|INVINCIBILITÀ E TANTI
+CONSTANTES DE SÍMBOLOS.|POWER-UP DROPS.|SIMBOLI CHE CADONO.
+TOCÁ PARA SALTAR|TAP TO SKIP|TOCCA PER SALTARE
+PANT. COMPLETA VERTICAL|PORTRAIT FULL SCREEN|SCHERMO INTERO VERT.
+LA TRIPULACIÓN LLEGA A MARTE|THE CREW ARRIVES ON MARS|L'EQUIPAGGIO ARRIVA SU MARTE
+Y LEVANTA LA BASE ARCADIA|AND BUILDS ARCADIA BASE|E COSTRUISCE LA BASE ARCADIA
+PERO NO ESTÁN SOLOS...|BUT THEY ARE NOT ALONE...|MA NON SONO SOLI...
+¡DEFENDÉ LA BASE!|DEFEND THE BASE!|DIFENDI LA BASE!
+`;
 // Se ejecuta dentro del marco, antes de que arranque el juego: lo conecta con la base sin tocar su código
 function puenteArcade(){
   const base=parent.__arcade,E=MJ.Escenas,A=MJ.Audio;
@@ -6660,6 +7347,19 @@ function puenteArcade(){
   // los botones táctiles sólo aparecen en celulares y tabletas, nunca en la computadora (aunque tenga pantalla táctil)
   const tactil=MJ.Pantalla.setTactil;MJ.Pantalla.setTactil=m=>tactil(matchMedia('(pointer:coarse)').matches?m:'no');
   MJ.Pantalla.pedirVertical=()=>{}; // la base se juega apaisada
+  // idioma: se traduce justo antes de medir, cortar en renglones o dibujar un texto
+  MJ.traducir=x=>x;
+  if(base.idioma){
+    const F=MJ.Fuente,{texto,ancho,envolver}=F,dic=new Map(base.textos.trim().split('\n').map(l=>{const p=l.split('|');return[p[0],p[base.idioma]]})),hechos=new Map();
+    const frases=[...dic.keys()].sort((a,b)=>b.length-a.length).map(k=>(/^[\p{L}\d]/u.test(k)?'(?<![\\p{L}\\d])':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(/\p{L}$/u.test(k)?'(?!\\p{L})':'')),re=new RegExp(frases.join('|'),'gu');
+    // la letra del juego no tiene las vocales con acento grave del italiano: se escriben con apóstrofo, como en mayúsculas
+    const grave={'À':"A'",'È':"E'",'É':"E'",'Ì':"I'",'Ò':"O'",'Ù':"U'"};
+    MJ.traducir=x=>{x=String(x).toUpperCase();let y=hechos.get(x);if(y!=null)return y;
+      y=(dic.get(x)??x.replace(re,k=>dic.get(k))).replace(/[ÀÈÉÌÒÙ]/g,c=>grave[c]);
+      if(hechos.size>3000)hechos.clear();hechos.set(x,y);hechos.set(y,y);return y};
+    F.texto=(c,x,...r)=>texto(c,MJ.traducir(x),...r);F.ancho=(x,...r)=>ancho(MJ.traducir(x),...r);
+    F.envolver=(x,n)=>{const l=envolver(MJ.traducir(x),n);for(const q of l)hechos.set(q,q);return l};
+  }
   window.guardarAlSalir=()=>{const a=MJ.App;if(a.J&&!a.J.fin&&a.modo.serializar)MJ.Guardado.guardar('auto',a.modo.serializar(a.J))};
 }
 // Animación de inicio del juego (13 s). También se ejecuta dentro del marco y va antes del menú; cualquier botón la saltea.
@@ -6723,7 +7423,7 @@ function introArcade(){
     x.fillStyle=i<l*.3?P.blanco:i<l*.6?P.amarillo:P.naranja;x.fillRect(Math.round(cx+Math.cos(ang)*i*1.5+o-q/2),Math.round(cy+Math.sin(ang)*i*1.5-q/2),q,q)}}
   const negro=(x,a=0,h=H)=>{x.fillStyle=P.negro;x.fillRect(0,a,W,h)};
   /** Bandas de cine con el texto que se va escribiendo. */
-  function cine(x,s,texto){negro(x,0,BARRA);negro(x,H-BARRA-6,BARRA+6);
+  function cine(x,s,texto){texto=MJ.traducir(texto);negro(x,0,BARRA);negro(x,H-BARRA-6,BARRA+6);
     F.texto(x,texto.slice(0,Math.max(0,Math.floor((s-.35)*26))),(W-F.ancho(texto))/2,H-BARRA+2,{color:P.ambar});
     F.texto(x,matchMedia('(pointer:coarse)').matches&&I.estado.dispositivo!=='mando'?'TOCÁ PARA SALTAR':I.etiqueta('ok')+': SALTAR',W-8,9,{alin:'der',color:P.grisO})}
   /** Persiana que cierra una escena y abre la siguiente. */
@@ -6760,7 +7460,7 @@ function introArcade(){
   function titulo(x,s){
     if(D.fondo)x.drawImage(D.fondo,0,0);else negro(x);
     [...'ARCADIA'].forEach((l,i)=>{const k=tramo(s,LETRA+i*CADA-.16,LETRA+i*CADA);if(k<=0)return;const e=Math.round(U.lerp(12,3,k)),cx=14+i*18+7.5,cy=22+10.5;F.texto(x,l,cx-e*2.5,cy-e*3.5,{esc:e,color:k<1?P.amarillo:P.naranja})});
-    F.texto(x,'MISIÓN HÁBITAT MARTE'.slice(0,Math.max(0,Math.floor((s-1.3)*36))),15,48,{color:P.ambar});
+    F.texto(x,MJ.traducir('MISIÓN HÁBITAT MARTE').slice(0,Math.max(0,Math.floor((s-1.3)*36))),15,48,{color:P.ambar});
     const b=1-tramo(s,0,.45);if(b>0){x.fillStyle='rgba(242,240,230,'+b.toFixed(2)+')';x.fillRect(0,0,W,H)}}
 
   // sonidos: [instante, qué hacer]
@@ -7604,7 +8304,7 @@ function sumarTripulante(silencio,desdeNave){
 function revisarNaveTripulacion(h){
   if(S.over)return;const libres=beds()-S.crew;
   if(S.naveCrewH!=null){S.naveCrewH-=h;if(S.naveCrewH<=0){S.naveCrewH=null;if(beds()-S.crew>=2){S.crew+=2;startRocket(2);Sonido.efecto('ok');
-      toast('Aterrizó la nave de tripulación: llegan 2 astronautas nuevos ('+S.crew+' en la base).','good');checkMissions()}}return}
+      toast('Aterrizó la nave de tripulación: llegan 2 astronautas nuevos ('+(S.crew+1)+' en la base).','good');checkMissions()}}return}
   if(libres>=2&&S.crew<12){if(active('comms')){S.naveCrewH=4;toast('La Tierra vio camas libres: una nave con 2 astronautas aterriza en unas horas.','good')}
     else if(!S.avisoCommsCrew){S.avisoCommsCrew=true;toast('Hay camas libres, pero sin antena de Comunicaciones la Tierra no puede mandar astronautas.','bad')}}
 }
@@ -7729,10 +8429,10 @@ function subirACinta(P){const ci=P.cintaDe;if(!ci||!ci.g)return;ci.g.updateMatri
 function terminarActividad(P){const A=ACTIVIDADES[P.actividad];S.hecho=S.hecho||{};S.hecho[P.actividad]=true;if(A){A.ef();if(A.msg)toast(A.msg,'good')}if(P.enCinta){P.enCinta=false;P.g.position.y=sueloDe(P)}P.actividad=null;P.cintaDe=null;checkMissions();if(modoCadete!=='auto'&&P.id==='cadete')P.estado='manual'}
 // dormir en la cama: pasa el tiempo hasta la mañana del sol siguiente
 function dormirHastaManana(){
-  const C=cadete(),ov=$('#suenoOv');ov.hidden=false;ov.classList.add('ver');const sol0=S.sol,prev=speed;setSpeed(0);
-  setTimeout(()=>{let n=0;while((S.sol===sol0||S.hour<7)&&n<200&&!S.over){step(.25);n++}
+  const C=cadete(),ov=$('#suenoOv');ov.hidden=false;ov.classList.add('ver');const sol0=S.sol,madrugada=S.hour<7,horas=Math.max(1,Math.round((madrugada?7:31)-S.hour)),prev=speed;setSpeed(0);
+  setTimeout(()=>{let n=0;while((!madrugada&&S.sol===sol0||S.hour<7)&&n<200&&!S.over){step(.25);n++}
     S.health=Math.min(100,S.health+5);S.sanity=Math.min(100,S.sanity+6);S.bienestar=Math.min(100,S.bienestar+5);S.hecho=S.hecho||{};S.hecho.dormir=true;
-    ov.classList.remove('ver');setTimeout(()=>ov.hidden=true,700);setSpeed(prev||1);toast('Dormiste 8 horas: empieza el sol '+S.sol+'. +5 salud, +6 cordura.','good');checkMissions();renderStats()},1300);
+    ov.classList.remove('ver');setTimeout(()=>ov.hidden=true,700);setSpeed(prev||1);toast(L3(['Dormiste ','You slept ','Hai dormito '])+horas+L3([horas===1?' hora':' horas',horas===1?' hour':' hours',horas===1?' ora':' ore'])+L3([': son las 7 del sol ',': it is 7:00 on sol ',': sono le 7 del sol '])+S.sol+L3(['. +5 salud, +6 cordura.','. +5 health, +6 sanity.','. +5 salute, +6 mente.']),'good');checkMissions();renderStats()},1300);
 }
 /* ---------- Rover de exploración (tipo Spirit/Opportunity): descubre el hielo alrededor de la base ---------- */
 let roverObj=null;
@@ -7902,7 +8602,7 @@ function ponerClima(on){S.climaOn=on;
   else{S.climaHoras=18+rnd()*24;programarTormenta();toast('Clima activado: vuelven las ventiscas, los tornados y las tormentas solares.','')}
   pintarClimaBtn();renderStats();renderInfo()}
 Ajustes.alCambiar(()=>{construirStats();renderStats();renderCats();if(panelTipo)renderPanelDer();if(misionVisible)renderMision();renderInfo();if(!$('#pausa').hidden)renderPausa();aplicarCalidad();pintarIconosHud()});
-window.__hab={rebuildConnectors:()=>rebuildConnectors(),get scene(){return scene},get camera(){return camera},get renderer(){return renderer},feedDe:m=>feedDe(m),ver:m=>{sel=m;showEnergy=false;renderInfo()},pasoTut:k=>{tutorial={k,alTerminar:null,prev:1};$('#tutorial').hidden=false;pasoTutorial()},get ESC(){return ESC},get PUERTAS(){return PUERTAS},manejarRover,hacerActividad,get modoRover(){return modoRover},cambiarModalidad,moverCadete,get PJ(){return PJ},setModoCadete,get modoCadete(){return modoCadete},get notifs(){return notifs},abrirNotifs,cerrarNotifs,get tuneles(){return tuneles},get S(){return S},get tutorial(){return tutorial},sigTutorial,finTutorial,abrirMinijuego,get MJ(){return MJ},verDentroGranja,salirGranja,dañosTormenta,camS,saltarIntro,get guia(){return guia},abrirPausa,construirConRobots,startRocket:b=>startRocket(b),Radio,abrirCompu:()=>abrirCompu(),pcIr:(a,b)=>pcIr(a,b),pcTeclear:k=>pcTeclear(k),abrirTelescopio:()=>abrirTelescopio(),interactuarCadete:()=>interactuarCadete(),iniciarHack:()=>iniciarHack(),golpearCadete:n=>golpearCadete(n),get robotsHack(){return robotsHack},cerrarPuertasSala:on=>cerrarPuertasSala(on),finHack:()=>finHack(),abrirExpedicion:()=>abrirExpedicion(),get juegoNaves(){return juegoNaves},irYJugar:(...a)=>irYJugar(...a),llamarTripulacion:(...a)=>llamarTripulacion(...a),addMod:(...a)=>{const m=addMod(...a);rebuildConnectors();return m},cellToClient:(x,y)=>{const[wx,wz]=cellToWorld(x,y);const v=new THREE.Vector3(wx,0,wz).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
+window.__hab={rebuildConnectors:()=>rebuildConnectors(),get scene(){return scene},get camera(){return camera},get renderer(){return renderer},feedDe:m=>feedDe(m),ver:m=>{sel=m;showEnergy=false;renderInfo()},pasoTut:k=>{tutorial={k,alTerminar:null,prev:1};$('#tutorial').hidden=false;pasoTutorial()},get ESC(){return ESC},get PUERTAS(){return PUERTAS},manejarRover,hacerActividad,get modoRover(){return modoRover},cambiarModalidad,moverCadete,get PJ(){return PJ},setModoCadete,get modoCadete(){return modoCadete},get notifs(){return notifs},abrirNotifs,cerrarNotifs,get tuneles(){return tuneles},get S(){return S},get tutorial(){return tutorial},sigTutorial,finTutorial,abrirMinijuego,get MJ(){return MJ},verDentroGranja,salirGranja,dañosTormenta,camS,saltarIntro,get guia(){return guia},abrirPausa,construirConRobots,startRocket:b=>startRocket(b),Radio,abrirCompu:()=>abrirCompu(),pcIr:(a,b)=>pcIr(a,b),pcTeclear:k=>pcTeclear(k),abrirTelescopio:()=>abrirTelescopio(),interactuarCadete:()=>interactuarCadete(),iniciarHack:()=>iniciarHack(),golpearCadete:n=>golpearCadete(n),get robotsHack(){return robotsHack},cerrarPuertasSala:on=>cerrarPuertasSala(on),finHack:()=>finHack(),abrirExpedicion:()=>abrirExpedicion(),sumarTripulante,descubrirHielo,dormirHastaManana,get hangar(){return hangarObj},DEF,get juegoNaves(){return juegoNaves},irYJugar:(...a)=>irYJugar(...a),llamarTripulacion:(...a)=>llamarTripulacion(...a),addMod:(...a)=>{const m=addMod(...a);rebuildConnectors();return m},cellToClient:(x,y)=>{const[wx,wz]=cellToWorld(x,y);const v=new THREE.Vector3(wx,0,wz).project(camera);return[(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]}};
 requestAnimationFrame(loop);
 }
 </script>
@@ -8408,7 +9108,7 @@ function accion(a){
   if(a==='jugar')ir('jugar');else if(a==='superv')ir('superv');else if(a==='explorar')abrirExplorar();
   else if(a==='comojugar')abrirComoJugar();
   else if(a==='cargar')ir('cargar');else if(a==='opciones')Opciones.abrir();else if(a==='creditos')ir('creditos');
-  else if(a.startsWith('slot')){const d=Partidas.leer(+a.slice(4));if(d)iniciar({dificultad:d.dificultad,nombre:d.nombre||'',libre:!!d.libre,intro:false,guardada:d})}
+  else if(a.startsWith('slot')){const d=Partidas.leer(+a.slice(4));if(d)iniciar({dificultad:d.dificultad,nombre:d.nombre||'',libre:!!d.libre,intro:false,guardada:d,perfil:d.perfil||null})}
   else if(a==='salir'){window.close();setTimeout(()=>{$('#adios').hidden=false},150)}
 }
 // Transición limpia: fundido del menú → construcción del juego → fundido de entrada
@@ -9496,7 +10196,7 @@ function revisarPelota() {
   if (!ox || Math.hypot(ox.x - p.x, ox.z - p.z) > 5) return;
   p.hallada = true;
   let n = 0; try { const k = 'tronador-pelotas', s = new Set(JSON.parse(localStorage.getItem(k) || '[]')); s.add(cur.site.id); localStorage.setItem(k, JSON.stringify([...s])); n = s.size; } catch (_) {}
-  showMsg('Coleccionable oculto', '¡Encontraste una pelota de fútbol!', 'Estaba medio enterrada en el polvo rojo de ' + cur.site.name + '.' + (n ? ' Llevás ' + n + ' de ' + SITES.length + '.' : ''), 7);
+  showMsg('Coleccionable oculto', '¡Encontraste una pelota de fútbol!', 'Estaba medio enterrada en el polvo rojo de ' + cur.site.name + '.' + (n ? ' Pelotas encontradas: ' + n + '/' + SITES.length + '.' : ''), 7);
 }
 
 /* Partículas de polvo reutilizables (aterrizaje y viento de los rotores) */
@@ -9721,7 +10421,7 @@ function updateDeploy(dt) {
   const d = cur.dep, h = cur.heli, o = h.obj, st = cur.st;
   d.T += dt; const T = d.T;
   let si = 0; DEP_STEPS.forEach((s, i) => { if (T >= s[0]) si = i; });
-  if (si !== d.step) { d.step = si; showMsg(`Despliegue de Ingenuity · paso ${si + 1} de ${DEP_STEPS.length}`, DEP_STEPS[si][1], DEP_STEPS[si][2], 0); }
+  if (si !== d.step) { d.step = si; showMsg(`Despliegue de Ingenuity · paso ${si + 1}/${DEP_STEPS.length}`, DEP_STEPS[si][1], DEP_STEPS[si][2], 0); }
   if (h.attached) {
     const u = smooth(1.5, 4.0, T);
     o.g.position.set(mix(STOW.x, 0, u), mix(STOW.y, 0.13, u), STOW.z);
@@ -9740,7 +10440,7 @@ function updateDeploy(dt) {
   d.thr = T >= 6 && Math.hypot(st.x - d.x0, st.z - d.z0) < 6 ? 0.55 : 0;
   if (T >= DEP_END && h.deployed) {
     cur.dep = null; cur.ctrl = 'heli'; h.camPos = null;
-    const up = isTouch ? 'Mantené ⤒' : 'Mantené R o Espacio';
+    const up = isTouch ? 'Mantené apretado ⤒' : 'Mantené R o Espacio';
     showMsg('Ingenuity · listo para volar', 'Tu turno de pilotear',
       `${up} para encender los rotores y despegar. Volá hasta un objetivo, subí a más de ${AIR_MIN} m y sacá una foto aérea. Cada vuelo dura como mucho unos ${HELI_FLIGHT} s, como el más largo del Ingenuity real.` +
       (cur.site.id !== 'jezero' ? ' Ingenuity sólo voló en Jezero: acá el vuelo es una simulación de cómo ayudaría un helicóptero.' : ''), 14);
@@ -9822,7 +10522,7 @@ function updateHeli(dt) {
       else if (grad(h.x, h.z) > FLAT_MAX && h.batt > 0) warn('Terreno inclinado: Ingenuity necesita un lugar plano para aterrizar');
       else {
         h.airborne = false; h.vf = 0; h.vy = 0;
-        if (h.flightT > 2) showMsg(`Vuelo n.º ${h.flights} terminado`, `${Math.round(h.flightT)} s en el aire`,
+        if (h.flightT > 2) showMsg(`Vuelo terminado · n.º ${h.flights}`, `${Math.round(h.flightT)} s en el aire`,
           'El panel solar recarga la batería mientras Ingenuity está en el suelo. En Marte lleva horas de sol; acá está acelerado.', 6);
       }
     }
@@ -9943,7 +10643,7 @@ function updateModeUi() {
   $('#help').innerHTML = conMando ? (heli ? HELP_HELI_M : HELP_ROVER_M) : (heli ? HELP_HELI : HELP_ROVER);
   const bh = $('#btn-heli');
   bh.innerHTML = (!h.deployed ? 'Desplegar Ingenuity ' : heli ? 'Volver al rover ' : 'Pilotar Ingenuity ') + bi('heli');
-  $('#btn-replay').innerHTML = 'Repetir aterrizaje ' + bi('aterrizaje');
+  $('#btn-replay').innerHTML = 'Repetir aterrizaje ' + (heli && !conMando ? '' : bi('aterrizaje'));
   $('#btn-analyze').innerHTML = (heli ? 'Foto aérea ' : 'Analizar ') + bi('analizar');
   bh.disabled = cur.ctrl === 'deploy';
   const camView = heli && h.camMode !== 'chase';
@@ -10016,7 +10716,7 @@ function updateHud(dt) {
     p.li.querySelector('.pa').hidden = !p.aerialDone;
   });
   const np = cur.site.pois.length;
-  $('#poi-count').textContent = aer ? `${done}/${np} · aéreas ${aer}/${np}` : `${done}/${np}`;
+  $('#poi-count').textContent = aer ? `${done}/${np} · fotos aéreas ${aer}/${np}` : `${done}/${np}`;
   const pr = $('#prompt'), ba = $('#btn-analyze');
   cur.near = null; cur.nearAir = null; pr.hidden = true;
   if (cur.analyzing || cur.ctrl === 'deploy') { /* nada */ }
@@ -10075,7 +10775,7 @@ async function fotoNasa(categoria, cam) {
   const lista = await fotoCache.get(clave);
   return lista.length ? lista[Math.floor(Math.random() * lista.length)] : null;
 }
-function fechaEs(s) { try { return new Date(s).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (_) { return ''; } }
+function fechaEs(s) { try { return new Date(s).toLocaleDateString({ en: 'en-GB', it: 'it-IT' }[Ajustes.get('idioma')] || 'es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (_) { return ''; } }
 // arma la foto oficial al final del recuadro (siempre con la fuente al final)
 function mostrarFotoNasa(promesa, info) {
   const fig = $('#m-nasa'), img = $('#m-nasa-img');
@@ -10508,7 +11208,7 @@ function usarMando(on) { if (conMando === on) return; conMando = on; pintarIcono
 const GUIA_ROVER = [
   ['Avanzar / retroceder', 'W · S', 'Stick izq. ↕ · RT / LT'], ['Girar', 'A · D', 'Stick izq. ↔'], ['Mirar alrededor', 'Arrastrar', 'Stick der.'],
   ['Analizar objetivo', 'E', 'A'], ['Cambiar cámara', 'C', 'X'], ['Desplegar / pilotar Ingenuity', 'I · V', 'Y'],
-  ['Subir / bajar (dron)', 'R · F', 'RT / LT'], ['Repetir aterrizaje', '—', 'Back'], ['Pausa', 'P · Esc', 'Start'],
+  ['Subir / bajar (dron)', 'R · F', 'RT / LT'], ['Repetir aterrizaje', 'R', 'Back'], ['Pausa', 'P · Esc', 'Start'],
 ];
 let guia = null;
 function guiaAbierta() { return !!(guia && guia.abierta); }
@@ -10586,6 +11286,7 @@ window.addEventListener('keydown', (e) => {
   if ((e.code === 'KeyP' || e.code === 'Escape') && !(cur && cur.edl) && $('#modal').hidden) { abrirPausa(); e.preventDefault(); return; }
   if (cur && cur.edl) { if (e.code === 'Escape' || e.code === 'Space') { endEDL(); e.preventDefault(); } return; }
   if (!$('#modal').hidden) { if (e.code === 'Escape' || e.code === 'KeyE') { closeModal(); e.preventDefault(); } return; }
+  if (e.code === 'KeyR' && cur && cur.ctrl === 'rover') { if (!e.repeat) startEDL(); e.preventDefault(); return; }   // con el dron, R es subir
   if (KEYMAP[e.code]) { input[KEYMAP[e.code]] = true; e.preventDefault(); }
   else if (e.code === 'KeyE') act();
   else if (e.code === 'KeyI' || e.code === 'KeyV') heliToggle();
@@ -12316,7 +13017,7 @@ MJ.Mapa = (function () {
   const BLANDO = new Uint8Array(NT); BLANDO[T.DUNA] = 1; BLANDO[T.DUNAN] = 1;   // arena suelta: frena al rover
   const VAR = 4;
 
-  let tiles = null, chunks = [], atlas = null, semilla = 1, tema = 'oleadas', pois = [], inicio = null;
+  let tiles = null, chunks = [], atlas = null, semilla = 1, tema = 'oleadas', pois = [], inicio = null, zonas = null, principal = 0;   // zonas: a qué región transitable pertenece cada tile
   const PX = MAPA * TILE, CENTRO = PX / 2;
   let extraSolido = null;   // gancho: los módulos de Supervivencia también bloquean el paso
 
@@ -12500,7 +13201,46 @@ MJ.Mapa = (function () {
       circulo(inicio.tx, inicio.ty, 3.2, (x, y) => { if (SOLIDO[get(x, y)]) set(x, y, T.REGOLITO); });
       inicio.x = inicio.tx * TILE + 8; inicio.y = inicio.ty * TILE + 8;
     }
+    conectar([inicio || { tx: MAPA >> 1, ty: MAPA >> 1 }, ...pois]);
     renderizarChunks();
+  }
+
+  /* ---------- Conexión: a todo lo importante se tiene que poder llegar caminando ---------- */
+  /** Marca con 'n' en 'zonas' los tiles a los que se llega desde (tx,ty); devuelve cuántos son. */
+  function inundar(tx, ty, n) {
+    const pila = [ty * MAPA + tx]; let c = 0;
+    while (pila.length) {
+      const i = pila.pop(); if (zonas[i] || SOLIDO[tiles[i]]) continue;
+      zonas[i] = n; c++; pila.push(i - 1, i + 1, i - MAPA, i + MAPA);   // el borde del mapa es roca: nunca se sale
+    }
+    return c;
+  }
+  /** Busca la zona transitable más grande y abre un paso hasta ella desde cada punto que haya quedado aislado. */
+  function conectar(puntos) {
+    zonas = new Uint16Array(MAPA * MAPA); let mejor = 0, max = 0, n = 0;
+    for (let y = 0; y < MAPA; y++) for (let x = 0; x < MAPA; x++) if (!zonas[y * MAPA + x]) { const c = inundar(x, y, n + 1); if (c) { n++; if (c > max) { max = c; mejor = n; } } }
+    for (const p of puntos) {
+      if (zonas[p.ty * MAPA + p.tx] === mejor) continue;
+      let q = null, md = Infinity;
+      for (let y = 0; y < MAPA; y++) for (let x = 0; x < MAPA; x++) if (zonas[y * MAPA + x] === mejor) { const d = Math.hypot(x - p.tx, y - p.ty); if (d < md) { md = d; q = { x, y }; } }
+      let x = p.tx, y = p.ty;
+      while (x !== q.x || y !== q.y) {
+        for (let b = 0; b < 2; b++) for (let a = 0; a < 2; a++) if (SOLIDO[get(x + a, y + b)] && x + a < MAPA - 2 && y + b < MAPA - 2) set(x + a, y + b, T.REGOLITO);
+        if (Math.abs(q.x - x) > Math.abs(q.y - y)) x += Math.sign(q.x - x); else y += Math.sign(q.y - y);
+      }
+      zonas.fill(0); inundar(q.x, q.y, mejor);
+    }
+    principal = mejor;
+  }
+  const accesible = (x, y) => zonas[((y / TILE) | 0) * MAPA + ((x / TILE) | 0)] === principal;
+  /** ¿Se puede salir caminando de acá? (cuenta también los módulos construidos) */
+  function haySalida(x, y) {
+    const vistos = new Set(), pila = [[(x / TILE) | 0, (y / TILE) | 0]];
+    while (pila.length && vistos.size < 400) {
+      const [tx, ty] = pila.pop(), i = ty * MAPA + tx; if (vistos.has(i) || solidoTile(tx, ty)) continue;
+      vistos.add(i); pila.push([tx - 1, ty], [tx + 1, ty], [tx, ty - 1], [tx, ty + 1]);
+    }
+    return vistos.size >= 400;
   }
 
   function renderizarChunks() {
@@ -12555,14 +13295,20 @@ MJ.Mapa = (function () {
     for (let k = 0; k < 60; k++) {
       const a = r() * U.TAU, d = rmin + (rmax - rmin) * r(), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d;
       if (x < 48 || y < 48 || x > PX - 48 || y > PX - 48) continue;
-      if (!chocaCirculo(x, y, radio)) return { x, y, a };
+      if (accesible(x, y) && !chocaCirculo(x, y, radio)) return { x, y, a };
     }
-    return { x: cx + rmin, y: cy, a: 0 };
+    // sin suerte: el lugar libre que quede más cerca de la distancia pedida
+    const rm = (rmin + rmax) / 2; let mejor = { x: cx + rmin, y: cy, a: 0 }, md = Infinity;
+    for (let ty = 3; ty < MAPA - 3; ty++) for (let tx = 3; tx < MAPA - 3; tx++) {
+      const x = tx * TILE + 8, y = ty * TILE + 8, d = Math.abs(U.dist(x, y, cx, cy) - rm);
+      if (d < md && accesible(x, y) && !chocaCirculo(x, y, radio)) { md = d; mejor = { x, y, a: Math.atan2(y - cy, x - cx) }; }
+    }
+    return mejor;
   }
   const tipoEn = (x, y) => get((x / TILE) | 0, (y / TILE) | 0);
 
   return {
-    T, generar, dibujar, mover, chocaCirculo, solidoPx, solidoTile, visible, puntoLibre, tipoEn, PX, CENTRO,
+    T, generar, dibujar, mover, chocaCirculo, solidoPx, solidoTile, visible, puntoLibre, accesible, haySalida, tipoEn, PX, CENTRO,
     blando: (x, y) => BLANDO[tipoEn(x, y)] === 1,
     setExtraSolido(f) { extraSolido = f; },
     get pois() { return pois; }, get semilla() { return semilla; }, get inicio() { return inicio; }, get tema() { return tema; },
@@ -13053,6 +13799,7 @@ MJ.Juego = (function () {
       fin: null, vivos: 0, guardadoPend: false,
     };
 
+    Object.assign(J, METODOS);    // antes de reanudar: el evento guardado ya usa J.aviso
     if (g) {                      // reanudar desde guardado (ya validado)
       Object.assign(J, { oleada: g.oleada, puntos: g.puntos, nivel: g.nivel, xp: g.xp, xpTotal: g.xpTotal, recursos: g.recursos, tiempo: g.tiempo });
       J.combo.mult = 1; J.combo.max = g.comboMax;   // el combo en curso no se reanuda (ventana de segundos)
@@ -13061,7 +13808,8 @@ MJ.Juego = (function () {
       for (const [id, a] of Object.entries(g.armas)) J.jugador.armas[id] = { carg: a.carg, res: a.res === 'inf' ? Infinity : a.res, cadT: 0, recT: 0 };
       J.jugador.armaIdx = Math.max(0, MJ.ARMAS.findIndex((a) => a.id === g.armaActiva));
       Object.assign(J.efectos, g.efectos);
-      Object.assign(J.aliado, { x: g.aliado.x, y: g.aliado.y, hp: Math.max(30, g.aliado.hp), orden: g.aliado.orden });
+      J.aliado.hpMax += 30 * g.base.refuerzo;       // cada refuerzo comprado suma 30 de vida
+      Object.assign(J.aliado, { x: g.aliado.x, y: g.aliado.y, hp: U.clamp(g.aliado.hp, 30, J.aliado.hpMax), orden: g.aliado.orden });
       Object.assign(J.base, { hp: g.base.hp, hpMax: g.base.hpMax, torretas: g.base.torretas, perimetro: g.base.perimetro, refuerzo: g.base.refuerzo });
       for (let i = 0; i < 144; i++) J.explorado[i] = g.explorado[i] === '1' ? 1 : 0;
       g.pois.forEach((p) => J.pois.add(p));
@@ -13069,7 +13817,6 @@ MJ.Juego = (function () {
       J.fase = 'preparacion'; J.faseT = 5;       // una oleada en curso se reinicia completa (normalización segura)
       if (g.evento) iniciarEvento(J, g.evento);
     }
-    Object.assign(J, METODOS);
     J.banner = { txt: 'OLEADA ' + J.oleada, sub: perfil.nombre, t: 2.4 };
     A.musica('normal');
     return J;
@@ -13081,6 +13828,7 @@ MJ.Juego = (function () {
 
     generarEnemigo(tipo, x, y, esJefe, jefeDef) {
       const e = this.enemigos.tomar(), def = esJefe ? jefeDef : MJ.ENEMIGOS[tipo];
+      if (!M.accesible(x, y)) { const p = M.puntoLibre(U.azar, x, y, 0, 40, def.radio); x = p.x; y = p.y; }   // nunca dentro de una roca ni encerrado
       const escala = 1 + (this.oleada - 1) * 0.07 + (this.perfil.tramo ? Math.floor((this.oleada - 1) / this.perfil.tramo) * 0.12 : 0);
       Object.assign(e, {
         id: idSec++, tipo, def, esJefe: !!esJefe, jefeId: esJefe ? jefeDef.id : null, x, y, ang: Math.atan2(this.base.y - y, this.base.x - x),
@@ -13298,7 +14046,7 @@ MJ.Juego = (function () {
     // fuera de cámara y transitable
     const cx = J.cam.x + C.W / 2, cy = J.cam.y + C.H / 2;
     if (U.dist(x, y, cx, cy) < 190) { x = U.clamp(x + Math.cos(ang) * 160, 60, M.PX - 60); y = U.clamp(y + Math.sin(ang) * 160, 60, M.PX - 60); }
-    if (M.chocaCirculo(x, y, 10)) { const p = M.puntoLibre(U.azar, x, y, 0, 60, 10); x = p.x; y = p.y; }
+    if (M.chocaCirculo(x, y, 10) || !M.accesible(x, y)) { const p = M.puntoLibre(U.azar, x, y, 0, 60, 10); x = p.x; y = p.y; }
     const grupo = tipo === 'enjambre' ? 3 + ((U.azar() * 3) | 0) : 1;
     for (let i = 0; i < grupo && J.presupuesto > 0; i++) { J.generarEnemigo(tipo, x + (U.azar() - 0.5) * 18, y + (U.azar() - 0.5) * 18); J.presupuesto -= costo; }
   }
@@ -13337,7 +14085,8 @@ MJ.Juego = (function () {
     J.spawnT -= dt;
     const max = Math.round(J.perfil.maxVivos * (J.bajoConsumo ? 0.7 : 1));
     if (J.spawnT <= 0 && J.presupuesto > 0 && J.vivos < max) { generarDesdeSector(J); J.spawnT = J.spawnIntervalo * (0.7 + U.azar() * 0.6); }
-    if (J.presupuesto <= 0 && J.vivos === 0) finOleada(J);
+    // J.vivos se contó al principio del paso: se mira la lista por si el último grupo acaba de aparecer
+    if (J.presupuesto <= 0 && J.vivos === 0 && !J.enemigos.items.some((e) => e.activo)) finOleada(J);
   }
 
   /* ======================= EXPLORACIÓN ======================= */
@@ -13786,11 +14535,12 @@ MJ.Superv = (function () {
            ['panel', c - 8, c - 6], ['panel', c - 5, c - 6], ['bateria', c + 5, c + 4], ['krusty', c + 7, c - 8]]
         : [['control', c - 1, c - 1], ['dormitorio', c - 1, c - 3], ['moxie', c + 1, c - 1], ['panel', c - 8, c - 6], ['panel', c - 5, c - 6], ['bateria', c + 5, c + 4]];
       for (const [t, x, y] of ini) agregar(S, t, x, y, true);
-    } else for (const m of g.modulos) { const n = agregar(S, m.tipo, m.tx, m.ty, true); Object.assign(n, { on: m.on, averia: m.averia, sucio: m.sucio, regolito: m.regolito }); }
+    } else for (const m of g.modulos) { const n = agregar(S, m.tipo, m.tx, m.ty, true); Object.assign(n, { on: m.on, averia: m.averia, sucio: m.sucio, regolito: m.regolito, obra: m.obra }); }
     void ahora;
     M.setExtraSolido((tx, ty) => S.ocup[ty * C.MAPA + tx] > 0);
+    S.solAnterior = sol(S);                      // al reanudar, los soles ya jugados no vuelven a sumar puntos
     if (g) { S.jugador.x = g.jugador.x; S.jugador.y = g.jugador.y; }
-    if (M.chocaCirculo(S.jugador.x, S.jugador.y, 5)) { const p = M.puntoLibre(U.azar, M.CENTRO, M.CENTRO, 40, 80, 6); S.jugador.x = p.x; S.jugador.y = p.y; }
+    if (M.chocaCirculo(S.jugador.x, S.jugador.y, 5)) llevarALaBase(S);
     for (let i = 0; i < 3; i++) S.tripu.push({ x: M.CENTRO, y: M.CENTRO, dest: null, ang: 0, espera: i });
     iniciarMision(S);
     S.banner = { txt: 'SOL ' + sol(S), sub: (S.libre ? 'MODO LIBRE' : 'SOBREVIVÍ ' + cfg.objetivo + ' SOLES') + ' · ' + cfg.nombre, t: 2.6 };
@@ -13977,6 +14727,15 @@ MJ.Superv = (function () {
     }
     return mejor;
   }
+  /** Deja al jugador al lado de un módulo habitable, en un lugar libre desde donde se pueda salir caminando. */
+  function llevarALaBase(S) {
+    const j = S.jugador;
+    for (let d = 20; d < 140; d += 4) for (let k = 0; k < 24; k++) {
+      const a = Math.PI / 2 + k * U.TAU / 24, x = M.CENTRO + Math.cos(a) * d, y = M.CENTRO + Math.sin(a) * d;
+      if (!M.chocaCirculo(x, y, 6) && hab(S).some((m) => U.dist(x, y, m.x, m.y) < 34) && M.haySalida(x, y)) { j.x = x; j.y = y; return; }
+    }
+    const p = M.puntoLibre(U.azar, M.CENTRO, M.CENTRO, 40, 140, 6); j.x = p.x; j.y = p.y;
+  }
   const necesitaMant = (m) => m.averia || (m.tipo === 'panel' && m.sucio > 0.25);
 
   function jugador(S, dt, tms) {
@@ -13987,7 +14746,7 @@ MJ.Superv = (function () {
     // traje: se recarga cerca de un módulo habitable (esclusa); afuera se consume (70 s; x2 en tormenta)
     const cercaHab = hab(S).some((m) => U.dist(j.x, j.y, m.x, m.y) < 34);
     j.traje = cercaHab ? Math.min(100, j.traje + 40 * dt) : j.traje - (100 / 70) * dt * (tormenta ? 2 : 1);
-    if (j.traje <= 0) { j.traje = 100; j.x = M.CENTRO; j.y = M.CENTRO + 30; S.rec.salud = Math.max(0, S.rec.salud - 8); aviso(S, 'TRAJE SIN O2: RESCATE DE EMERGENCIA (-8 SALUD)'); A.efecto('daño'); }
+    if (j.traje <= 0) { j.traje = 100; llevarALaBase(S); S.rec.salud = Math.max(0, S.rec.salud - 8); aviso(S, 'TRAJE SIN O2: RESCATE DE EMERGENCIA (-8 SALUD)'); A.efecto('daño'); }
     // radiación junto al KRUSTY
     for (const m of S.modulos) if (m.tipo === 'krusty' && U.dist(j.x, j.y, m.x, m.y) < 44) { S.rec.dosis += 0.4 * dt; if (!S.krustyAviso || S.tiempoReal - S.krustyAviso > 4) { S.krustyAviso = S.tiempoReal; aviso(S, '¡CAMPO DE RADIACIÓN DEL KRUSTY!'); } }
     // suministros
@@ -14089,7 +14848,7 @@ MJ.Superv = (function () {
   function serializar(S) {
     return {
       modo: 'supervivencia', dificultad: S.dif, libre: S.libre, semilla: S.semilla, horas: S.horas, rec: { ...S.rec },
-      modulos: S.modulos.filter((m) => !m.obra).map((m) => ({ tipo: m.tipo, tx: m.tx, ty: m.ty, on: m.on, averia: m.averia, sucio: m.sucio, regolito: m.regolito })),
+      modulos: S.modulos.map((m) => ({ tipo: m.tipo, tx: m.tx, ty: m.ty, on: m.on, averia: m.averia, sucio: m.sucio, regolito: m.regolito, obra: m.obra })),
       jugador: { x: S.jugador.x, y: S.jugador.y }, clima: { ...S.clima }, mision: S.mision, hechas: S.hechas, puntos: S.puntos,
     };
   }
@@ -14097,8 +14856,8 @@ MJ.Superv = (function () {
     const num = (v, def, a = -Infinity, b = Infinity) => (typeof v === 'number' && isFinite(v) ? Math.min(b, Math.max(a, v)) : def);
     const r = d.rec || {}, c = d.clima || {};
     const modulos = (Array.isArray(d.modulos) ? d.modulos : []).filter((m) => m && D[m.tipo]).map((m) => ({
-      tipo: m.tipo, tx: Math.round(num(m.tx, 0, 2, 90)), ty: Math.round(num(m.ty, 0, 2, 90)), on: m.on !== false, averia: m.averia === true, sucio: num(m.sucio, 0, 0, 1), regolito: m.regolito === true }));
-    if (!modulos.some((m) => m.tipo === 'control')) modulos.unshift({ tipo: 'control', tx: 47, ty: 47, on: true, averia: false, sucio: 0, regolito: false });
+      tipo: m.tipo, tx: Math.round(num(m.tx, 0, 2, 90)), ty: Math.round(num(m.ty, 0, 2, 90)), on: m.on !== false, averia: m.averia === true, sucio: num(m.sucio, 0, 0, 1), regolito: m.regolito === true, obra: num(m.obra, 0, 0, 3) }));
+    if (!modulos.some((m) => m.tipo === 'control')) modulos.unshift({ tipo: 'control', tx: 47, ty: 47, on: true, averia: false, sucio: 0, regolito: false, obra: 0 });
     return {
       schemaVersion: MJ.CFG.VERSION_ESQUEMA, modo: 'supervivencia', fecha: num(d.fecha, Date.now()),
       dificultad: d.dificultad === 'comandante' ? 'comandante' : 'cadete', libre: d.libre === true, semilla: Math.round(num(d.semilla, 99, 1, 2 ** 31 - 1)),
@@ -14852,7 +15611,7 @@ MJ.Escenas = (function () {
         MJ.Render.panel(ctx, 10, y, C.W - 20, 36, s ? P.amarillo : P.grisO); reg(10, y, C.W - 20, 36, i);
         F.texto(ctx, (s ? '► ' : '') + (k === 'auto' ? 'AUTOGUARDADO' : 'RANURA ' + k), 16, y + 4, { color: s ? P.amarillo : P.blanco });
         if (r) { F.texto(ctx, r.fecha, C.W - 16, y + 4, { alin: 'der', color: P.grisO }); F.texto(ctx, r.l1, 16, y + 14, { color: P.gris }); F.texto(ctx, r.l2, 16, y + 24, { color: P.ambar }); }
-        else F.texto(ctx, '— VACÍA —', 16, y + 16, { color: P.grisO });
+        else F.texto(ctx, '- VACÍA -', 16, y + 16, { color: P.grisO });
       });
       pie(ctx, ET('ok') + (this.modo === 'guardar' ? ' GUARDAR' : ' CARGAR') + ' · ' + ET('borrar') + ' BORRAR · ' + ET('atras') + ' VOLVER');
     },
