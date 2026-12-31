@@ -47,4 +47,16 @@ async function abrirMenu(page) {
 // Botones del menú principal por su acción, que no cambia con el idioma.
 const opcion = (page, accion) => page.locator(`#sm-menu [data-a="${accion}"]`);
 
-module.exports = { test, expect, abrirMenu, opcion };
+// Entra a Explorar y salta el descenso y el aterrizaje. Los botones están en la página antes de que el modo termine
+// de cargar, y un clic en ese momento no hace nada: la lista de lugares indica que ya responden.
+async function aterrizarEnExplorar(page) {
+  await opcion(page, 'jugar').click();
+  await opcion(page, 'explorar').click();
+  await expect(page.locator('#site-list .site')).toHaveCount(5);
+  await page.locator('#btn-deploy').click();
+  await page.locator('[data-d="saltar"]').click();
+  await page.locator('#edl-skip').click();
+  await expect(page.locator('#explorar-app #hud')).toBeVisible();
+}
+
+module.exports = { test, expect, abrirMenu, opcion, aterrizarEnExplorar };

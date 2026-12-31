@@ -1,4 +1,4 @@
-const { test, expect, abrirMenu, opcion } = require('./base');
+const { test, expect, abrirMenu, opcion, aterrizarEnExplorar } = require('./base');
 
 const IDIOMAS = {
   es: { menu: ['Jugar', '¿Cómo jugar?', 'Cargar partida', 'Opciones', 'Créditos', 'Salir del juego'], modos: ['Supervivencia', 'Explorar', 'Volver'], titulo: 'Opciones' },
@@ -52,11 +52,42 @@ test('los textos del perfil se traducen al pasar por español y al recargar', as
   await expect(etiquetaTraje(page)).toHaveText(TRAJE.en);
 });
 
-test('los textos del perfil se traducen al pasar directo de inglés a italiano', async ({ page }) => {
-  // FALLA CONOCIDA del juego: Traductor busca la frase en español, pero el texto ya está en inglés, y queda así
-  // hasta recargar la página. Cuando se corrija, esta prueba avisará «Expected to fail»: borrar entonces test.fail().
-  test.fail();
+test('pasar directo de inglés a italiano da los mismos textos que recargar la página', async ({ page }) => {
+  // Todos los textos y etiquetas de la página, también los de pantallas que todavía no se abrieron.
+  const textos = () => page.evaluate(() => {
+    const lista = [], fuera = 'script, style, template, textarea';
+    const paso = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (paso.nextNode()) if (!paso.currentNode.parentElement.closest(fuera) && paso.currentNode.nodeValue.trim()) lista.push(paso.currentNode.nodeValue.trim());
+    for (const e of document.body.querySelectorAll('[title], [aria-label], [placeholder]'))
+      if (!e.closest(fuera)) for (const a of ['title', 'aria-label', 'placeholder']) if (e.hasAttribute(a)) lista.push(`${a}: ${e.getAttribute(a)}`);
+    return [...new Set(lista)].sort();
+  });
+  // Las opciones se vuelven a abrir para que las dos lecturas partan de la misma pantalla.
+  const leer = async () => {
+    await opcion(page, 'opciones').click();
+    await page.locator('#opVolver').click();
+    return textos();
+  };
   await abrirMenu(page);
   await cambiarIdioma(page, 'it');
-  await expect(etiquetaTraje(page)).toHaveText(TRAJE.it, { timeout: 5_000 });
+  await expect(etiquetaTraje(page)).toHaveText(TRAJE.it);
+  const alCambiar = await leer();
+  await page.reload();
+  await expect(page.locator('#splash')).toHaveCount(0);
+  expect(alCambiar).toEqual(await leer());
 });
+
+const ROVER = {
+  en: { boton: 'Deploy Ingenuity', ayuda: ['forward / back', 'turn', 'analyse', 'camera', 'drag to look around'] },
+  it: { boton: 'Fai decollare Ingenuity', ayuda: ['avanti / indietro', 'gira', 'analizza', 'telecamera', 'trascina per guardare'] },
+};
+for (const idioma of ['en', 'it']) {
+  test(`los botones y la ayuda del rover se traducen en Explorar (${idioma})`, async ({ page }) => {
+    await abrirMenu(page);
+    if (idioma !== 'en') await cambiarIdioma(page, idioma);
+    await aterrizarEnExplorar(page);
+    await expect(page.locator('#btn-heli')).toContainText(ROVER[idioma].boton);
+    for (const texto of ROVER[idioma].ayuda) await expect(page.locator('#help')).toContainText(texto);
+    await expect(page.locator('#help')).not.toContainText(/avanzar|girar|analizar|cámara|arrastrar/);
+  });
+}
