@@ -54,6 +54,10 @@ The **recreation room** has an arcade machine with a complete 16-bit game inside
 - **While you play, the base is paused.** The arcade uses the volume chosen in Options, and only the game is shown: on phones, faint see-through buttons stay at the sides because they are needed to play.
 - **The game itself is in Spanish only.** It is embedded unchanged in `index.html`. To update it, run `node herramientas/arcade/integrar.js path/to/game.html`.
 
+## Astronaut walk
+
+The crew walks with the animation from the team's `caminar.glb`, both in everyday clothes and in the space suit. The steps follow the real walking speed, so the feet slide less. To use another animation with the same skeleton, run `npm ci` and `node herramientas/caminata/convertir.js file.glb`, and paste the result over `CAMINATA` in `index.html`.
+
 ## «Errores y mejoras» (2nd list) changes
 
 - **Base PC (new design):**
