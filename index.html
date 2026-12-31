@@ -3604,6 +3604,8 @@ const D=[
 ['Pausa · Exploración','Pause · Exploration','Pausa · Esplorazione'],['Foto oficial de la NASA','Official NASA photo','Foto ufficiale della NASA'],['Entrada, descenso y aterrizaje','Entry, descent and landing','Ingresso, discesa e atterraggio'],['Análisis completo','Analysis complete','Analisi completa'],['Adquiriendo datos…','Acquiring data…','Acquisizione dati…'],['Dato de Marte:','Mars fact:','Curiosità su Marte:'],['Fuente:','Source:','Fonte:'],['imágenes sin procesar','raw images','immagini non elaborate'],
 ['Buscando una foto oficial en el archivo de la NASA…','Looking for an official photo in the NASA archive…','Ricerca di una foto ufficiale nell\'archivio NASA…'],['así ve','this is how','così vede'],['en Marte','sees Mars','Marte'],['Mapa de la zona','Area map','Mappa della zona'],['Telemetría de Ingenuity','Ingenuity telemetry','Telemetria di Ingenuity'],['Girar a la izquierda','Turn left','Gira a sinistra'],['Girar a la derecha','Turn right','Gira a destra'],['Aterrizaje del rover','Rover landing','Atterraggio del rover'],['Foto aérea tomada por Ingenuity','Aerial photo taken by Ingenuity','Foto aerea scattata da Ingenuity'],
 ['Geología','Geology','Geologia'],['Inercia térmica','Thermal inertia','Inerzia termica'],['Mapa de Arcadia Planitia','Arcadia Planitia map','Mappa di Arcadia Planitia'],['Capa del mapa','Map layer','Livello della mappa'],['Mapa de Marte','Map of Mars','Mappa di Marte'],['Relieve','Terrain','Rilievo'],['Infrarrojo','Infrared','Infrarosso'],['Color','Colour','Colore'],
+// ---------- Explorar: botones y ayuda de teclas del rover y del dron ----------
+['Desplegar Ingenuity','Deploy Ingenuity','Fai decollare Ingenuity'],['Volver al rover','Back to the rover','Torna al rover'],['Pilotar Ingenuity','Fly Ingenuity','Pilota Ingenuity'],['Foto aérea','Aerial photo','Foto aerea'],['Cámara: Navcam','Camera: Navcam','Telecamera: Navcam'],['Cámara: NAV (abajo)','Camera: NAV (down)','Telecamera: NAV (in basso)'],['Cámara: RTE (color)','Camera: RTE (colour)','Telecamera: RTE (colore)'],['avanzar / retroceder ·','forward / back ·','avanti / indietro ·'],['adelante / atrás ·','forward / back ·','avanti / indietro ·'],['girar','turn','gira'],['analizar ·','analyse ·','analizza ·'],['cámara ·','camera ·','telecamera ·'],['Ingenuity · arrastrar para mirar','Ingenuity · drag to look around','Ingenuity · trascina per guardare'],['Stick izq.','Left stick','Stick sin.'],['Stick der.','Right stick','Stick des.'],['Espacio','Space','Spazio'],['manejar ·','drive ·','guida ·'],['acelerar / frenar','accelerate / brake','accelera / frena'],['mirar ·','look ·','guarda ·'],['pausa','pause','pausa'],['subir ·','up ·','sali ·'],['bajar y aterrizar','down and land','scendi e atterra'],['volar y girar','fly and turn','vola e gira'],['foto aérea ·','aerial photo ·','foto aerea ·'],['volver al rover','back to the rover','torna al rover'],['· foto aérea ✓','· aerial photo ✓','· foto aerea ✓'],
 ];
 const ESC=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 let idx=-1,largos=[],exactos=new Map();
@@ -3614,8 +3616,12 @@ function texto(s){if(!s||typeof s!=='string')return s;const L=preparar();if(!L)r
   const ex=exactos.get(t);if(ex!=null)return s.replace(t,ex);
   if(!/[a-záéíóúñ]{3}/i.test(t))return s;let o=s;for(const[a,b]of largos){if(o.indexOf(a)>=0)o=o.split(a).join(b)}return o}
 const SALTAR=new Set(['SCRIPT','STYLE','TEMPLATE','TEXTAREA','INPUT']);
-function nodo(n){if(n.nodeType===3){const p=n.parentNode;if(!p||SALTAR.has(p.nodeName))return;const v=n.nodeValue;if(n.__trad===v)return;const t=texto(v);if(t!==v){if(n.__es==null)n.__es=v;n.nodeValue=t}n.__trad=n.nodeValue;return}
-  if(n.nodeType!==1||SALTAR.has(n.nodeName))return;for(const a of['title','aria-label','placeholder']){const v=n.getAttribute&&n.getAttribute(a);if(v){const t=texto(v);if(t!==v)n.setAttribute(a,t)}}
+function nodo(n){if(n.nodeType===3){const p=n.parentNode;if(!p||SALTAR.has(p.nodeName))return;const v=n.nodeValue,propio=n.__trad===v;if(propio&&n.__idx===idx)return;
+    // si el texto lo puso el traductor, se vuelve a traducir desde el español original (así funciona pasar de inglés a italiano)
+    const es=propio&&n.__es!=null?n.__es:v,t=texto(es);n.__es=t!==es?es:null;if(t!==v)n.nodeValue=t;n.__trad=n.nodeValue;n.__idx=idx;return}
+  if(n.nodeType!==1||SALTAR.has(n.nodeName))return;for(const a of['title','aria-label','placeholder']){const v=n.getAttribute&&n.getAttribute(a);if(!v)continue;
+    const g=n.__at||(n.__at={}),q=g[a],propio=q&&q.trad===v;if(propio&&q.idx===idx)continue;
+    const es=propio?q.es:v,t=texto(es);g[a]={es,trad:t,idx};if(t!==v)n.setAttribute(a,t)}
   for(const c of n.childNodes)nodo(c)}
 let obs=null;
 function activar(){const L=preparar();if(!L){if(obs){obs.disconnect();obs=null}return}nodo(document.body);
@@ -3624,7 +3630,8 @@ function activar(){const L=preparar();if(!L){if(obs){obs.disconnect();obs=null}r
 // los textos dibujados en lienzos (minijuegos, pantallas) también se traducen
 const fill=CanvasRenderingContext2D.prototype.fillText;
 CanvasRenderingContext2D.prototype.fillText=function(s,...r){return fill.call(this,idx>0?texto(String(s)):s,...r)};
-function iniciar(){const lm=document.querySelector('#learn .modal');if(lm&&lm.__es==null)lm.__es=lm.innerHTML;activar();if(typeof Ajustes!=='undefined')Ajustes.alCambiar(()=>{const antes=idx;activar();if(antes!==idx&&!idx){document.querySelectorAll('*').forEach(e=>e.childNodes.forEach(c=>{if(c.nodeType===3&&c.__es!=null){c.nodeValue=c.__es;c.__es=null;c.__trad=null}}))}})}
+function iniciar(){const lm=document.querySelector('#learn .modal');if(lm&&lm.__es==null)lm.__es=lm.innerHTML;activar();if(typeof Ajustes!=='undefined')Ajustes.alCambiar(()=>{const antes=idx;activar();if(antes!==idx&&!idx){document.querySelectorAll('*').forEach(e=>{for(const a in e.__at){const q=e.__at[a];if(e.getAttribute(a)===q.trad)e.setAttribute(a,q.es)}e.__at=null;
+    e.childNodes.forEach(c=>{if(c.nodeType===3&&c.__trad!=null){if(c.__es!=null&&c.nodeValue===c.__trad)c.nodeValue=c.__es;c.__es=null;c.__trad=null}})})}})}
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',iniciar);else setTimeout(iniciar,0);
 return{texto,activar};
 })();

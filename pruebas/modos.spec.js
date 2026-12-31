@@ -1,4 +1,4 @@
-const { test, expect, abrirMenu, opcion } = require('./base');
+const { test, expect, abrirMenu, opcion, aterrizarEnExplorar } = require('./base');
 
 test('se puede entrar al modo Supervivencia', async ({ page }) => {
   await abrirMenu(page);
@@ -30,16 +30,8 @@ test('se puede entrar al modo Supervivencia', async ({ page }) => {
 
 test('se puede entrar al modo Explorar y aterrizar', async ({ page }) => {
   await abrirMenu(page);
-  await opcion(page, 'jugar').click();
-  await opcion(page, 'explorar').click();
-
+  await aterrizarEnExplorar(page);
   await expect(page.locator('#explorar-app #stage canvas')).toBeVisible();
-  await expect(page.locator('#site-list .site')).toHaveCount(5);
-
-  await page.locator('#btn-deploy').click();
-  await page.locator('[data-d="saltar"]').click(); // descenso orbital
-  await page.locator('#edl-skip').click(); // aterrizaje del rover
-  await expect(page.locator('#explorar-app #hud')).toBeVisible();
   await expect(page.locator('#hud-name')).not.toBeEmpty();
   await expect(page.locator('#poi-list li').first()).toBeVisible();
 });
