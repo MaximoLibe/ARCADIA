@@ -48,6 +48,8 @@ test('se puede jugar en la máquina arcade de la sala de ocio y volver a la base
   await page.waitForTimeout(500);
   await page.keyboard.press('Enter');
   await expect.poll(estado).toBe('oleadas');
+  // El arcade está en el idioma del juego (inglés por defecto).
+  expect(await marco.evaluate(f => ['OLEADA 3 SUPERADA', 'MENÚ PRINCIPAL', 'OL1'].map(f.contentWindow.MJ.traducir))).toEqual(['WAVE 3 CLEARED', 'MAIN MENU', 'WV1']);
   expect(await hora()).toBe(antes);
 
   // Al salir se guarda la partida, la base sigue y se puede volver a entrar.
