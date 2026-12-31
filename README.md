@@ -44,6 +44,15 @@ One sol (Martian day) lasts 10 minutes of play at ×1 speed. When each mission f
 
 **Building:** every structure can be up to 3 squares away from the base; domes that are lined up are joined automatically by long tunnels. Everything (including the starting base) can be moved, rotated or dismantled. Before building, «Are you sure?» appears. In Free mode building costs no budget. The statistics at the top are grouped into **HOUSING** (water, oxygen, food, energy, protection and budget) and the **player's name** (sanity, wellbeing and health). The build panel slides in from the left and the white **BUILD MODE** tab drops from the box at the top right. Every build order is carried out by three humanoid robots that assemble it in 5 seconds. Also included: a **Research habitat** (desks, ergonomic chairs, lights and computers), **huge methane tanks** (they replace batteries: spare energy is stored as methane) and **5 gas tanks** of 0.6 × 1.90 m (O₂, N₂, CH₄, CO₂ and CO). The Control Module has no beds (the base starts with a dormitory). Every module has a security camera outside and, at the same height inside, a screen that shows the outside in real time. The KRUSTY reactor, the ice drill (auger with tripod), the furniture and the cameras are the team's 3D models.
 
+## Arcade machine
+
+The **recreation room** has an arcade machine with a complete 16-bit game inside («ARCADIA · Modo Juan»: Waves, Survival and Explore).
+
+- **Play:** walk your cadet up to it and press `F` (`A` on a controller or touch screen), or select the room and choose «Play the arcade machine». The room needs power.
+- **Leave:** the «Leave the machine» button, or `Esc` / `B` in the game's main menu. The current game is saved when you leave.
+- **While you play, the base is paused.** The arcade uses the volume chosen in Options, and on phones its controls sit on both sides of the screen.
+- **The game itself is in Spanish only.** It is embedded unchanged in `index.html`. To update it, run `node herramientas/arcade/integrar.js path/to/game.html`.
+
 ## «Errores y mejoras» (2nd list) changes
 
 - **Base PC (new design):**
