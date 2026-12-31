@@ -47,6 +47,32 @@ async function abrirMenu(page) {
 // Botones del menú principal por su acción, que no cambia con el idioma.
 const opcion = (page, accion) => page.locator(`#sm-menu [data-a="${accion}"]`);
 
+// Entra a Supervivencia con un perfil completo y salta el descenso y el timelapse.
+async function empezarSupervivencia(page) {
+  await opcion(page, 'jugar').click();
+  await opcion(page, 'superv').click();
+  await page.locator('#svIniciar').click();
+  await page.locator('#svConfirma [data-cf="si"]').click();
+
+  // Sin nombre ni perfil completo no se puede empezar.
+  const iniciar = page.locator('#nombreIniciar');
+  await expect(iniciar).toBeDisabled();
+  await page.locator('#nombreJugador').fill('Prueba');
+  await page.locator('[data-traje="azul"]').click();
+  await page.locator('[data-pelo="negro"]').click();
+  await page.locator('[data-sexo="mujer"]').click();
+  await iniciar.click();
+
+  await page.locator('[data-d="saltar"]').click(); // descenso orbital
+  await expect(page.locator('#view canvas')).toBeVisible();
+  await expect(page.locator('#loading')).toBeHidden();
+  await expect(page.locator('#sm')).toBeHidden();
+
+  await expect(page.locator('#timelapse')).toBeVisible();
+  await page.keyboard.press('Escape'); // timelapse de construcción
+  await expect(page.locator('#timelapse')).toBeHidden();
+}
+
 // Entra a Explorar y salta el descenso y el aterrizaje. Los botones están en la página antes de que el modo termine
 // de cargar, y un clic en ese momento no hace nada: la lista de lugares indica que ya responden.
 async function aterrizarEnExplorar(page) {
@@ -59,4 +85,4 @@ async function aterrizarEnExplorar(page) {
   await expect(page.locator('#explorar-app #hud')).toBeVisible();
 }
 
-module.exports = { test, expect, abrirMenu, opcion, aterrizarEnExplorar };
+module.exports = { test, expect, abrirMenu, opcion, empezarSupervivencia, aterrizarEnExplorar };
