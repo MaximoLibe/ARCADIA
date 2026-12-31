@@ -243,6 +243,12 @@ It is inside `index.html`, on the same page (no frames or separate files; `exped
 
 Limits taken from the real Ingenuity: maximum altitude of 24 m (its record), 10 m/s, about 170 s per flight, rotors at 2,537 rpm and a 1 km range from the rover. It needs flat ground to land. Solar charging is sped up. Ingenuity only flew in Jezero (72 flights, 2021–2024); in the other places the flight is a simulation. Sources: Wikipedia, articles *Ingenuity (helicopter)* and *Perseverance (rover)*.
 
+## Automated tests
+
+A small set of browser tests checks that the menu loads without JavaScript errors, that Survival and Explore can be started, and that switching between English, Spanish and Italian works. They run on GitHub Actions on every pull request and every change to `main`. The game itself does not need any of this.
+
+To run them on your computer (Node.js 22): `npm ci`, `npx playwright install chromium` and `npm test`. The tests are in `pruebas/`; they do not use the internet: three.js comes from `node_modules` and the NASA maps are replaced with a blank image.
+
 ## Data used
 
 - **Project data (team PDF):** consumption and production of each module, heating and lighting formulas, stoichiometry of electrolysis and CO hydrogenation, diet and growing areas.
