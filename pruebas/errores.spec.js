@@ -66,6 +66,16 @@ test('expediciones, hangar, rover, taladro y sueño', async ({ page }) => {
     await expect(page.locator('#pausa')).toBeHidden();
   });
 
+  await test.step('la energía cuenta a todos los astronautas y Supr pide confirmación', async () => {
+    await expect.poll(() => page.evaluate(() => window.__hab.S.pw.loads.filter(l => /Tripulantes/.test(l.label)).map(l => [l.label, l.w]))).toEqual([['Tripulantes (3 × 700 W)', 2100]]);
+    const reflectores = () => page.evaluate(() => window.__hab.S.mods.filter(m => m.type === 'reflector').length), antes = await reflectores();
+    await page.evaluate(() => window.__hab.ver(window.__hab.S.mods.find(m => m.type === 'reflector')));
+    await page.keyboard.press('Delete');
+    expect(await reflectores()).toBe(antes);
+    await page.keyboard.press('Delete');
+    expect(await reflectores()).toBe(antes - 1);
+  });
+
   await test.step('desarmar un taladro sin perforar no paga la reparación', async () => {
     // Todo de una vez: si pasa el tiempo, puede cumplirse una misión y sumar presupuesto.
     const [ganancia, urgentes, costo] = await page.evaluate(() => {
@@ -92,7 +102,7 @@ test('expediciones, hangar, rover, taladro y sueño', async ({ page }) => {
   });
 });
 
-test('cargar la partida desde el menú principal conserva el aspecto del astronauta', async ({ page }) => {
+test('cargar la partida desde el menú principal conserva el aspecto, el hielo descubierto y la granja', async ({ page }) => {
   await empezarSinGuia(page);
   const aspecto = () => page.evaluate(() => {
     const colores = new Set();
@@ -100,6 +110,13 @@ test('cargar la partida desde el menú principal conserva el aspecto del astrona
     return [...colores].sort();
   });
   const antes = await aspecto();
+  const guardado = () => page.evaluate(() => {
+    const S = window.__hab.S, g = S.mods.find(m => m.type === 'granja');
+    return { hielo: S.hieloVisto.length, granja: [g.cosechaLista, g.necesitaAgua, g.necesitaSemillas] };
+  });
+  await page.evaluate(() => { const H = window.__hab; for (let x = -40; x <= 40; x += 8) for (let z = -40; z <= 40; z += 8) H.descubrirHielo(x, z, 6); Object.assign(H.S.mods.find(m => m.type === 'granja'), { cosechaLista: true, necesitaAgua: false, necesitaSemillas: true }); });
+  const datos = await guardado();
+  expect(datos.hielo).toBeGreaterThan(3);
   await page.keyboard.press('p');
   await page.locator('#pausa [data-a=guardar]').click();
   await page.locator('#pausa [data-a=slot]').first().click();
@@ -109,6 +126,7 @@ test('cargar la partida desde el menú principal conserva el aspecto del astrona
   await page.locator('#sm-menu [data-a^=slot]').first().click();
   await expect.poll(() => page.evaluate(() => !!window.__hab && window.__hab.PJ.length)).toBeGreaterThan(2);
   expect(await aspecto()).toEqual(antes);
+  expect(await guardado()).toEqual(datos);
 });
 
 test('arcade: guardar, reaparecer, terminar oleadas y recorrer los mapas', async ({ page }) => {
@@ -124,6 +142,11 @@ test('arcade: guardar, reaparecer, terminar oleadas y recorrer los mapas', async
   const r = await page.evaluate(() => {
     const M = MJ.Mapa, SV = MJ.Superv, dt = 1 / 60, copia = x => JSON.parse(JSON.stringify(x, (k, v) => v === Infinity ? 'inf' : v)), r = {};
     const recargar = S => SV.crear(null, SV.sanear(copia(SV.serializar(S))));
+    { // una partida guardada con un núcleo energético en el mapa se puede cargar
+      const J = MJ.Juego.crear('tactica'); J.evento = { tipo: 'nucleo' };
+      const K = MJ.Juego.crear(null, copia(J.serializar())); MJ.Juego.paso(K, dt, 0);
+      r.nucleo = [K.evento && K.evento.tipo, K.items.items.filter(i => i.activo && i.tipo === 'nucleo').length];
+    }
     { // sin oxígeno en el traje: vuelve a la base y puede caminar
       const S = SV.crear({ dificultad: 'cadete', libre: true }), j = S.jugador;
       Object.assign(j, M.puntoLibre(MJ.U.azar, M.CENTRO, M.CENTRO, 200, 250, 6), { traje: 0.01 }); SV.paso(S, dt, 0);
@@ -168,7 +191,7 @@ test('arcade: guardar, reaparecer, terminar oleadas y recorrer los mapas', async
     for (let i = 0; i < 30; i++) { const J = MJ.Juego.crear('tactica'), llega = alcance(J.jugador.x, J.jugador.y); if (!M.pois.every(p => llega(p, 28))) r.inalcanzables.push('oleadas ' + M.semilla); }
     return r;
   });
-  expect(r).toEqual({ rescate: { trabado: false, salida: true, traje: 100 }, obra: [1, true], puntos: 100, aliado: [210, 210], vivosAlTerminar: 0, oleadas: 8, inalcanzables: [] });
+  expect(r).toEqual({ nucleo: ['nucleo', 1], rescate: { trabado: false, salida: true, traje: 100 }, obra: [1, true], puntos: 100, aliado: [210, 210], vivosAlTerminar: 0, oleadas: 8, inalcanzables: [] });
 });
 
 test.describe('en un celular apaisado', () => {
@@ -200,5 +223,35 @@ test.describe('en un celular apaisado', () => {
     await expect(page.locator('#touch-alt')).toBeVisible();
     await expect(page.locator('#heli-msg')).toBeVisible();
     expect(await encimados()).toEqual([]);
+    await expect(page.locator('#heli-msg')).toContainText('Your turn to fly'); // el juego arranca en inglés
+    await expect(page.locator('#heli-msg')).not.toContainText(/Mantené|Volá|sólo|como mucho/);
   });
+
+  test('en la base los minijuegos entran en la pantalla y nada tapa el título de un módulo', async ({ page }) => {
+    await empezarSinGuia(page);
+    const adentro = sel => page.evaluate(s => s.map(q => { const r = document.querySelector(q).getBoundingClientRect(); return r.width > 40 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; }), sel);
+    for (const juego of ['cableado', 'tablero', 'taladro']) {
+      await page.evaluate(j => window.__hab.abrirMinijuego(j, window.__hab.S.mods[0], () => {}), juego);
+      expect(await adentro(['.mj-caja', '#mjCv', '#mjTit', '#mjCerrar'])).toEqual([true, true, true, true]);
+      await page.locator('#mjCerrar').tap();
+      await expect(page.locator('#minijuego')).toBeHidden();
+    }
+    await page.evaluate(() => window.__hab.ver(window.__hab.S.mods.find(m => m.type === 'solar')));
+    expect(await page.evaluate(() => { const i = document.querySelector('#info').getBoundingClientRect(); return [...document.querySelectorAll('#btnsIzq button')].map(b => b.getBoundingClientRect()).filter(b => b.width && b.left < i.right && b.right > i.left && b.top < i.bottom && b.bottom > i.top).length; })).toBe(0);
+    // El toque va a la posición real del botón: el panel usa «zoom» y se vuelve a dibujar cada segundo.
+    const [x, y] = await page.evaluate(() => { const r = document.querySelector('#cx').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await page.touchscreen.tap(x, y);
+    await expect(page.locator('#info')).toBeHidden();
+  });
+});
+
+test('en Explorar la tecla R repite el aterrizaje con el rover', async ({ page }) => {
+  await abrirMenu(page);
+  await aterrizarEnExplorar(page);
+  await page.locator('.gc-ov').waitFor();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('r');
+  await expect(page.locator('#edl')).toBeVisible();
+  await page.locator('#edl-skip').click();
+  await expect(page.locator('#hud')).toBeVisible();
 });
