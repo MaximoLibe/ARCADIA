@@ -50,7 +50,7 @@ The **recreation room** has an arcade machine with a complete 16-bit game inside
 
 - **Play:** walk your cadet up to it and press `F` (`A` on a controller or touch screen), or select the room and choose «Play the arcade machine». The room needs power.
 - **Leave:** the «Leave the machine» button, or `Esc` / `B` in the game's main menu. The current game is saved when you leave.
-- **While you play, the base is paused.** The arcade uses the volume chosen in Options, and on phones its controls sit on both sides of the screen.
+- **While you play, the base is paused.** The arcade uses the volume chosen in Options, and only the game is shown: on phones, faint see-through buttons stay at the sides because they are needed to play.
 - **The game itself is in Spanish only.** It is embedded unchanged in `index.html`. To update it, run `node herramientas/arcade/integrar.js path/to/game.html`.
 
 ## «Errores y mejoras» (2nd list) changes
