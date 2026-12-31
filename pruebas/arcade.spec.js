@@ -36,6 +36,13 @@ test('se puede jugar en la máquina arcade de la sala de ocio y volver a la base
   const estado = () => marco.evaluate(f => { const a = f.contentWindow.MJ.App; return a.J && a.modo ? a.modo.id : 'menu'; });
   await expect.poll(estado).toBe('menu');
   const antes = await hora();
+
+  // Primero corre la animación de inicio, y cualquier botón la saltea.
+  const enIntro = () => marco.evaluate(f => { const I = f.contentWindow.MJ.Escenas.INTRO; return I.t > 0 && I.visible; });
+  await expect.poll(enIntro).toBe(true);
+  await page.keyboard.press('Enter');
+  await expect.poll(enIntro).toBe(false);
+  await page.waitForTimeout(500);
   await marco.evaluate(f => new Promise(r => f.contentWindow.requestAnimationFrame(() => f.contentWindow.requestAnimationFrame(r))));
   await page.keyboard.press('Enter');
   await page.waitForTimeout(500);
@@ -54,6 +61,10 @@ test('se puede jugar en la máquina arcade de la sala de ocio y volver a la base
   await usarMaquina();
   await expect(juego.locator('#juego')).toBeVisible();
   await expect.poll(() => marco.evaluate(f => !!f.contentWindow.guardarAlSalir && f.contentDocument.hasFocus())).toBe(true);
+  // La segunda vez se deja correr hasta el final: termina sola en el menú.
+  await expect.poll(enIntro).toBe(true);
+  await marco.evaluate(f => { f.contentWindow.MJ.Escenas.INTRO.t = 13; });
+  await expect.poll(enIntro).toBe(false);
   await page.waitForTimeout(500);
   await page.keyboard.press('Escape');
   await expect(page.locator('#arcade')).toBeHidden();

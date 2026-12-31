@@ -6613,7 +6613,7 @@ function abrirArcade(m){
   window.__arcade={salir:cerrarArcade,volumen:k=>Math.min(1,Ajustes.get(k)/{musica:.5,efectos:.7}[k])};
   const f=arcadeMarco=document.createElement('iframe');f.title='ARCADIA · Modo Juan';f.allow='autoplay; gamepad';f.onload=()=>f.contentWindow.focus();
   const codigo=$('#arcade-codigo').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<'+'!--'),fin=codigo.lastIndexOf('</body>');
-  f.srcdoc=codigo.slice(0,fin)+'<style>'+ARCADE_CSS+'</style><'+'script>('+puenteArcade+')()<\/script>'+codigo.slice(fin);
+  f.srcdoc=codigo.slice(0,fin)+'<style>'+ARCADE_CSS+'</style><'+'script>('+puenteArcade+')();('+introArcade+')()<\/script>'+codigo.slice(fin);
   $('#arcade').hidden=false;$('.arc-mueble').append(f)}
 function cerrarArcade(){
   if(!arcadeAbierta())return;try{arcadeMarco.contentWindow.guardarAlSalir()}catch(_){}
@@ -6637,6 +6637,130 @@ function puenteArcade(){
   const tactil=MJ.Pantalla.setTactil;MJ.Pantalla.setTactil=m=>tactil(matchMedia('(pointer:coarse)').matches?m:'no');
   MJ.Pantalla.pedirVertical=()=>{}; // la base se juega apaisada
   window.guardarAlSalir=()=>{const a=MJ.App;if(a.J&&!a.J.fin&&a.modo.serializar)MJ.Guardado.guardar('auto',a.modo.serializar(a.J))};
+}
+// Animación de inicio del juego (13 s). También se ejecuta dentro del marco y va antes del menú; cualquier botón la saltea.
+// Todo se dibuja en función del tiempo t, con la paleta, la letra y los personajes del propio juego.
+function introArcade(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const {W,H}=MJ.CFG,P=MJ.PAL,F=MJ.Fuente,I=MJ.Input,A=MJ.Audio,U=MJ.U,S=MJ.Sprites,E=MJ.Escenas,App=MJ.App,BARRA=26;
+  const ESPACIO=3.2,LLEGADA=6.9,ATAQUE=10.7,FIN=13.6; // cuándo termina cada escena
+  const tramo=(t,a,b)=>U.clamp((t-a)/(b-a),0,1),frena=k=>1-(1-k)*(1-k);
+  const B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],trama=(x,y)=>B4[(y&3)*4+(x&3)]/16;
+  let D=null; // dibujos preparados una sola vez
+
+  function preparar(){
+    const r=U.rng(77),marte=[P.marte0,P.marte1,P.marte2,P.marte3,P.marte4,P.marte5];D={};
+    // el mismo fondo del menú, así el título queda en su lugar cuando aparecen las opciones
+    try{E.MENU.dibujar({drawImage(c){D.fondo=c;throw 0}})}catch(_){}
+    D.estrellas=Array.from({length:90},()=>({x:r()*W,y:r()*H,v:r.elegir([6,14,34])}));
+    const R=92,M=S.lienzo(R*2,R*2);
+    for(let y=0;y<R*2;y++)for(let x=0;x<R*2;x++){const dx=(x-R)/R,dy=(y-R)/R,d=dx*dx+dy*dy;if(d>1)continue;
+      const luz=U.clamp(.5-dx*.55-dy*.45+.25*(1-d),0,1)*5;M.px(x,y,marte[Math.min(5,Math.floor(luz+trama(x,y)))])}
+    D.marte=M.c;
+    // nave de costado (vuelo) y parada (aterrizaje)
+    const N=S.lienzo(34,16);N.elip(18,8,13,4.6,P.gris);N.elip(18,7,12.4,3.4,P.blanco);N.rect(5,3,5,10,P.gris);N.rect(5,4,5,3,P.blanco);
+    N.rect(2,0,6,4,P.naranja);N.rect(2,12,6,4,P.naranja);N.rect(3,6,3,4,P.metalO);N.rect(13,4,2,8,P.naranja);N.circ(23,7,2,P.azul);N.px(23,6,P.azulC);N.px(29,8,P.naranja);N.px(30,8,P.naranja);
+    S.contorno(N);D.vuelo=S.rotar(N.c,.42);D.parada=S.rotar(N.c,-Math.PI/2);
+    // paisaje: atardecer marciano (el Sol se ve azulado), sierras y suelo
+    const L=S.lienzo(W,H),cielo=[P.noche,P.marte0,P.marte1,P.marte2,P.marte3,P.marte4],sol=[62,150];
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=U.clamp(y/182*5.2,0,4.99),d=U.dist(x,y,...sol);
+      L.px(x,y,d<7?'#ffffff':d<16&&trama(x,y)>(d-7)/9?P.hielo:d<30&&trama(x,y)>.35+(d-16)/20?P.hieloO:cielo[Math.floor(k+trama(x,y)*.99)])}
+    for(let x=0;x<W;x++){const a=172-Math.abs(Math.sin(x/37+1)*17+Math.sin(x/11)*4),b=182-Math.abs(Math.sin(x/23+4)*9+Math.sin(x/7)*2);
+      L.rect(x,a|0,1,H,P.marte1);L.rect(x,b|0,1,H,P.marte2)}
+    for(let y=186;y<H;y++)for(let x=0;x<W;x++)L.px(x,y,trama(x,y)<(y-186)/60?P.marte3:P.marte4);
+    for(let i=0;i<46;i++){const x=r.entero(0,W),y=r.entero(192,H-BARRA);L.rect(x,y,r.entero(2,6),1,P.marte5);L.rect(x,y+1,r.entero(2,6),1,P.marte1)}
+    D.paisaje=L.c;
+    // cúpulas de la base, de costado
+    D.cupulas=[[52,15,P.cian],[92,24,P.naranja],[132,15,P.verde]].map(([x,q,color])=>{const c=S.lienzo(q*2+2,q+3);
+      for(let j=0;j<=q;j++)for(let i=-q;i<=q;i++)if(i*i+j*j<=q*q)c.px(i+q+1,q-j+1,trama(i+q,j)<.55-(i/q)*.6+j/q*.4?P.blanco:trama(i+q,j)<1-i/q*.7?P.gris:P.grisO);
+      c.rect(2,q-2,q*2-1,2,color);for(let k=-1;k<2;k++)c.rect(q+k*7-1,q-8,4,3,P.azulC);S.contorno(c);return{x,c:c.c}});
+    const T=S.lienzo(96,8);T.rect(1,1,94,6,P.gris);T.rect(1,2,94,2,P.blanco);S.contorno(T);D.tunel=T.c;
+    // astronauta y Rosario de costado, con dos pasos cada uno
+    D.astro=[0,1].map(p=>{const a=S.lienzo(13,18);a.rect(8,6,3,6,P.grisO);a.circ(6,4.5,3.6,P.blanco);a.rect(2,3,4,3,P.azul);a.px(3,3,P.azulC);a.rect(4,8,5,5,P.blanco);a.rect(4,10,5,1,P.naranja);
+      a.rect(p?3:5,13,2,4,P.gris);a.rect(p?8:6,13,2,4,P.blanco);S.contorno(a);return a.c});
+    D.perra=[0,1].map(p=>{const a=S.lienzo(17,13),c='#c08850';a.rect(5,5,8,4,c);a.rect(6,5,5,3,P.blanco);a.rect(13,3,1,3,c);a.px(14,2,c);a.circ(4,4,2.8,c);a.rect(1,4,2,2,'#e8c9a0');a.px(1,4,P.negro);a.px(3,3,P.negro);a.rect(5,2,2,4,'#7a4a28');
+      for(const x of p?[5,8,10,13]:[6,7,11,12])a.rect(x-1,9,1,3,c);S.contorno(a);return a.c});
+    // suelo visto desde arriba para la batalla
+    const G=S.lienzo(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=1.5+Math.sin(x/31+Math.sin(y/23)*2)*.8+Math.cos(y/27)*.6;G.px(x,y,marte[U.clamp(Math.floor(v+trama(x,y)*.9+1.1),1,4)])}
+    for(let i=0;i<14;i++){const x=r.entero(4,W-4),y=r.entero(30,H-30),q=r.entero(2,5);G.circ(x,y,q,P.roca1);G.circ(x-1,y-1,q-1,P.roca2)}
+    D.suelo=G.c;
+    // cada alien corre hacia la base y cae en el instante m, por un disparo del astronauta (q 0) o de su aliado (q 1)
+    const tipos=['enjambre','asaltante','enjambre','escupidor','enjambre','meca'];
+    D.aliens=Array.from({length:18},(_,i)=>{const a=i*2.4+r()*.4,m=.75+i*.125;return{n:tipos[i%6]==='meca'?'mecaV':tipos[i%6],a,m,q:i%2,v:34+r()*16,r1:62+r()*26}});
+  }
+
+  const TIRADORES=[{x:104,y:176,n:'jugador'},{x:138,y:176,n:'aliado'}],CX=120,CY=132;
+  const lugar=(a,s)=>{const q=a.r1+(a.m-s)*a.v;return[CX+Math.cos(a.a)*q,CY+Math.sin(a.a)*q]};
+  function estallido(x,k,cx,cy,n,radio){ // k de 0 a 1
+    if(k<=0||k>=1)return;const r=U.rng((cx*31+cy*7+n)|0);
+    for(let i=0;i<n;i++){const a=r()*U.TAU,d=frena(k)*radio*(.35+r()*.65),q=Math.ceil((1-k)*radio/5);
+      x.fillStyle=k<.25?P.blanco:r()<.4?P.amarillo:r()<.7?P.naranja:P.rojo;x.fillRect((cx+Math.cos(a)*d-q/2)|0,(cy+Math.sin(a)*d-q/2)|0,q,q)}}
+  function fuego(x,cx,cy,t,ang,l){for(let i=0;i<l;i++){const q=Math.max(1,Math.round((1-i/l)*4+Math.sin(t*50+i))),o=Math.sin(t*37+i*1.7);
+    x.fillStyle=i<l*.3?P.blanco:i<l*.6?P.amarillo:P.naranja;x.fillRect(Math.round(cx+Math.cos(ang)*i*1.5+o-q/2),Math.round(cy+Math.sin(ang)*i*1.5-q/2),q,q)}}
+  const negro=(x,a=0,h=H)=>{x.fillStyle=P.negro;x.fillRect(0,a,W,h)};
+  /** Bandas de cine con el texto que se va escribiendo. */
+  function cine(x,s,texto){negro(x,0,BARRA);negro(x,H-BARRA-6,BARRA+6);
+    F.texto(x,texto.slice(0,Math.max(0,Math.floor((s-.35)*26))),(W-F.ancho(texto))/2,H-BARRA+2,{color:P.ambar});
+    F.texto(x,matchMedia('(pointer:coarse)').matches&&I.estado.dispositivo!=='mando'?'TOCÁ PARA SALTAR':I.etiqueta('ok')+': SALTAR',W-8,9,{alin:'der',color:P.grisO})}
+  /** Persiana que cierra una escena y abre la siguiente. */
+  function persiana(x,k){if(k<=0)return;x.fillStyle=P.negro;const h=Math.ceil(k*8);for(let y=0;y<H;y+=8)x.fillRect(0,y,W,h)}
+
+  function espacio(x,s){
+    negro(x);for(const e of D.estrellas){x.fillStyle=e.v>30?P.blanco:e.v>10?P.gris:P.grisO;x.fillRect(((e.x-s*e.v)%W+W)%W|0,e.y|0,e.v>30?2:1,1)}
+    const m=frena(tramo(s,0,ESPACIO));x.drawImage(D.marte,Math.round(U.lerp(196,92,m)),Math.round(U.lerp(196,118,m)));
+    const k=tramo(s,.1,ESPACIO-.1),z=U.lerp(2.2,.25,frena(k)),nx=U.lerp(-50,172,frena(k)),ny=U.lerp(40,178,k*k*.4+k*.6),w=D.vuelo.width*z;
+    fuego(x,nx-13*z,ny-6*z,s,.42+Math.PI,Math.round(12*z)+2);x.drawImage(D.vuelo,Math.round(nx-w/2),Math.round(ny-w/2),Math.round(w),Math.round(w));
+    cine(x,s,'LA TRIPULACIÓN LLEGA A MARTE')}
+  function llegada(x,s){
+    x.drawImage(D.paisaje,0,0);const piso=208,k=frena(tramo(s,0,1.35)),ny=U.lerp(-30,piso-15,k),nx=194;
+    // la base se arma cúpula por cúpula
+    const tu=tramo(s,1.5,1.75);if(tu>0)x.drawImage(D.tunel,0,0,Math.ceil(96*tu),8,44,piso-8,Math.ceil(96*tu),8);
+    D.cupulas.forEach((c,i)=>{const q=tramo(s,1.7+i*.28,1.95+i*.28);if(q<=0)return;const h=Math.round(c.c.height*(q<1?q*1.15:1));x.drawImage(c.c,Math.round(c.x-c.c.width/2),piso-h+1,c.c.width,h)});
+    if(s<1.4)fuego(x,nx,ny+17,s,Math.PI/2,Math.round(9+(1-k)*6));
+    x.drawImage(D.parada,Math.round(nx-D.parada.width/2),Math.round(ny-D.parada.height/2));
+    const po=tramo(s,.75,1.9);if(po>0&&po<1){const r=U.rng(5);for(let i=0;i<44;i++){const l=r()<.5?-1:1,d=frena(po)*(10+r()*52),q=Math.ceil((1-po)*5);x.fillStyle=r()<.5?P.marte5:P.marte4;x.fillRect((nx+l*d)|0,(piso+2-r()*14*po)|0,q,q)}}
+    const paso=(s*7)|0,an=tramo(s,1.9,3.3);if(an>0){const mueve=an<1?paso%2:0;x.drawImage(D.astro[mueve],Math.round(U.lerp(184,156,an)),piso-9);x.drawImage(D.perra[an<1?(paso+1)%2:0],Math.round(U.lerp(196,171,an)),piso-4+(an<1?0:-(paso%4===0)))}
+    cine(x,s,'Y LEVANTA LA BASE ARCADIA')}
+  function ataque(x,s){
+    x.drawImage(D.suelo,0,0);S.dibEst(x,'base',CX,CY);
+    for(const a of D.aliens)if(s<a.m){const[ax,ay]=lugar(a,s);S.dib(x,a.n,ax,ay,a.a+Math.PI)}
+    TIRADORES.forEach((q,i)=>{const v=D.aliens.find(a=>a.q===i&&a.m>s-.03),[ax,ay]=v?lugar(v,v.m):[CX,40];S.dib(x,q.n,q.x,q.y,Math.atan2(ay-q.y,ax-q.x))});
+    for(const a of D.aliens){const q=TIRADORES[a.q],[ax,ay]=lugar(a,a.m),f=tramo(s,a.m-.16,a.m);
+      if(f>0&&f<1)for(let i=0;i<4;i++){const g=Math.max(0,f-i*.05);x.fillStyle=i?P.naranja:P.amarillo;x.fillRect(U.lerp(q.x,ax,g)|0,U.lerp(q.y,ay,g)|0,2,2)}
+      estallido(x,tramo(s,a.m,a.m+.4),ax,ay,22,20)}
+    // la reina: enorme, desde arriba
+    const j=tramo(s,2.1,3.7);if(j>0){const im=S.rot.reina.n[4],z=2.5,w=im.width*z,y=U.lerp(-50,66,frena(j));x.drawImage(im,Math.round(CX-w/2),Math.round(y-w/2),Math.round(w),Math.round(w))}
+    const al=(Math.sin(s*5)+1)/2;x.fillStyle='rgba(216,38,46,'+(al*.5).toFixed(2)+')';x.fillRect(0,BARRA,5,H);x.fillRect(W-5,BARRA,5,H);x.fillRect(0,BARRA,W,5);x.fillRect(0,H-BARRA-11,W,5);
+    cine(x,s,s<2.1?'PERO NO ESTÁN SOLOS...':'¡DEFENDÉ LA BASE!')}
+  const LETRA=.3,CADA=.13; // las letras del título caen de a una
+  function titulo(x,s){
+    if(D.fondo)x.drawImage(D.fondo,0,0);else negro(x);
+    [...'ARCADIA'].forEach((l,i)=>{const k=tramo(s,LETRA+i*CADA-.16,LETRA+i*CADA);if(k<=0)return;const e=Math.round(U.lerp(12,3,k)),cx=14+i*18+7.5,cy=22+10.5;F.texto(x,l,cx-e*2.5,cy-e*3.5,{esc:e,color:k<1?P.amarillo:P.naranja})});
+    F.texto(x,'MISIÓN HÁBITAT MARTE'.slice(0,Math.max(0,Math.floor((s-1.3)*36))),15,48,{color:P.ambar});
+    const b=1-tramo(s,0,.45);if(b>0){x.fillStyle='rgba(242,240,230,'+b.toFixed(2)+')';x.fillRect(0,0,W,H)}}
+
+  // sonidos: [instante, qué hacer]
+  const son=n=>()=>A.efecto(n),SONIDOS=[[.05,()=>A.musica('menu')],[.1,son('cohete')],[ESPACIO+.2,son('cohete')],[ESPACIO+1.3,son('explosion')],
+    ...[1.7,1.98,2.26].map(q=>[ESPACIO+q,son('construir')]),[LLEGADA+.05,()=>{A.musica('jefe');A.efecto('alerta')}],
+    ...Array.from({length:18},(_,i)=>[LLEGADA+.6+i*.125,()=>{A.efecto(i%2?'subfusil':'pistola');A.efecto('muerte')}]),[LLEGADA+2.9,son('alerta')],
+    [ATAQUE,()=>{A.musica(null);A.efecto('explosion')}],...Array.from({length:7},(_,i)=>[ATAQUE+LETRA+i*CADA,son('golpe')]),[ATAQUE+1.3,son('nivel')],
+    [ATAQUE+2.1,()=>{A.efecto('explosion');MJ.Pantalla.mostrarSello(true);document.getElementById('sello').animate([{transform:'scale(2.6)',opacity:0},{transform:'scale(1)',opacity:.96}],{duration:150,easing:'ease-in'})}]];
+
+  const INTRO=E.INTRO={sello:false,t:0,son:0,visible:false,
+    entrar(){if(!D)preparar();this.t=0;this.son=0;this.visible=true},
+    actualizar(dt){
+      this.t+=dt;while(this.son<SONIDOS.length&&SONIDOS[this.son][0]<=this.t)SONIDOS[this.son++][1]();
+      if(this.t>=FIN||I.algunaPulsacion()){if(this.t<FIN)A.efecto('ok');if(this.t<ATAQUE)A.musica(null);this.visible=false;App.ir(E.MENU)}},
+    dibujar(x){
+      const t=this.t;App.region(0,0,W,H,0);x.save();
+      // sacudida: al tocar suelo, cuando aparece la reina y con cada letra (se apaga desde los ajustes del juego)
+      const g=App.ajustes.sacudida===false?0:t>ESPACIO+1.25&&t<ESPACIO+1.6||t>LLEGADA+2.3&&t<ATAQUE||t>ATAQUE+LETRA&&t<ATAQUE+LETRA+CADA*7||t>ATAQUE+2.1&&t<ATAQUE+2.3?1:0;
+      if(g){negro(x);x.translate(Math.round(Math.sin(t*71)*1.4),Math.round(Math.cos(t*53)*1.4))}
+      if(t<ESPACIO)espacio(x,t);else if(t<LLEGADA)llegada(x,t-ESPACIO);else if(t<ATAQUE)ataque(x,t-LLEGADA);else titulo(x,t-ATAQUE);
+      x.restore();for(const c of[0,ESPACIO,LLEGADA])persiana(x,1-Math.abs(t-c)/.22);
+      if(t<ATAQUE){const b=tramo(t,ATAQUE-.25,ATAQUE);if(b>0){x.fillStyle='rgba(242,240,230,'+b.toFixed(2)+')';x.fillRect(0,0,W,H)}}}};
+  // el juego arranca yendo al menú: esa primera vez pasa antes por la animación
+  const ir=App.ir;App.ir=function(e){App.ir=ir;ir(e===E.MENU?INTRO:e)};
 }
 $('#arcadeX').onclick=cerrarArcade;
 // si el foco queda en la base, las teclas no la tocan: Esc sale y cualquier otra devuelve el foco al juego
