@@ -79,10 +79,16 @@ test('expediciones, hangar, rover, taladro y sueño', async ({ page }) => {
   });
 
   await test.step('quien se acuesta de madrugada se despierta ese mismo día', async () => {
-    const sol = await page.evaluate(() => { const H = window.__hab; H.S.hour = 2; H.dormirHastaManana(); return H.S.sol; });
+    const sol = await page.evaluate(() => {
+      // El aviso dura 5 segundos y en un equipo lento puede irse antes de mirarlo: se anotan todos a medida que aparecen.
+      window.__avisos = '';
+      new MutationObserver((cambios) => cambios.forEach((c) => c.addedNodes.forEach((n) => { window.__avisos += `${n.textContent}\n`; })))
+        .observe(document.querySelector('#juego'), { childList: true, subtree: true });
+      const H = window.__hab; H.S.hour = 2; H.dormirHastaManana(); return H.S.sol;
+    });
     await expect.poll(() => page.evaluate(() => window.__hab.S.hour)).toBeGreaterThanOrEqual(7);
     expect(await page.evaluate(() => [window.__hab.S.sol, window.__hab.S.hour < 9])).toEqual([sol, true]);
-    await expect(page.locator('#avisosBreves')).toContainText('You slept 5 hours');
+    await expect.poll(() => page.evaluate(() => window.__avisos)).toContain('You slept 5 hours');
   });
 });
 
