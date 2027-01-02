@@ -23,3 +23,20 @@ test('la caminata mueve a los astronautas con un pie siempre en el piso', async 
     expect(m.zancada).toBeGreaterThan(.5);
   }
 });
+
+test('al correr, el pie apoyado retrocede a la velocidad con que se acompasa el avance', async ({ page }) => {
+  await abrirMenu(page);
+  const { medida, declarada } = await page.evaluate(() => {
+    const THREE = window.THREE, P3 = window.Personas3D, m = P3.traje(0xecebe6), dt = 1 / 200, apoyado = [];
+    let antes = null;
+    for (let i = 0; i < 600; i++) {
+      P3.posar(m, 'correr', i * dt, dt);
+      m.g.updateMatrixWorld(true);
+      const pies = ['L', 'R'].map(N => m.J['ankle' + N].localToWorld(new THREE.Vector3(0, -.11, .13)));
+      if (antes && i > 200) pies.forEach((p, k) => { if (p.y < .03) apoyado.push((antes[k].z - p.z) / dt); });
+      antes = pies;
+    }
+    return { medida: apoyado.reduce((a, b) => a + b, 0) / apoyado.length, declarada: P3.velCorrer };
+  });
+  expect(Math.abs(medida - declarada)).toBeLessThan(.25);
+});
