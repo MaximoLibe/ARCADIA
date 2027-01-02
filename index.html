@@ -131,7 +131,7 @@ body.modo-construccion #pestanaConstruccion{transform:none;opacity:1;transition:
 .interruptor.on::after{transform:translateX(18px);background:#fff}
 
 /* ===== Paneles laterales y textos ===== */
-#info{left:max(12px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px));width:310px;max-width:calc(100% - 32px);max-height:calc(100% - 200px);overflow:auto;border-radius:10px}
+#info{left:max(12px,env(safe-area-inset-left,0px));top:calc(108px + env(safe-area-inset-top,0px));width:310px;max-width:calc(100% - 32px);max-height:calc(100% - 216px);overflow:auto;border-radius:10px}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(19,48,92,.45)}
 .ph h4{margin:0;font-size:14px;letter-spacing:1px;text-transform:uppercase;display:flex;align-items:center;gap:7px}
 .ph h4 svg{width:16px;height:16px;fill:none;stroke:var(--sector,#fff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -692,7 +692,7 @@ button.tecla .bi{pointer-events:none}
 /* Tutorial */
 #tutorial{position:fixed;inset:0;z-index:66;pointer-events:auto}
 #tutorial .tu-foco{position:fixed;border-radius:12px;box-shadow:0 0 0 4px #fff,0 0 0 9999px rgba(2,6,14,.68);transition:all .35s ease;pointer-events:none}
-#tutorial .tu-caja{position:fixed;width:min(380px,calc(100% - 32px));padding:14px 16px;border-radius:12px;background:#081528;border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.6);transition:all .35s ease}
+#tutorial .tu-caja{position:fixed;box-sizing:border-box;width:min(380px,calc(100% - 32px));padding:14px 16px;border-radius:12px;background:#081528;border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.6);transition:all .35s ease}
 #tutorial .tu-caja h4{margin:0 0 6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
 #tutorial .tu-caja p{margin:0 0 10px;font-size:13px;line-height:1.45;font-weight:400}
 #tutorial .tu-pie{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
@@ -734,7 +734,7 @@ button.tecla .bi{pointer-events:none}
 .ex-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.ex-cal button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;padding:7px 2px;cursor:pointer;font-size:12px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .ex-cal button b{font-size:15px}.ex-cal button.on{background:#1f7fd6;border-color:#1f7fd6;color:#fff}.ex-cal button.tor{border-color:#ff6b6b;color:#ffb0b0}.ex-cal button.tor.on{background:#b02a2a;color:#fff}.ex-cal button:disabled{opacity:.35;cursor:default}
 .ex-aviso{font-size:13px;min-height:1.4em;color:#ffd36b}
-#mmSala{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:6;background:rgba(10,14,22,.85);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:3px 9px;color:#fff;font-size:11.5px;max-width:240px;text-align:center;pointer-events:none}
+#mmSala{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:6;background:rgba(10,14,22,.85);border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:3px 9px;color:#fff;font-size:11.5px;max-width:240px;text-align:center;pointer-events:none}
 #mmSala[hidden],body.en-intro #mmSala{display:none!important}
 @media (max-width:900px){#mmSala{bottom:calc(152px + env(safe-area-inset-bottom,0px));font-size:10.5px}}
 .reserva{margin:6px 0 10px}.reserva .row{display:flex;justify-content:space-between;font-size:13px}.reserva .rb{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:2px 0 6px;overflow:hidden}.reserva .rb b{display:block;height:100%;background:#c8a26a}
@@ -799,10 +799,10 @@ body.rosario-hack #img-perro,body.rosario-hack .tu-perro,body.rosario-hack .hud-
 #golpeFlash{position:fixed;inset:0;pointer-events:none;z-index:60;background:radial-gradient(ellipse at center,transparent 40%,rgba(255,0,0,.65));opacity:0;transition:opacity .35s}
 #golpeFlash.on{opacity:1;transition:none}#golpeFlash.negro{background:#000;opacity:1;transition:opacity 1.2s}
 #hkVoz{position:fixed;z-index:30;background:#fff;color:#b00;font:800 15px Helvetica,Arial;padding:7px 12px;border-radius:12px;border:2px solid #b00;pointer-events:none;white-space:nowrap;animation:hkVozA 1s ease-in-out infinite}
-#hkVoz::before{content:'';position:absolute;right:100%;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#b00}
+#hkVoz::before{content:'';position:absolute;right:14px;bottom:100%;border:7px solid transparent;border-bottom-color:#b00}
 #hkVoz[hidden]{display:none}@keyframes hkVozA{50%{transform:scale(1.08)}}
 body.rosario-hack #img-perro,body.rosario-hack .tu-perro,body.rosario-hack .hud-mperro{filter:none;animation:none}
-@media (max-height:520px){.pc-papers{gap:8px 12px}.pc-papers .pc-bot{min-height:40px}.pc-paper{font-size:18px;padding:8px 12px}.pc-paper h3{font-size:21px}.pc-paper p{margin:4px 0}.pc-fila .pc-bot{padding:4px 10px}.pc-paper .fuente{font-size:16px}.pc-area:has(.pc-papers),.pc-area:has(.pc-paper){padding:8px;gap:8px}.pc-monitor{padding:10px 10px 22px;border-radius:14px}.pc-tab{padding:7px 2px;font-size:17px}.pc-barra{font-size:18px}.pc-bot{font-size:17px;padding:7px 4px}.pc-grilla{gap:14px 24px}.pc-texto,.pc-datos{font-size:17px}.pc-tecla{min-width:26px;height:26px;font-size:16px}.pc-tecla.ancha{min-width:70px}.pc-campo{font-size:24px;min-height:28px}.pc-clave{padding:8px 14px;gap:5px}.pc-clave h3{font-size:20px}.pc-restaura .big{font-size:32px}.pc-perro{font-size:17px}.pc-perro img{width:70px;height:70px}}
+@media (max-height:520px){.pc-papers{gap:8px 12px}.pc-papers .pc-bot{min-height:40px}.pc-paper{font-size:18px;padding:8px 12px}.pc-paper h3{font-size:21px}.pc-paper p{margin:4px 0}.pc-fila .pc-bot{padding:4px 10px}.pc-paper .fuente{font-size:16px}.pc-area:has(.pc-papers),.pc-area:has(.pc-paper){padding:8px;gap:8px}.pc-monitor{padding:10px 10px 32px;border-radius:14px}.pc-tab{padding:7px 2px;font-size:17px}.pc-barra{font-size:18px}.pc-bot{font-size:17px;padding:7px 4px}.pc-grilla{gap:14px 24px}.pc-texto,.pc-datos{font-size:17px}.pc-tecla{min-width:26px;height:26px;font-size:16px}.pc-tecla.ancha{min-width:70px}.pc-campo{font-size:24px;min-height:28px}.pc-clave{padding:8px 14px;gap:5px}.pc-clave h3{font-size:20px}.pc-restaura .big{font-size:32px}.pc-perro{font-size:17px}.pc-perro img{width:70px;height:70px}}
 #roverCam{position:fixed;inset:0;pointer-events:none;z-index:40}#roverCam[hidden]{display:none}.rc-marco{position:absolute;inset:14px;border:2px solid rgba(255,255,255,.55);border-radius:10px;box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
 .rc-txt{position:absolute;left:30px;bottom:30px;font:700 13px/1 monospace;letter-spacing:.1em;color:#fff;text-shadow:0 1px 3px #000}.rc-txt b{color:#ff4a4a}.rc-ayuda{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font:12px monospace;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:6px}
 body.rover-fp #minimapa,body.rover-fp .hud-perro{display:none!important}
@@ -826,13 +826,13 @@ body.rover-fp #minimapa,body.rover-fp .hud-perro{display:none!important}
 #avisosBreves .aviso-breve{font-size:12.5px;padding:7px 12px}
 @media (max-width:900px){#avisosBreves{bottom:calc(210px + env(safe-area-inset-bottom,0px));width:min(320px,46vw)}#avisosBreves .aviso-breve{font-size:11.5px;padding:5px 9px}}
 #avisoCentro,#avisoTormenta,#alertaRoja{display:none!important}
-body.en-intro #avisosBreves{display:none!important}
+body.en-intro #avisosBreves,body.en-intro #btnMapa,body.rover-fp #btnsIzq{display:none!important}
 .aviso-breve{background:rgba(10,14,22,.9);border:1px solid rgba(255,255,255,.25);border-left:4px solid #7fe0ff;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.45);animation:tin .3s ease-out;transition:opacity .5s,transform .5s}
 .aviso-breve.good{border-left-color:#5fd38d}.aviso-breve.bad{border-left-color:#ff5a5a}.aviso-breve.rad{border-left-color:#ffd23f}.aviso-breve.fuera{opacity:0;transform:translateY(-8px)}
 .pd-cab{position:relative}.pd-x{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.1);border:1px solid var(--line);color:#fff;border-radius:6px;padding:3px 7px;font-weight:700;cursor:pointer;display:flex;gap:6px;align-items:center}
 #radioBtns{display:flex;align-items:center;gap:4px;padding-left:6px;border-left:1px solid var(--line)}#radioBtns[hidden]{display:none}#radioBtns .btn{padding:4px 8px;min-width:30px}.rd-nota{font-size:11px;letter-spacing:.06em;color:#ffd36b;white-space:nowrap}
 #radioBtns.pausada .rd-nota{opacity:.5}
-#minimapa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:170px;height:170px;border-radius:50%;z-index:6;pointer-events:none;
+#minimapa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(110px + env(safe-area-inset-bottom,0px));width:170px;height:170px;border-radius:50%;z-index:6;pointer-events:none;
   background:rgba(10,14,22,.78);border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.45)}
 body.en-intro #minimapa,body.en-granja #minimapa,body:not(.controlando) #minimapa{display:none!important}
 @media (max-width:900px){#minimapa{width:128px;height:128px;bottom:calc(178px + env(safe-area-inset-bottom,0px))}}
@@ -853,15 +853,28 @@ body.tactil.en-intro #tactil,body.tactil:has(#minijuego:not([hidden])) #tactil,b
 .tc-pto.p1{left:30px;top:30px}.tc-pto.p2{right:30px;top:30px}.tc-pto.p3{left:30px;bottom:30px}.tc-pto.p4{right:30px;bottom:30px}
 .tc-chico{position:absolute;width:52px;height:52px;font-size:20px}
 .tc-pausa{left:max(32px,env(safe-area-inset-left,0px));bottom:calc(196px + env(safe-area-inset-bottom,0px))}
-.tc-obj{right:calc(max(12px,env(safe-area-inset-right,0px)) + 104px);top:calc(70px + env(safe-area-inset-top,0px))}
+.tc-obj{right:calc(max(12px,env(safe-area-inset-right,0px)) + 104px);top:calc(82px + env(safe-area-inset-top,0px))}
 /* HUD compacto en pantallas bajas (celular en horizontal) */
-body.tactil #btnsIzq{right:auto;bottom:auto;top:calc(72px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));gap:8px;zoom:.72}
+body.tactil #btnsIzq{right:auto;bottom:auto;top:calc(150px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));gap:8px;zoom:.72}
 body.tactil #hint{display:none!important}
 /* el panel de un módulo se abre donde están los botones redondos: se corren a su derecha para no tapar el título */
 body.tactil:not(.panel-izq):has(#info:not([hidden])) #btnsIzq{left:calc(460px + env(safe-area-inset-left,0px))}
-body.tactil #minimapa{width:92px;height:92px;top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;right:max(12px,env(safe-area-inset-right,0px))}
+body.tactil #minimapa{width:92px;height:92px;top:calc(70px + env(safe-area-inset-top,0px));bottom:auto;right:max(12px,env(safe-area-inset-right,0px))}
 @media (max-height:520px){
   body.tactil #stats{zoom:.62}
+  body.tactil #btnsIzq{top:calc(88px + env(safe-area-inset-top,0px))}
+  body.tactil #info{top:calc(92px + env(safe-area-inset-top,0px))}
+  body.tactil #minimapa{top:calc(58px + env(safe-area-inset-top,0px))}.tc-obj{top:calc(70px + env(safe-area-inset-top,0px))}
+  body.tactil #mmSala{top:calc(156px + env(safe-area-inset-top,0px));bottom:auto}
+  body.tactil:not(.panel-izq):has(#info:not([hidden]) .tabla-gas) #btnsIzq{left:calc(530px + env(safe-area-inset-left,0px))}
+  body.tactil #panelDer{top:calc(146px + env(safe-area-inset-top,0px))}
+  body.tactil .rc-txt{left:50%;transform:translateX(-50%)}body.tactil .rc-ayuda{display:none}
+  body.tactil #avisosBreves{left:calc(180px + env(safe-area-inset-left,0px));bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+  body.tactil #hackBox{top:calc(76px + env(safe-area-inset-top,0px));zoom:.8}
+  body.tactil #mision{top:calc(92px + env(safe-area-inset-top,0px))}
+  body.tactil.controlando #mision{right:calc(250px + env(safe-area-inset-right,0px))}
+  .sv-carta{gap:8px;padding:12px 18px}.sv-carta h3{font-size:18px}.sv-carta p{font-size:12.5px;line-height:1.4}.sv-carta ul{font-size:12px;line-height:1.45}.sv-btn{padding:8px 20px;font-size:15px}
+  .gc-ov .gc-caja{padding:10px 16px 0}.gc-ov .gc-pie{position:sticky;bottom:0;margin-top:0;padding:8px 0;background:#0b1019}
   body.tactil #clockbox{top:calc(6px + env(safe-area-inset-top,0px))!important;bottom:auto!important;zoom:.62}
   body.tactil #cats{zoom:.7;max-width:none}
   body.tactil #info,body.tactil #panelDer{zoom:.78}
@@ -968,7 +981,7 @@ body.manejando-rover #btnsIzq,body.manejando-rover #cats{opacity:.35;pointer-eve
 #avisoCentro{left:50%;top:calc(150px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:10px 18px;border-radius:12px;background:rgba(90,16,16,.94);border:2px solid #ff8a7a;color:#fff;font-size:15px;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .25s ease-out;z-index:12;max-width:calc(100% - 32px);text-align:center}
 /* Botón del cadete (automático / manual arriba / primera persona) */
 #btnCadete{position:relative}
-#btnCadete .cad-modo{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.12em;color:#fff;background:rgba(11,19,32,.92);padding:1px 5px;border-radius:6px;white-space:nowrap}
+#btnCadete .cad-modo{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.12em;color:#fff;background:rgba(11,19,32,.92);padding:1px 5px;border-radius:6px;white-space:nowrap}
 #btnCadete.on .cad-modo{background:var(--naranja)}
 body.primera-persona #mira{display:block!important}
 body.en-granja #btnNotif,body.en-intro #btnNotif{display:none!important}
@@ -2728,7 +2741,7 @@ function posar(mod,anim,t,dt){
   mod.cy=(mod.cy||0)+(tg.y-(mod.cy||0))*k;mod.J.pelvis.position.y=.98+mod.cy;
   mod.cx=(mod.cx||0)+((tg.x||0)-(mod.cx||0))*k;mod.J.pelvis.position.x=mod.cx;
 }
-return{persona,traje,posar,NAMES,velCaminar:CAMINATA.vel};
+return{persona,traje,posar,NAMES,velCaminar:CAMINATA.vel,velCorrer:3.85}; // m/s del pie apoyado, con el modelo a tamaño real
 })();
 window.Personas3D=Personas3D;
 
@@ -3846,6 +3859,20 @@ const D=[
 ['Cráteres guardados de Mars Trek (no se pudo consultar en vivo).','Saved Mars Trek craters (live query failed).','Crateri salvati di Mars Trek (consultazione dal vivo non riuscita).'],
 ['Cráter de impacto que apareció en los últimos años: en fotos viejas no estaba. Sirve para saber con qué frecuencia caen meteoritos sobre la base.','Impact crater that appeared in recent years: it was not there in old photos. It helps us know how often meteorites fall on the base.','Cratere da impatto apparso negli ultimi anni: nelle vecchie foto non c\'era. Serve a sapere con quale frequenza cadono meteoriti sulla base.'],
 ['(de día)','(by day)','(di giorno)'],['(de noche)','(at night)','(di notte)'],['¡DEFENDÉ LA BASE!','DEFEND THE BASE!','DIFENDI LA BASE!'],
+// ---------- bugs visuales: textos que quedaban en español ----------
+['Un día marciano (sol) dura 24 horas y 37 minutos.','A Martian day (sol) lasts 24 hours and 37 minutes.','Un giorno marziano (sol) dura 24 ore e 37 minuti.'],
+['Las señales de radio tardan entre 4 y 24 minutos en ir de Marte a la Tierra.','Radio signals take between 4 and 24 minutes to travel from Mars to Earth.','I segnali radio impiegano tra 4 e 24 minuti per andare da Marte alla Terra.'],
+['40,0° N · 190,0° E · NASA Mars Trek','40.0° N · 190.0° E · NASA Mars Trek','40,0° N · 190,0° E · NASA Mars Trek'],['Mapas: NASA/JPL-Caltech','Maps: NASA/JPL-Caltech','Mappe: NASA/JPL-Caltech'],['Foto oficial de la NASA tomada en Marte','Official NASA photo taken on Mars','Foto ufficiale della NASA scattata su Marte'],
+['Opciones','Options','Opzioni'],
+['Salir al menú principal','Quit to main menu','Esci al menu principale'],
+['Comandante','Commander','Comandante'],
+['Ingeniera','Engineer','Ingegnera'],
+['espectrómetro Raman ultravioleta y fluorescencia de rayos X, ambos en el brazo robótico','ultraviolet Raman spectrometer and X-ray fluorescence, both on the robotic arm','spettrometro Raman ultravioletto e fluorescenza a raggi X, entrambi sul braccio robotico'],
+['par de cámaras con zoom en el mástil que toman imágenes en 3D','pair of zoom cameras on the mast that take 3D images','coppia di fotocamere con zoom sull\'albero che scattano immagini in 3D'],
+['estación meteorológica: viento, presión, temperatura, humedad y polvo','weather station: wind, pressure, temperature, humidity and dust','stazione meteorologica: vento, pressione, temperatura, umidità e polvere'],
+['láser, cámara y espectrómetros en la cabeza del mástil; analiza rocas a varios metros','laser, camera and spectrometers on the mast head; analyses rocks several metres away','laser, fotocamera e spettrometri in cima all\'albero; analizza rocce a diversi metri'],
+['fluorescencia de rayos X en el brazo; mapea elementos en manchas del tamaño de un grano de sal','X-ray fluorescence on the arm; maps elements in spots the size of a grain of salt','fluorescenza a raggi X sul braccio; mappa gli elementi in punti grandi come un granello di sale'],
+['radar de penetración en el suelo, montado en la parte trasera del rover','ground-penetrating radar mounted on the back of the rover','radar a penetrazione del suolo, montato sul retro del rover'],
 [' m de 20 m',' m of 20 m',' m di 20 m'],
 ];
 const ESC=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -3860,7 +3887,7 @@ const SALTAR=new Set(['SCRIPT','STYLE','TEMPLATE','TEXTAREA','INPUT']);
 function nodo(n){if(n.nodeType===3){const p=n.parentNode;if(!p||SALTAR.has(p.nodeName))return;const v=n.nodeValue,propio=n.__trad===v;if(propio&&n.__idx===idx)return;
     // si el texto lo puso el traductor, se vuelve a traducir desde el español original (así funciona pasar de inglés a italiano)
     const es=propio&&n.__es!=null?n.__es:v,t=texto(es);n.__es=t!==es?es:null;if(t!==v)n.nodeValue=t;n.__trad=n.nodeValue;n.__idx=idx;return}
-  if(n.nodeType!==1||SALTAR.has(n.nodeName))return;for(const a of['title','aria-label','placeholder']){const v=n.getAttribute&&n.getAttribute(a);if(!v)continue;
+  if(n.nodeType!==1||SALTAR.has(n.nodeName))return;for(const a of['title','aria-label','placeholder','alt']){const v=n.getAttribute&&n.getAttribute(a);if(!v)continue;
     const g=n.__at||(n.__at={}),q=g[a],propio=q&&q.trad===v;if(propio&&q.idx===idx)continue;
     const es=propio?q.es:v,t=texto(es);g[a]={es,trad:t,idx};if(t!==v)n.setAttribute(a,t)}
   for(const c of n.childNodes)nodo(c)}
@@ -3877,6 +3904,9 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',iniciar);
 return{texto,activar};
 })();
 window.Traductor=Traductor;
+// para todos los módulos: elegir entre [español, inglés, italiano] y el formato de los números
+window.L3=a=>a[{es:0,en:1,it:2}[Ajustes.get('idioma')]]??a[0];
+window.REGION=()=>({en:'en-US',it:'it-IT'})[Ajustes.get('idioma')]||'es-AR';
 </script>
 
 <script>
@@ -4149,7 +4179,7 @@ const DIFICULTAD={
 };
 // ======================= ESTADO =======================
 let S,terrain,occ,speed=0,tool=null,shape='esfera',rot=0,sel=null,radar=false,cat=null,demolishArm=0,hoverCell=null,lastSpend=0;
-const fmt=(n,d=0)=>Number(n).toLocaleString('es-AR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=(n,d=0)=>Number(n).toLocaleString(REGION(),{maximumFractionDigits:d,minimumFractionDigits:d});
 let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};
 const has=t=>S.mods.some(m=>m.type===t);
 const count=t=>S.mods.filter(m=>m.type===t).length;
@@ -5191,7 +5221,7 @@ function rebuildTerrainDecor(){
     const d=mesh(new THREE.CircleGeometry(.85,24),new THREE.MeshStandardMaterial({color:0x4a2214,roughness:1}),false);d.rotation.x=-Math.PI/2;d.position.set(x,.03,z);decorRoot.add(d);
     const rim=mesh(new THREE.TorusGeometry(.92,.16,6,24),new THREE.MeshStandardMaterial({color:0x8c4a2b,roughness:1,map:grain}));rim.rotation.x=Math.PI/2;rim.scale.z=.5;rim.position.set(x,.03,z);decorRoot.add(rim)}
   // grilla
-  const pts=[];const h=GRID*CELL/2;for(let k=0;k<=GRID;k++){const v=-h+k*CELL;pts.push(-h,.05,v,h,.05,v,v,.05,-h,v,.05,h)}
+  const pts=[];const h=GRID*CELL/2;for(let k=0;k<=GRID;k++){const v=-h+k*CELL;for(let q=0;q<GRID;q++){const a=-h+q*CELL,b=a+CELL;pts.push(a,.05,v,b,.05,v,v,.05,a,v,.05,b)}}
   const gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
   gridLines=new THREE.LineSegments(gg,new THREE.LineBasicMaterial({color:0x000000,transparent:true,opacity:.32}));gridLines.visible=false;decorRoot.add(gridLines);
   // borde de la zona explorada
@@ -5481,7 +5511,7 @@ const MINIJUEGOS={
    const t=performance.now()/1000;onda(j.fo,j.ao,'#ffffff',3,t*2);onda(j.f,j.a,'#e8423a',4,t*2);
    c.fillStyle='#cfe3ff';c.font='700 15px Helvetica,Arial';c.textAlign='left';c.fillText('Frecuencia',40,325);c.fillText('Amplitud',40,375);
    for(const[y,v]of[[320,(j.f-.5)/4.5],[370,(j.a-.2)/.8]]){c.fillStyle='#163552';c.fillRect(160,y-6,400,12);c.fillStyle='#4cc3ff';c.fillRect(160,y-6,400*Math.max(0,Math.min(1,v)),12);c.fillStyle='#fff';c.fillRect(160+400*Math.max(0,Math.min(1,v))-3,y-11,6,22)}
-   c.fillStyle=this.coincide(j)?'#5fd38d':'#ffb066';c.fillText(this.coincide(j)?'¡COINCIDEN!':'Ritmo objetivo: '+j.fo.toFixed(1)+' por segundo',580,345)}},
+   c.fillStyle=this.coincide(j)?'#5fd38d':'#ffb066';c.textAlign='right';c.fillText(this.coincide(j)?'¡COINCIDEN!':L3(['Ritmo objetivo: ','Target rhythm: ','Ritmo obiettivo: '])+fmt(j.fo,1)+L3([' por segundo',' per second',' al secondo']),680,296);c.textAlign='left'}},
  sellos:{titulo:'Sellar fugas de la esclusa',sub:'La ventisca aflojó los burletes: tocá cada fuga (donde sale aire) para sellarla',
   ayuda:()=>usandoMando?'Cruceta: elegir fuga · A sellar':'Clic en cada fuga · o flechas + Enter',
   iniciar(j){j.f=[...Array(6)].map((_,k)=>({a:k/6*Math.PI*2+Math.random()*.7,ok:false}));j.sel=0;j.tt=0;j.par=[]},
@@ -5609,7 +5639,7 @@ const MINIJUEGOS={
    c.fillStyle='#4f9a32';c.beginPath();c.ellipse(X-4,Y+2,6,4,.4,0,7);c.fill();c.fillStyle='#cfe3ff';c.font='700 12px Helvetica,Arial';c.textAlign='center';c.fillText('TIERRA',X,Y+32);
    const x=60+j.az*600,y=40+(1-j.el)*300,ok=Math.hypot(j.az-j.taz,(j.el-j.tel)*.8)<.035;c.strokeStyle=ok?'#5fd38d':'#ffb066';c.lineWidth=3;c.beginPath();c.arc(x,y,26,0,7);c.stroke();
    c.beginPath();c.moveTo(x-38,y);c.lineTo(x-14,y);c.moveTo(x+14,y);c.lineTo(x+38,y);c.moveTo(x,y-38);c.lineTo(x,y-14);c.moveTo(x,y+14);c.lineTo(x,y+38);c.stroke();
-   c.fillStyle='#cfe3ff';c.font='700 15px Helvetica,Arial';c.textAlign='left';c.fillText('Acimut '+Math.round(j.az*360)+'°   ·   Elevación '+Math.round(j.el*90)+'°',40,392);
+   c.fillStyle='#cfe3ff';c.font='700 15px Helvetica,Arial';c.textAlign='left';c.fillText(L3(['Acimut ','Azimuth ','Azimut '])+Math.round(j.az*360)+'°   ·   '+L3(['Elevación ','Elevation ','Elevazione '])+Math.round(j.el*90)+'°',40,392);
    c.fillStyle=ok?'#5fd38d':'#9fb0c6';c.textAlign='right';c.fillText(ok?'Señal: '+Math.min(100,Math.round(j.ok/1.5*100))+' %':'Sin señal',680,392)}},
  cosecha:{titulo:'Recolectar cultivos',sub:'Cosechá las plantas maduras (las que tienen hojas grandes)',
   ayuda:()=>usandoMando?'Cruceta mover · A cosechar':'Clic en cada planta madura · o flechas + Enter',
@@ -5627,7 +5657,7 @@ function updateMinijuego(dt){
   if(!MJ)return;const D=MINIJUEGOS[MJ.tipo];MJ.t+=dt;
   // si el control ya movió el minijuego en este cuadro no se repite el paso (así no corre el doble de rápido)
   if(D.paso&&performance.now()-(MJ.tMando||0)>120)D.paso(MJ,dt,null,null);
-  D.dibujar(MJ,mjCtx());
+  mjCtx().clearRect(0,0,720,420);D.dibujar(MJ,mjCtx());
   if(MJ.hecho){const c=mjCtx();c.fillStyle='rgba(10,40,20,.55)';c.fillRect(0,0,720,420);c.fillStyle='#5fd38d';c.font='700 34px Helvetica,Arial';c.textAlign='center';c.fillText('¡TAREA COMPLETA!',360,215);
     MJ.fin-=dt;if(MJ.fin<=0)cerrarMinijuego(true)}
 }
@@ -5974,7 +6004,7 @@ const DIAG_GASES=`<svg class="diag" viewBox="0 0 600 380">
   <rect x="290" y="286" width="120" height="26" rx="8" fill="#0f1a2b" stroke="#ffb347"/><text x="350" y="303">PLÁSTICOS</text>
   <rect x="290" y="324" width="120" height="26" rx="8" fill="#0f1a2b" stroke="#ffb347"/><text x="350" y="341">R-SOFC GENERADOR</text>
   <rect x="290" y="356" width="160" height="22" rx="8" fill="#0f1a2b" stroke="#ffb347"/><text x="370" y="371">MAQUINARIA PESADA</text></g></svg>`;
-function powerRows(sh,w){const fh=sh==='esfera'?'200·π·2³ / 3':'50·π·2²·6',fl=sh==='esfera'?'2²·π·3,6':'6·2·7,15';
+function powerRows(sh,w){const fh=sh==='esfera'?'200·π·2³ / 3':'50·π·2²·6',fl=(sh==='esfera'?'2²·π·':'6·2·')+(sh==='esfera'?fmt(3.6,1):fmt(7.15,2));
   return`<div><div class="row"><span>Calefacción <span class="f">${fh}</span></span><span>${fmt(heatW(sh))} W</span></div><div class="row"><span>Iluminación <span class="f">${fl}</span></span><span>${fmt(lightW(sh))} W</span></div>${w?`<div class="row"><span>Equipos de adentro</span><span>${fmt(w)} W</span></div>`:''}<div class="row"><span><b>Total</b></span><span>${fmt(heatW(sh)+lightW(sh)+(w||0))} W</span></div></div>`}
 const icoSector=ty=>`<svg viewBox="0 0 24 24">${ICONS[SECTOR[ty]]}</svg>`;
 function renderInfo(){
@@ -5982,7 +6012,7 @@ function renderInfo(){
   if(showGas&&!sel&&!showEnergy){p.style.setProperty('--sector',COLOR_SECTOR.oxigeno);
     const val={n2:S.gas?S.gas.n2:0,o2:S.res.o2,ch4:S.res.ch4,h2:S.gas?S.gas.h2:0,co:S.gas?S.gas.co:0};
     p.innerHTML=`<div class="ph"><h4><svg viewBox="0 0 24 24">${ICONS.oxigeno}</svg>Gases de la base</h4><button class="x" id="cx">✕</button></div><div class="pb">
-      <table class="tabla-gas"><tr><th>Reserva</th><th>Guardado</th><th>Capacidad</th><th>Consumo</th><th>Producción</th></tr>${Object.entries(GASES).map(([k,g])=>{const cap=capGas(k);return`<tr><td><b>${g.n} (${g.f})</b><div class="barra"><i style="width:${Math.min(100,val[k]/cap*100)}%"></i></div></td><td>${fmt(val[k],1)} kg</td><td>${fmt(g.L*cap/g.kg)} L · ${fmt(cap)} kg</td><td>${g.cons==null?'depende':fmt(g.cons,1)+' kg/día'}</td><td>${g.prod?fmt(g.prod,2)+' kg/día':'—'}</td></tr>`}).join('')}</table>
+      <table class="tabla-gas"><tr><th>Reserva</th><th>Guardado</th><th>Capacidad</th><th>Consumo</th><th>Producción</th></tr>${Object.entries(GASES).map(([k,g])=>{const cap=capGas(k);return`<tr><td><b>${g.n} (${g.f})</b><div class="barra"><i style="width:${Math.min(100,val[k]/cap*100)}%"></i></div></td><td>${fmt(val[k],1)} kg</td><td>${fmt(g.L*cap/g.kg)} L · ${fmt(cap)} kg</td><td>${g.cons==null?'depende':fmt(g.cons,1)+L3([' kg/día',' kg/day',' kg/giorno'])}</td><td>${g.prod?fmt(g.prod,2)+L3([' kg/día',' kg/day',' kg/giorno']):'—'}</td></tr>`}).join('')}</table>
       <p style="color:var(--muted);font-size:11.5px">${Object.values(GASES).map(g=>g.f+': '+g.nota).join(' ')}</p>${DIAG_GASES}
       <div class="fact">Cada pack de tanques de un gas suma otra reserva igual a la del cuadro. El nitrógeno no se fabrica: llega con los cohetes de la Tierra.</div></div>`;
     p.hidden=false;$('#cx').onclick=()=>{showGas=false;p.hidden=true};return}
@@ -6441,7 +6471,7 @@ function renderPanelDer0(p){
   if(panelTipo==='proteccion'){
     p.innerHTML=`<div class="pd-cab"><h3>${t('protTitulo')}</h3><p>${t('protSub')}</p></div><div class="pd-lista">
       <button class="cardb${protTool==='shield'?' on':''}" id="shieldCard" ${S.res.mat<COSTO_REGOLITO()?'disabled':''}><img alt="" src="${THUMB.shield}"><span class="ct"><b>Blindaje de regolito</b><small><span>Elegí una cúpula</span><em>10</em></small></span></button>
-      <div class="pilar ${S.shelter?'ok':''}"><h4><span>Refugio contra radiación</span><button class="interruptor${S.shelter?' on':''}" id="tglRefugio"></button></h4><p>La tripulación recibe mucha menos radiación, pero la granja, la cocina, el ocio, los taladros y la planta de agua se detienen y la cordura baja. Dosis: ${fmt(S.doseRate,2)} mSv/sol · acumulada ${fmt(S.dose,1)} de ${DOSE_LIMIT}.</p></div>
+      <div class="pilar ${S.shelter?'ok':''}"><h4><span>Refugio contra radiación</span><button class="interruptor${S.shelter?' on':''}" id="tglRefugio"></button></h4><p>La tripulación recibe mucha menos radiación, pero la granja, la cocina, el ocio, los taladros y la planta de agua se detienen y la cordura baja. Dosis: ${fmt(S.doseRate,2)} mSv/sol · acumulada ${fmt(S.dose,1)} ${L3(['de','of','di'])} ${DOSE_LIMIT}.</p></div>
       <div class="pilar ${S.anclajes?'ok':''}"><h4><span>Anclajes contra tornados</span><button class="interruptor${S.anclajes?' on':''}" id="tglAnclajes"></button></h4><p>Sujetan paneles, reactores, tanques y taladros para que un tornado de polvo no los dañe. Gastan 1.000 W mientras están activos.</p></div>
       <div class="pilar"><h4><span>Clima actual: ${t(S.clima)}</span></h4><p>${S.clima==='ventisca'?'Paneles al 20 %, calefacción +25 % y nadie puede salir: apagá lo que no sea vital y usá el metano guardado o el reactor.':S.clima==='tornado'?'Riesgo de daños en estructuras exteriores: activá los anclajes.':'Buen momento para construir afuera y guardar energía como metano.'}</p></div>
       </div><div class="pd-pie">Mapa real del lugar: tecla <b>${Ajustes.nombreTecla(Ajustes.tecla('mapa'))}</b>.</div>`;
@@ -6543,7 +6573,7 @@ function caraRobot(){const cv=document.createElement('canvas');cv.width=cv.heigh
   g.fillStyle='#1a1d22';g.fillRect(52,106,56,14);g.fillStyle='#ff4040';for(let k=0;k<6;k++)g.fillRect(55+k*9,108,5,10);return cv.toDataURL()}
 function ponerCaraRobot(on){const im=$('#img-perro');if(!im)return;if(on){if(!fotoPerro)fotoPerro=im.src;const u=caraRobot();im.src=u;document.querySelectorAll('img.hud-mperro,img.tu-perro').forEach(x=>x.src=u)}
   else if(fotoPerro){im.src=fotoPerro;document.querySelectorAll('img.hud-mperro,img.tu-perro').forEach(x=>x.src=fotoPerro)}}
-function decirRobot(txt){const v=$('#hkVoz'),im=$('#img-perro');if(!v)return;v.textContent=txt;const r=im&&im.getBoundingClientRect();if(!r||!r.width){v.hidden=true;return}v.style.left=(r.right+12)+'px';v.style.top=(r.top+r.height/2-16)+'px';v.hidden=false}
+function decirRobot(txt){const v=$('#hkVoz'),im=$('#img-perro');if(!v)return;if(!misionVisible){v.hidden=true;return}v.textContent=txt;const r=im&&im.getBoundingClientRect();if(!r||!r.width){v.hidden=true;return}v.hidden=false;const pa=$('#mision-caja').getBoundingClientRect();v.style.left=Math.max(8,pa.left-v.offsetWidth-14)+'px';const hb=$('#hackBox').getBoundingClientRect();v.style.top=Math.max(r.bottom+12,hb.right>v.offsetLeft?hb.bottom+10:0)+'px'}
 // ---- puertas del área de computadoras ----
 function puertasDe(m){return PUERTAS.filter(D=>D.m===m)}
 function cerrarPuertasSala(on){const m=salaPCdelCadete();if(!m){toast(L3(['Las puertas se cierran desde el área de computadoras.','The doors are closed from the computer area.','Le porte si chiudono dall\'area computer.']),'bad');return}
@@ -6674,7 +6704,7 @@ function cerrarCompu(){juegoNaves=null;cancelAnimationFrame(pcRaf);clearInterval
 function pintarHoraPC(){if(!S)return;$('#pcHora').textContent=L3(['Sol ','Sol ','Sol '])+S.sol+' · '+String(Math.floor(S.hour)).padStart(2,'0')+':'+String(Math.floor(S.hour%1*60)).padStart(2,'0')}
 // arranque como una PC de los 90 (se saltea con cualquier tecla, clic o botón)
 function pcArranque(){const b=$('#pcBoot');b.hidden=false;$('#pcEscritorio').style.visibility='hidden';PCson.pitido(1000,.2);
-  const L=['<b>ARCADIA BIOS v2.04</b>  (C) 2026 Equipo Tronador','CPU: RAD750 a 200 MHz','','MEM','','Detectando discos... HDD 0: ARCADIA-HAB 2,1 GB  <span class="ok">OK</span>','Detectando teclado...  <span class="ok">OK</span>','','Iniciando ARCADIA OS...'];let i=0,mem=0;
+  const L=['<b>ARCADIA BIOS v2.04</b>  (C) 2026 '+L3(['Equipo Tronador','Team Tronador','Team Tronador']),'CPU: RAD750 @ 200 MHz','','MEM','',L3(['Detectando discos...','Detecting drives...','Rilevamento dischi...'])+' HDD 0: ARCADIA-HAB '+fmt(2.1,1)+' GB  <span class="ok">OK</span>',L3(['Detectando teclado...','Detecting keyboard...','Rilevamento tastiera...'])+'  <span class="ok">OK</span>','',L3(['Iniciando ARCADIA OS...','Starting ARCADIA OS...','Avvio di ARCADIA OS...'])];let i=0,mem=0;
   clearInterval(pcBootT);pcBootT=setInterval(()=>{if(L[i]==='MEM'){mem+=8192;PCson.clic(.03,3000);b.innerHTML=L.slice(0,i).join('\n')+'\n'+L3(['Prueba de memoria: ','Memory test: ','Test memoria: '])+mem+'K'+(mem>=65536?' <span class="ok">OK</span>':'');if(mem<65536)return;i++;return}
     i++;if(i===6||i===8)PCson.disco(6);b.innerHTML=L.slice(0,i).join('\n').replace('MEM',L3(['Prueba de memoria: ','Memory test: ','Test memoria: '])+'65536K <span class="ok">OK</span>')+'_';if(i>=L.length){clearInterval(pcBootT);setTimeout(pcFinArranque,450)}},140)}
 function pcFinArranque(){if($('#pcBoot').hidden)return;clearInterval(pcBootT);$('#pcBoot').hidden=true;$('#pcEscritorio').style.visibility='';PCson.disco(4);pcIr(null);if(hackActivo())pcIr('programa')}
@@ -7497,7 +7527,7 @@ function pintarTele(){const L=CUERPOS[teleTab];teleSel=Math.min(teleSel,L.length
   $('#teleLista').querySelectorAll('button').forEach(b=>b.onclick=()=>{teleSel=+b.dataset.k;pintarTele();Sonido.efecto('nav')});
   const c=L[teleSel],ix=IDX(),et=k=>ix<0?k:(D_ETQ[k]||[k,k])[ix];
   $('.tele-corte').style.display=c.capas?'':'none';$('#teleCorteTxt').textContent=L3(['Ver por dentro (estructura)','See inside (structure)','Vedi dentro (struttura)']);
-  $('#teleInfo').innerHTML='<h3>'+L3(c.n)+'</h3><div class="sub">'+(teleTab==='planetas'?L3(['Visto desde Arcadia Planitia, Marte','Seen from Arcadia Planitia, Mars','Visto da Arcadia Planitia, Marte']):L3(['Objeto que viene de otra estrella','Object from another star','Oggetto che arriva da un\'altra stella']))+'</div><dl>'+c.d.map(([k,v])=>'<dt>'+et(k)+'</dt><dd>'+v+'</dd>').join('')+'</dl><p>'+L3(c.t)+'</p>'+(c.capas&&$('#teleCorte').checked?'<p><b>'+L3(['Capas, de adentro hacia afuera:','Layers, from the inside out:','Strati, dall\'interno all\'esterno:'])+'</b> '+c.capas.map((x,k)=>'<span style="color:'+x[2]+'">●</span> <b>'+(k+1)+'</b> '+L3(x[0])).join(' · ')+'</p>':'')+(c.te?'<p class="teoria">'+L3(c.te)+'</p>':'')}
+  $('#teleInfo').innerHTML='<h3>'+L3(c.n)+'</h3><div class="sub">'+(teleTab==='planetas'?L3(['Visto desde Arcadia Planitia, Marte','Seen from Arcadia Planitia, Mars','Visto da Arcadia Planitia, Marte']):L3(['Objeto que viene de otra estrella','Object from another star','Oggetto che arriva da un\'altra stella']))+'</div><dl>'+c.d.map(([k,v])=>'<dt>'+et(k)+'</dt><dd>'+(REGION()==='en-US'?v.replace(/(\d)\.(\d{3})(?!\d)/g,'$1,$2'):v)+'</dd>').join('')+'</dl><p>'+L3(c.t)+'</p>'+(c.capas&&$('#teleCorte').checked?'<p><b>'+L3(['Capas, de adentro hacia afuera:','Layers, from the inside out:','Strati, dall\'interno all\'esterno:'])+'</b> '+c.capas.map((x,k)=>'<span style="color:'+x[2]+'">●</span> <b>'+(k+1)+'</b> '+L3(x[0])).join(' · ')+'</p>':'')+(c.te?'<p class="teoria">'+L3(c.te)+'</p>':'')}
 function dibujarTele(){const cv=$('#teleCv'),g=cv.getContext('2d'),W=420,c=CUERPOS[teleTab][teleSel],t=teleT;g.clearRect(0,0,W,W);
   // estrellas fijas con un poco de titileo
   for(let k=0;k<120;k++){const x=(k*97.13)%W,y=(k*57.71+k*k*.37)%W,a=.25+.5*Math.abs(Math.sin(k*3.1+t*(.5+k%3)));g.fillStyle='rgba(255,255,255,'+a+')';g.fillRect(x,y,k%11?1:2,k%11?1:2)}
@@ -8338,7 +8368,7 @@ function revisarTraje(P,dt){
   P.vinoDe='dentro';P.trajeListo=false;
 }
 // vel: velocidad real al caminar, para que los pasos acompañen el avance (con tope, para que no parezca que corre)
-function animarPersona(P,dt,anim,vel){const mo=P.trajePuesto?P.tr:P.pe,ritmo=vel?Math.min(1.7,vel/(Personas3D.velCaminar*mo.g.scale.y)):1;
+function animarPersona(P,dt,anim,vel){const mo=P.trajePuesto?P.tr:P.pe,ritmo=vel?Math.min(1.9,vel/((anim==='correr'?Personas3D.velCorrer:Personas3D.velCaminar)*mo.g.scale.y)):1;
   P.ta+=dt*ritmo;Personas3D.posar(mo,anim||'quieto',P.ta+P.fase,dt)}
 function sueloDe(P){return P.fuera&&!zonaEsclusa(P.g.position)?0:PISO}
 function updateTripulacion(dt){
@@ -8386,7 +8416,7 @@ function updateTripulacion(dt){
           else if(P.dest&&P.dest.dormir){P.estado='dormir';P.antesDormir=P.g.position.clone();const m=P.dest.m,L=P.dest.lugar,c=aMundoDom(m,L.cx,L.cz),ryb=m.obj.userData.model.rotation.y+(lugaresBase(m)[P.dest.k]||0);
             P.yaw=ryb;P.g.position.set(c.x,PISO+.3,c.z).add(new THREE.Vector3(Math.cos(ryb),0,-Math.sin(ryb)).multiplyScalar(.32))}}}
       else{to.normalize();P.g.position.addScaledVector(to,paso);P.g.position.y=sueloDe(P);if(P.fuera)fueraDelCampo(P.g.position);const yo=Math.atan2(to.x,to.z);let d=yo-P.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));P.yaw+=d*Math.min(1,dtj*8)}
-      P.g.rotation.set(0,P.yaw,0);corre?animarPersona(P,dtj,'correr'):animarPersona(P,dtj,'caminar',P.fuera?.7:.8);continue}
+      P.g.rotation.set(0,P.yaw,0);animarPersona(P,dtj,corre?'correr':'caminar',(P.fuera?.7:.8)*(corre?2.4:1));continue}
     if(P.estado==='hacer'){P.t-=dtj;if(P.actividad==='cinta'&&P.cintaDe)subirACinta(P);P.g.rotation.set(0,P.yaw,0);animarPersona(P,dtj,P.actividad==='cinta'?'correr':P.fuera?'muestra':'trabajar');
       if(P.t<=0){if(P.actividad)terminarActividad(P);P.estado='pensar';P.t=.5+Math.random()*2;P.lugar=null}}
   }
@@ -8475,10 +8505,10 @@ function updateRover(dt){
     roverObj.g.visible=false}
 }
 // ---- cadete en manual ----
-const NOMBRE_MODO={auto:'AUTO',arriba:'MANUAL',fp:'1.ª PERS.'};
+const NOMBRE_MODO={auto:['AUTO','AUTO','AUTO'],arriba:['MANUAL','MANUAL','MANUALE'],fp:['1.ª PERS.','1ST PERS.','1ª PERS.']};
 function setModoCadete(mo){
   const C=cadete();if(!C)return;modoCadete=mo;
-  $('#cadModo').textContent=NOMBRE_MODO[mo];$('#btnCadete').classList.toggle('on',mo!=='auto');document.body.classList.toggle('primera-persona',mo==='fp');
+  $('#cadModo').textContent=L3(NOMBRE_MODO[mo]);if(mo!=='auto'&&document.body.classList.contains('tactil'))ocultarMision();$('#btnCadete').classList.toggle('on',mo!=='auto');document.body.classList.toggle('primera-persona',mo==='fp');
   camera.near=mo==='fp'?.04:.5;camera.updateProjectionMatrix();fpLuz.intensity=mo==='fp'?1.1:0;
   if(mo!=='auto'){if(!C.actividad&&!C.forzado){C.ruta=[];C.estado='manual';C.lugar=null}if(C.g.rotation.z){C.g.rotation.set(0,C.yaw,0);C.g.position.y=sueloDe(C)}
     if(mo==='arriba'){camS.dist=Math.min(camS.dist,13);camS.pitch=Math.max(camS.pitch,.75)}}
@@ -8559,14 +8589,15 @@ function cadeteManual(dt){
   if(modoCadete==='fp'){C.yaw-=mandoMira[0]*2.2*dt*sens;fpPitch=Math.max(-1.1,Math.min(.9,fpPitch-mandoMira[1]*1.6*dt*sens))}
   else{camS.yaw-=mandoMira[0]*1.8*dt*sens;camS.pitch=Math.max(.32,Math.min(1.35,camS.pitch+mandoMira[1]*1.2*dt*sens))}
   const corre=keys.has('shift')||!!window.__correrTactil||(usandoMando&&!!window.__correrMando);
-  const mag=Math.min(1,Math.hypot(f,s)),vel=(corre?2.3:1.0)*dt;
+  const mag=Math.min(1,Math.hypot(f,s)),vel=(corre?2.3:1.0)*dt,x0=C.g.position.x,z0=C.g.position.z;
   if(mag>.05){const yaw=modoCadete==='fp'?C.yaw:camS.yaw+Math.PI;
     const fx=Math.sin(yaw),fz=Math.cos(yaw),rx=-fz,rz=fx;
     const mx=(fx*f+rx*s)/Math.max(1,Math.hypot(f,s))*vel,mz=(fz*f+rz*s)/Math.max(1,Math.hypot(f,s))*vel;
     moverCadete(C,mx,mz);
     if(modoCadete!=='fp'){const yo=Math.atan2(mx,mz);let d=yo-C.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));C.yaw+=d*Math.min(1,dt*10)}
   }
-  C.g.rotation.set(0,C.yaw,0);if(mag>.05&&!corre)animarPersona(C,dt,'caminar',mag);else animarPersona(C,dt,mag>.05?'correr':'quieto');
+  C.g.rotation.set(0,C.yaw,0);const avance=dt>0?Math.hypot(C.g.position.x-x0,C.g.position.z-z0)/dt:0; // contra una pared no hay avance: no camina en el lugar
+  animarPersona(C,dt,avance<.05?'quieto':corre?'correr':'caminar',avance<.05?0:avance);
   if(modoCadete==='fp'){
     const p=C.g.position,dir=new THREE.Vector3(Math.sin(C.yaw)*Math.cos(fpPitch),Math.sin(fpPitch),Math.cos(C.yaw)*Math.cos(fpPitch));
     camera.position.set(p.x+Math.sin(C.yaw)*.07,p.y+(C.trajePuesto?.84:.8),p.z+Math.cos(C.yaw)*.07);if(!vrActivo||!vrOri)camera.lookAt(camera.position.clone().add(dir));fpLuz.position.copy(camera.position);
@@ -8650,7 +8681,7 @@ let capa=CAPAS[1],z=4,cLat=BASE.lat,cLon=BASE.lon,elegida=BASE,abierto=false,pen
 const cache=new Map(),cv=$('#mapaCanvas'),ctx=cv.getContext('2d');
 const tamMundo=zz=>[512*2**zz,256*2**zz];
 const aMundo=(lat,lon,zz)=>{const[W,H]=tamMundo(zz);return[(lon+180)/360*W,(90-lat)/180*H]};
-const fmtN=(n,d)=>Math.abs(n).toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtN=(n,d)=>Math.abs(n).toLocaleString(REGION(),{minimumFractionDigits:d,maximumFractionDigits:d});
 const fmtLat=l=>fmtN(l,2)+'° '+(l>=0?'N':'S');
 const fmtLon=l=>{const e=(l+360)%360;return fmtN(e,2)+'° E'};
 function distanciaKm(a,b){const r=Math.PI/180,dLat=(b.lat-a.lat)*r,dLon=(b.lon-a.lon)*r;const h=Math.sin(dLat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)**2;return 2*R_MARTE*Math.asin(Math.sqrt(h))}
@@ -8680,7 +8711,7 @@ function dibujar(){
     for(const off of[-W,0,W]){const x=mx+off;if(x<-40||x>w+40||my<-40||my>h+40)continue;dibujarMarca(m,x,my)}}
   // Mira central (para el control)
   ctx.strokeStyle='rgba(127,227,255,.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(w/2-9,h/2);ctx.lineTo(w/2+9,h/2);ctx.moveTo(w/2,h/2-9);ctx.lineTo(w/2,h/2+9);ctx.stroke();
-  $('#mapaCoord').textContent='Centro: '+fmtLat(cLat)+' · '+fmtLon(cLon)+' · zoom '+fmtN(z,1)+(L<Math.round(z)?' (máximo detalle de esta capa)':'');
+  $('#mapaCoord').textContent=L3(['Centro: ','Centre: ','Centro: '])+fmtLat(cLat)+' · '+fmtLon(cLon)+' · zoom '+fmtN(z,1)+(L<Math.round(z)?' (máximo detalle de esta capa)':'');
 }
 function dibujarMarca(m,x,y){
   const sel=m===elegida;ctx.save();ctx.translate(x,y);
@@ -8696,12 +8727,12 @@ function dibujarMarca(m,x,y){
 function panel(){
   const m=elegida,d=m===BASE?0:distanciaKm(BASE,m);
   const nH=marcas.filter(x=>x.tipo==='hielo').length,nN=marcas.filter(x=>x.tipo==='nuevo').length;
-  $('#mapaLado').innerHTML=`<div><h3>${m.nombre}</h3><p style="color:var(--muted)">${fmtLat(m.lat)} · ${fmtLon(m.lon)}${m===BASE?'':' · a '+Math.round(d).toLocaleString('es-AR')+' km de la base'}</p></div>
+  $('#mapaLado').innerHTML=`<div><h3>${m.nombre}</h3><p style="color:var(--muted)">${fmtLat(m.lat)} · ${fmtLon(m.lon)}${m===BASE?'':L3([' · a ',' · ',' · a '])+Math.round(d).toLocaleString(REGION())+L3([' km de la base',' km from the base',' km dalla base'])}</p></div>
    <p>${m.texto}</p>${m.obs?`<div class="row"><span>Imagen HiRISE</span><span>${m.obs}</span></div>`:''}
-   <p style="color:var(--muted);font-size:12px">Fuente: ${m.fuente}</p>
-   <div class="fact"><b>Capa: ${capa.nombre}.</b> ${capa.texto}</div>
-   <div class="mapa-leyenda"><span><i style="background:#C5A059;transform:rotate(45deg)"></i>Base Tronador</span><span><i style="border:2px solid #7fe8ff;border-radius:3px"></i>Impacto con hielo expuesto (${nH})</span>${nN?`<span><i style="background:#fff;border-radius:50%;width:6px;height:6px;margin:0 3px"></i>Cráter nuevo (${nN})</span>`:''}<span><i style="background:#ff9a4a;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Destino del Modo Expedición</span></div>
-   <p style="color:var(--muted);font-size:12px">${datosEnVivo?'Cráteres cargados en vivo desde Mars Trek.':'Cráteres guardados de Mars Trek (no se pudo consultar en vivo).'} Tocá una marca para ver qué es.</p>`;
+   <p style="color:var(--muted);font-size:12px">${L3(['Fuente','Source','Fonte'])}: ${m.fuente}</p>
+   <div class="fact"><b>${L3(['Capa','Layer','Livello'])}: ${Traductor.texto(capa.nombre)}.</b> ${capa.texto}</div>
+   <div class="mapa-leyenda"><span><i style="background:#C5A059;transform:rotate(45deg)"></i>Base Tronador</span><span><i style="border:2px solid #7fe8ff;border-radius:3px"></i>Impacto con hielo expuesto (${nH})</span>${nN?`<span><i style="background:#fff;border-radius:50%;width:6px;height:6px;margin:0 3px"></i>Cráter nuevo (${nN})</span>`:''}<span><i style="background:#ff9a4a;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>${L3(['Destino del modo Explorar','Explore mode destination','Destinazione della modalità Esplora'])}</span></div>
+   <p style="color:var(--muted);font-size:12px">${datosEnVivo?'Cráteres cargados en vivo desde Mars Trek.':'Cráteres guardados de Mars Trek (no se pudo consultar en vivo).'} ${L3(['Tocá una marca para ver qué es.','Tap a marker to see what it is.','Tocca un segno per vedere cos\'è.'])}</p>`;
 }
 // ---- Cráteres en vivo desde el servicio ArcGIS de Mars Trek ----
 async function cargarCrateres(){
@@ -8822,7 +8853,7 @@ function crearCapa(){
 }
 const DUR=8.6,T_GLOBO=3.6;
 const suave=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-const fmtG=(v,ns)=>Math.abs(v).toFixed(2).replace('.',',')+'° '+(v>=0?ns[0]:ns[1]);
+const num2=v=>v.toLocaleString(REGION(),{minimumFractionDigits:2,maximumFractionDigits:2}),fmtG=(v,ns)=>num2(Math.abs(v))+'° '+(v>=0?ns[0]:ns[1]);
 function reproducir(o){
   crearCapa();pedirTextura();
   const tx=Object.assign({canal:'Enlace orbital · NASA Mars Trek',adquiriendo:'Adquiriendo señal…',aproximacion:'Aproximación orbital',sector:'Sector de destino',listo:'Zona de aterrizaje confirmada',altitud:'Altitud',saltar:'Saltar'},o.textos||{});
@@ -8882,11 +8913,11 @@ function hud(w,h,tt,o,tx){
   ctx.fillStyle='rgba(255,255,255,.035)';for(let y=(tt*40)%4;y<h;y+=4)ctx.fillRect(0,y,w,1);
   const sy=(tt*.35%1)*h;const gb=ctx.createLinearGradient(0,sy-60,0,sy);gb.addColorStop(0,'rgba(120,200,255,0)');gb.addColorStop(1,'rgba(120,200,255,.16)');ctx.fillStyle=gb;ctx.fillRect(0,sy-60,w,60);
   // retícula que se cierra sobre el destino
-  const k=suave((tt-T_GLOBO)/(DUR-T_GLOBO-1.6)),tam=Math.max(34,(1-k)*Math.min(w,h)*.42+34);
+  const k=suave((tt-T_GLOBO)/(DUR-T_GLOBO-1.6)),tam=Math.max(34,Math.min(h/2-16,(1-k)*Math.min(w,h)*.42+34));
   ctx.strokeStyle=k>=.98?'#ffb066':'#9fe0ff';ctx.lineWidth=2;
   for(const[sx,sy2]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const x=w/2+sx*tam,y=h/2+sy2*tam;ctx.beginPath();ctx.moveTo(x,y-sy2*tam*.35);ctx.lineTo(x,y);ctx.lineTo(x-sx*tam*.35,y);ctx.stroke()}
   ctx.beginPath();ctx.arc(w/2,h/2,4,0,7);ctx.stroke();
-  ctx.font=fuente(11);ctx.fillStyle='#9fe0ff';ctx.fillText(fmtG(o.lat,'NS')+' · '+(((o.lon+360)%360).toFixed(2).replace('.',','))+'° E',w/2+tam+8,h/2-tam+12);
+  ctx.font=fuente(11);ctx.fillStyle='#9fe0ff';if(w/2+tam+130<w-245||h/2-tam>110)ctx.fillText(fmtG(o.lat,'NS')+' · '+num2((o.lon+360)%360)+'° E',w/2+tam+8,h/2-tam+12);
 }
 function cuadro(now){
   if(!activo||activo.fin)return;
@@ -8902,7 +8933,7 @@ function cuadro(now){
   const alt=Math.round(Math.max(0,400*Math.pow(1-Math.min(1,tt/(DUR-1)),2.2))*10)/10;
   eEstado.textContent=tt<1.2?tx.adquiriendo:tt<T_GLOBO?tx.aproximacion:tt<DUR-2.4?tx.sector:tx.listo;
   ePaso.textContent=tt<T_GLOBO?'':o.nombre;
-  eTele.innerHTML=`${tx.altitud}: ${alt.toLocaleString('es-AR')} km<br>LAT ${fmtG(o.lat,'NS')}<br>LON ${(((o.lon+360)%360).toFixed(2)).replace('.',',')}° E<br>MARS TREK · VIKING MDIM 2.1`;
+  eTele.innerHTML=`${tx.altitud}: ${alt.toLocaleString(REGION(),{minimumFractionDigits:1})} km<br>LAT ${fmtG(o.lat,'NS')}<br>LON ${num2((o.lon+360)%360)}° E<br>MARS TREK · VIKING MDIM 2.1`;
   if(tt>DUR-3.6){eRotulo.style.opacity=1;eRotulo.style.transform='none'}
   eBarra.style.width=Math.min(100,tt/DUR*100)+'%';
   if(tt>=DUR){terminar();return}
@@ -10378,7 +10409,7 @@ function actualizarPuntoRover() {
   _pr.set(st.x, st.hc + 1.5, st.z).project(cur.camera);
   let x = _pr.x, y = _pr.y; if (_pr.z > 1) { x = -x; y = -y; } const k = Math.max(Math.abs(x) / .9, Math.abs(y) / .85, 1); x /= k; y /= k;
   dot.hidden = false; dot.style.left = ((x + 1) / 2 * innerWidth) + 'px'; dot.style.top = ((1 - y) / 2 * innerHeight) + 'px';
-  $('#rover-dot-txt').textContent = 'Rover · ' + Math.round(d).toLocaleString('es-AR') + ' m';
+  $('#rover-dot-txt').textContent = 'Rover · ' + fmtInt(d) + ' m';
   $('#btn-guardar-dron').hidden = !(h.deployed && !h.airborne && d < 6);
 }
 // guardar el dron otra vez dentro del rover (cuando aterrizó cerca)
@@ -10683,7 +10714,7 @@ function updateHud(dt) {
   if (cur.warnT > 0) { cur.warnT -= dt; if (cur.warnT <= 0) $('#warn').hidden = true; }
   if (cur.msgT > 0) { cur.msgT -= dt; if (cur.msgT <= 0) $('#heli-msg').hidden = true; }
   hudT += dt; if (hudT < 0.1) return; hudT = 0;
-  $('#t-speed').textContent = `${Math.abs(st.speed).toFixed(2).replace('.', ',')} m/s`;
+  $('#t-speed').textContent = `${Math.abs(st.speed).toLocaleString(REGION(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m/s`;
   $('#t-ratio').textContent = cur.libre ? 'libre' : `×${Math.round(cur.ratio || 70)}`;
   $('#t-real').textContent = `${Math.round(Math.abs(st.speed) / (cur.ratio || 70) * 3600)} m/h`;
   $('#t-dist').textContent = `${Math.round(st.dist)} m`;
@@ -10779,7 +10810,7 @@ function fechaEs(s) { try { return new Date(s).toLocaleDateString({ en: 'en-GB',
 // arma la foto oficial al final del recuadro (siempre con la fuente al final)
 function mostrarFotoNasa(promesa, info) {
   const fig = $('#m-nasa'), img = $('#m-nasa-img');
-  fig.hidden = true; img.removeAttribute('src');
+  fig.hidden = true; img.hidden = true; img.onload = () => { img.hidden = false; }; img.removeAttribute('src');
   $('#m-nasa-tit').textContent = info.tit;
   $('#m-nasa-info').textContent = 'Buscando una foto oficial en el archivo de la NASA…';
   $('#m-nasa-dato').textContent = 'Dato de Marte: ' + DATOS_MARTE[Math.floor(Math.random() * DATOS_MARTE.length)];
@@ -10802,7 +10833,7 @@ function analyze() {
   $('#m-text').hidden = true; $('#m-text').textContent = p.text; $('#m-photo').hidden = true;
   $('#modal').hidden = false; $('#prompt').hidden = true;
   const ci = CAM_NASA[p.instr] || CAM_NASA['Mastcam-Z'];
-  mostrarFotoNasa(fotoNasa('mars2020', ci.cam), { tit: 'Foto oficial de la NASA · así ve ' + p.instr + ' en Marte', cam: ci.n, d: ci.d, nota: cur.site.id !== 'jezero' ? 'La tomó Perseverance en el cráter Jezero: ningún rover llegó todavía a ' + cur.site.name + '.' : '' });
+  mostrarFotoNasa(fotoNasa('mars2020', ci.cam), { tit: L3(['Foto oficial de la NASA · así ve ', 'Official NASA photo · what ', 'Foto ufficiale della NASA · così vede ']) + p.instr + L3([' en Marte', ' sees on Mars', ' su Marte']), cam: ci.n, d: ci.d, nota: cur.site.id !== 'jezero' ? 'La tomó Perseverance en el cráter Jezero: ningún rover llegó todavía a ' + cur.site.name + '.' : '' });
   sonar('radio');
   const bar = $('#m-bar'), status = $('#m-status');
   const dur = p.done ? 1 : 1800, t0 = performance.now();
@@ -10846,7 +10877,7 @@ function lerpKeys(keys, T, idx) {
   for (let i = 1; i < keys.length; i++) if (T <= keys[i][0]) { const a = keys[i - 1], b = keys[i]; return mix(a[idx], b[idx], (T - a[0]) / (b[0] - a[0])); }
   return keys[keys.length - 1][idx];
 }
-const fmtInt = (n) => Math.round(n).toLocaleString('es-AR');
+const fmtInt = (n) => Math.round(n).toLocaleString(REGION());
 
 function buildEDL() {
   const st = cur.st, g = new THREE.Group(); cur.scene.add(g);
@@ -11091,7 +11122,7 @@ function resetRoverToStart() {
   Object.assign(st, { x: s.start.x, z: s.start.z, yaw: s.start.yaw, speed: 0, hc: s.height(s.start.x, s.start.z), pitch: 0, roll: 0 });
   cur.rover.g.visible = true; cur.camPos = null;
 }
-(function () { const st = document.createElement('style'); st.textContent = '.edl-orb{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:8px;pointer-events:auto;white-space:nowrap}@media (max-width:700px){.edl-orb{bottom:auto;top:56px}}'; document.head.appendChild(st);
+(function () { const st = document.createElement('style'); st.textContent = '.edl-orb{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:8px;pointer-events:auto;white-space:nowrap}@media (max-width:700px),(max-height:520px){.edl-orb{bottom:auto;top:56px}}'; document.head.appendChild(st);
   const b = document.getElementById('edl-auto'); if (b) b.onclick = () => { if (cur && cur.edl) { Object.assign(cur.edl.orb, { yaw: 0, pitch: 0, zoom: 1, usado: false }); b.hidden = true; } }; })();
 function startEDL() {
   if (cur.edl) { disposeScene(cur.edl.g); cur.scene.remove(cur.edl.g); cur.edl = null; }
@@ -14372,7 +14403,7 @@ MJ.Render = (function () {
     F.texto(ctx, MJ.Input.etiqueta('orden') + ':' + orden.nombre.split('/')[0], 2, yb, { color: J.aliado.caido ? P.grisO : P.gris });
     if (J.fase === 'preparacion') {
       F.texto(ctx, 'OLEADA ' + J.oleada + ' EN ' + Math.ceil(J.faseT), 2, yb - 20, { color: P.ambar });
-      F.texto(ctx, MJ.Input.etiqueta('select') + ': EMPEZAR YA', 2, yb - 10, { color: P.grisO });
+      F.texto(ctx, MJ.Input.etiqueta('select') + ': EMPEZAR YA', 2, yb - 10, { color: P.blanco });
     }
     if (J.cercaBase) F.texto(ctx, MJ.Input.etiqueta('terminal') + ': TERMINAL', 2, yb - (J.fase === 'preparacion' ? 30 : 10), { color: P.cian });
 
@@ -15749,7 +15780,8 @@ MJ.Escenas = (function () {
       }
     },
     dibujar(ctx) {
-      MJ.App.sinRegiones(() => MJ.App.modo.dibujar(ctx, MJ.App.J, 0));
+      const J = MJ.App.J, cartel = J.banner; J.banner = null;   // el cartel central no va debajo del menú
+      MJ.App.sinRegiones(() => MJ.App.modo.dibujar(ctx, J, 0)); J.banner = cartel;
       ctx.fillStyle = 'rgba(11,11,20,0.78)'; ctx.fillRect(0, 0, C.W, C.H);
       titulo(ctx, 'PAUSA', 30);
       const info = MJ.App.modo.pausa(MJ.App.J);
